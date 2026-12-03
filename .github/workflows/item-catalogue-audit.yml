@@ -23,6 +23,11 @@ on:
       - '.github/workflows/item-catalogue-audit.yml'
       - 'tests/dependencies/browser/**'
       - 'scripts/test-profiles.cjs'
+      - '.github/scripts/prepare-browser-apt.sh'
+      - '.github/scripts/install-browser*'
+      - '.github/actions/setup-browser/**'
+      - 'tests/ci-apt-setup.cjs'
+      - 'tests/ci-browser-install.cjs'
   workflow_dispatch:
 permissions:
   contents: read
@@ -39,10 +44,21 @@ jobs:
           cache-dependency-path: tests/dependencies/browser/package-lock.json
       - name: Install review browser dependencies
         run: node scripts/test-profiles.cjs install browser
-      - name: Install Chromium
-        run: node scripts/test-profiles.cjs run browser -- playwright install --with-deps chromium
+      - name: Verify browser installation safeguards
+        run: node --test tests/ci-apt-setup.cjs tests/ci-browser-install.cjs
+      - name: Set up Chromium and PDF tools
+        timeout-minutes: 8
+        uses: ./.github/actions/setup-browser
       - name: Verify the self-contained review view
         run: node --test tests/item-catalogue-review-browser.cjs
+      - name: Upload browser installation diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: catalogue-browser-install
+          path: /tmp/campaignatlas-ui-checks/browser-install.*
+          if-no-files-found: ignore
+          retention-days: 14
   audit:
     if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest

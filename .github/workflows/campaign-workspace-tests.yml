@@ -31,6 +31,8 @@ name: Campaign workspace checks
     - scripts/prepare-item-review-manifest.mjs
     - .github/workflows/campaign-workspace-tests.yml
     - .github/scripts/prepare-browser-apt.sh
+    - .github/scripts/install-browser*
+    - .github/actions/setup-browser/**
 permissions:
   contents: read
 concurrency:
@@ -59,16 +61,10 @@ jobs:
         python -m pip install --disable-pip-version-check pypdf==6.10.0
         python tests/adobe-pdf-inventory.py
     - name: Verify Ubuntu package setup
-      run: node --test tests/ci-apt-setup.cjs
-    - name: Prepare bounded Ubuntu package downloads
-      timeout-minutes: 1
-      run: sudo bash .github/scripts/prepare-browser-apt.sh
-    - name: Install Chromium
-      timeout-minutes: 6
-      run: node scripts/test-profiles.cjs run browser -- playwright install --with-deps chromium
-    - name: Install PDF text verification
-      timeout-minutes: 3
-      run: sudo apt-get install -y poppler-utils
+      run: node --test tests/ci-apt-setup.cjs tests/ci-browser-install.cjs
+    - name: Set up Chromium and PDF tools
+      timeout-minutes: 8
+      uses: ./.github/actions/setup-browser
     - name: Character engines and UI fixtures
       run: |
         mkdir -p /tmp/campaignatlas-ui-checks
@@ -127,15 +123,9 @@ jobs:
         cache-dependency-path: tests/dependencies/browser/package-lock.json
     - name: Install test dependencies
       run: node scripts/test-profiles.cjs install browser
-    - name: Prepare bounded Ubuntu package downloads
-      timeout-minutes: 1
-      run: sudo bash .github/scripts/prepare-browser-apt.sh
-    - name: Install Chromium
-      timeout-minutes: 6
-      run: node scripts/test-profiles.cjs run browser -- playwright install --with-deps chromium
-    - name: Install PDF text verification
-      timeout-minutes: 3
-      run: sudo apt-get install -y poppler-utils
+    - name: Set up Chromium and PDF tools
+      timeout-minutes: 8
+      uses: ./.github/actions/setup-browser
     - name: Connected Adobe regressions
       run: |
         mkdir -p /tmp/campaignatlas-ui-checks
@@ -162,15 +152,9 @@ jobs:
         cache-dependency-path: tests/dependencies/browser/package-lock.json
     - name: Install browser dependencies
       run: node scripts/test-profiles.cjs install browser
-    - name: Prepare bounded Ubuntu package downloads
-      timeout-minutes: 1
-      run: sudo bash .github/scripts/prepare-browser-apt.sh
-    - name: Install Chromium
-      timeout-minutes: 6
-      run: node scripts/test-profiles.cjs run browser -- playwright install --with-deps chromium
-    - name: Install PDF text verification
-      timeout-minutes: 3
-      run: sudo apt-get install -y poppler-utils
+    - name: Set up Chromium and PDF tools
+      timeout-minutes: 8
+      uses: ./.github/actions/setup-browser
     - name: Filled sheets, palette contrast, mobile controls and neutral printing
       run: |
         mkdir -p /tmp/campaignatlas-ui-checks
@@ -205,16 +189,10 @@ jobs:
     - name: Install test dependencies
       run: node scripts/test-profiles.cjs install browser
     - name: Verify Ubuntu package setup
-      run: node --test tests/ci-apt-setup.cjs
-    - name: Prepare bounded Ubuntu package downloads
-      timeout-minutes: 1
-      run: sudo bash .github/scripts/prepare-browser-apt.sh
-    - name: Install Chromium
-      timeout-minutes: 6
-      run: node scripts/test-profiles.cjs run browser -- playwright install --with-deps chromium
-    - name: Install PDF text verification
-      timeout-minutes: 3
-      run: sudo apt-get install -y poppler-utils
+      run: node --test tests/ci-apt-setup.cjs tests/ci-browser-install.cjs
+    - name: Set up Chromium and PDF tools
+      timeout-minutes: 8
+      uses: ./.github/actions/setup-browser
     - name: Site browser regressions
       run: |
         mkdir -p /tmp/campaignatlas-ui-checks
