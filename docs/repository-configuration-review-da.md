@@ -56,3 +56,8 @@ Den eksisterende offline startup-smoketest blev også kørt: seks starter nåede
 6. Brug popup-kortlægningen ved senere afkobling af den gamle visning. Ingen af dens renderere, styles eller popup-komponenter slettes i denne oprydning.
 
 7. Vurder en dedikeret Hosting-buildmappe eller en eksplicit staging-manifest, så public-filer ikke længere vælges fra hele repo-roden. Bevar asset-URLer, versionering og fallback-filer under en sådan ændring.
+
+
+## Browserinstallation — 3. december 2026
+
+Alle Ubuntu-browserjobs bruger den fælles [setup-browser-handling](../.github/actions/setup-browser/action.yml). Den afgrænser APT til signerede Ubuntu-kilder og genforsøger kun midlertidige installationsfejl med faste grænser. Testmatricer, testmanifester og krævede checks bevares. Se [CI-vejledningen](ci-browser-installation.md) for årsager, timeout-budgetter og rapporter.

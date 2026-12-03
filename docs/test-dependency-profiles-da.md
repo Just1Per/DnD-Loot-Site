@@ -51,7 +51,7 @@ Hvis en profil mangler, giver wrapperen den nødvendige installationskommando. D
 ## GitHub Actions
 
 - Engine/DOM-jobbet installerer **core + browser**. Det bruger browseren til sine eksisterende catalogue-/UI-regressioner, men har ikke Firebase CLI.
-- De tre Adobe-shards, det brede browserjob og catalogue review-browseren installerer **browser**.
+- De tre Adobe-shards, de tre site-browser-shards, palette-jobbet og catalogue review-browseren installerer **browser**.
 - Permissions-jobbet installerer **emulator** og får fortsat Java 21.
 - Et separat, påkrævet Hosting-job installerer **hosting**. Det erstatter den tidligere Hosting-kontrol inde i engine-jobbet.
 - `workspace` kræver alle engine-, browser-, Adobe-, permissions- og Hosting-resultater.
@@ -72,3 +72,5 @@ Kontrollér nye imports, før et job får en ekstra profil. Tilføj ikke alle pr
 ## Måling i udviklingsmiljøet
 
 De rene installationer fylder omtrent 7,8 MiB (core), 16 MiB (browser), 510 MiB (emulator) og 380 MiB (hosting), mod ca. 536 MiB for den tidligere fælles installation. Dette er Node-pakker på den aktuelle Linux-maskine; Chromium, Java og emulator-JARs tælles ikke med. Browserjobbet går dermed fra hele pakken til ca. 16 MiB, og engine-jobbet bruger ca. 24 MiB. Faktiske npm-installationstider afhænger også af downloadcache, native builds og runner.
+
+CI-browserne bruger fælles [signeret Ubuntu-opsætning med begrænsede installationsgenforsøg](ci-browser-installation.md). Den gælder kun GitHub-runnerne; lokale browserkommandoer og de fire dependency-profiler er uændrede.
