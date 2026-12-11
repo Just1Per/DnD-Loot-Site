@@ -299,18 +299,41 @@ var CharacterSheetModel = (() => {
       scores[key] = Math.min(30, d.abilities[key] + (d.build.scoreMode === 'base' ? Math.min(effects.asi[key] || 0, Math.max(0, 20 - d.abilities[key])) : 0));
     }
     const originCon = scores.con;
+    const abilityComponents=Object.fromEntries(Object.keys(abilities).map(key=>[key,{
+      entered:d.abilities[key],origin:scores[key]-d.abilities[key],level:0,feats:0,classFeatures:0,magic:0,items:0,minimum:0,
+      automatic:d.build.scoreMode==='base'
+    }]));
+    // Class ASIs entered here are explicit allocations, not awards or ASI-budget spending.
+    if(d.build.scoreMode==='base')for(const key of Object.keys(abilities)){
+      const before=scores[key];scores[key]+=Math.max(0,Math.min(d.build.abilityAdjustments[key].level,20-before));
+      abilityComponents[key].level=scores[key]-before;
+    }
+    const beforeFeats={...scores};
     const feats=Feats.apply(d,level,effects,scores,Object.keys(skills),Rules.tools);
+    for(const key of Object.keys(abilities))abilityComponents[key].feats=scores[key]-beforeFeats[key];
+    const beforeClassFeatures={...scores};
     const classAbilityFeatures=ClassChoices.abilityFeatures(d,{level}).map(feature=>{
       const appliedAbilityIncreases={};for(const key of feature.abilities){const increase=d.build.scoreMode==='base'?Math.max(0,Math.min(feature.increase,feature.max-scores[key])):0;appliedAbilityIncreases[key]=increase;scores[key]+=increase;}
       return{...feature,appliedAbilityIncreases,automatic:d.build.scoreMode==='base'};
     });
+    for(const key of Object.keys(abilities))abilityComponents[key].classFeatures=scores[key]-beforeClassFeatures[key];
     const classExpertise=ClassChoices.expertise(d,{level,effects,feats});
     classExpertise.skills=[...new Set([...classExpertise.skills,...domainTraining.expertise,...fighterTraining.expertise,...subclassTraining.flatMap(r=>r.expertise||[])])];
     const weaponTraining=ClassChoices.weaponTraining(d,{level,effects,feats});
     effects.proficiencies=[...new Set([...effects.proficiencies,...weaponTraining.proficiencies])];
     effects.featSpellcasting=Feats.spellGrants(d,{level,reports:feats.reports}).length>0||Catalog.grants(d).some(grant=>{const key=grant.key==='human'?'origin-human':grant.key==='background'?'origin-background':grant.key,report=feats.reports.find(row=>row.key===key);return report?.eligible&&!report.warnings.length&&!Catalog.validateGrant(grant,d.rulesChoices.grants[grant.key],d).errors.length;});
     const baseWalkingSpeed=Number(effects.speed)||0;
+    if(d.build.scoreMode==='base')for(const key of Object.keys(abilities)){
+      const before=scores[key];scores[key]=Math.max(1,Math.min(30,before+d.build.abilityAdjustments[key].magic));
+      abilityComponents[key].magic=scores[key]-before;
+    }
+    const beforeItems={...scores};
     const magicItems=Magic?Magic.apply(d,scores,effects,loot,level):{active:[],reports:[],warnings:[]};
+    for(const key of Object.keys(abilities)){
+      const row=abilityComponents[key];row.items=scores[key]-beforeItems[key];
+      if(d.build.scoreMode==='base')scores[key]=Math.max(scores[key],d.build.abilityAdjustments[key].minimum);
+      row.minimum=scores[key]-beforeItems[key]-row.items;row.total=scores[key];row.modifier=mod(scores[key]);
+    }
     if(d.build.scoreMode==='base')effects.hpBonus+=Math.max(1,Math.min(20,Number(level)||1))*(mod(scores.con)-mod(originCon));
     for(const key of Object.keys(abilities))mods[key]=mod(scores[key]);
     const saveAll=bonus('save.all'),skillAll=bonus('skill.all');
@@ -397,7 +420,8 @@ var CharacterSheetModel = (() => {
       feats,
       ac: d.ac + feats.acBonus,
       scores,
-      hpMax: d.hpMax + (d.build.scoreMode === 'base' ? effects.hpBonus : 0),
+      abilityComponents,
+      hpMax: Math.max(0,d.hpMax + (d.build.scoreMode === 'base' ? effects.hpBonus : 0)),
       pb,
       mods,
       saves,

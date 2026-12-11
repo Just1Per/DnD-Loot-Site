@@ -21,6 +21,11 @@ name: Campaign workspace checks
     - scripts/run-adobe-connected.cjs
     - scripts/test-profiles.cjs
     - scripts/audit-adobe-popups.cjs
+    - scripts/audit-adobe-functions.cjs
+    - docs/adobe-inventory/inventory.json
+    - docs/adobe-inventory/populated-reference.json
+    - docs/adobe-inventory/function-review.json
+    - docs/adobe-inventory/function-parity.*
     - scripts/campaign-image-cors.json
     - scripts/diagnose-campaign-item-images.mjs
     - scripts/campaign-image-recovery.mjs

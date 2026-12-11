@@ -29,6 +29,7 @@
       "entry": "Ability-/skill-felter eller Special features",
       "notes": "Eget draft; bruger fælles session/form-sync.",
       "testReferences": [
+        "adobe-ability-components-browser.cjs",
         "adobe-connected-sheet-browser.cjs",
         "adobe-dc-ability-controls-browser.cjs",
         "adobe-native-abilities-browser.cjs",

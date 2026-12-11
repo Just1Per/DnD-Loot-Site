@@ -3,6 +3,8 @@ import importlib.util
 import json
 import pathlib
 import tempfile
+import subprocess
+import sys
 import unittest
 from pypdf import PdfWriter
 from pypdf.generic import ArrayObject, DictionaryObject, NameObject, NumberObject, TextStringObject
@@ -22,6 +24,21 @@ def action(code):
 
 
 class InventoryTests(unittest.TestCase):
+    def test_cli_retains_an_explicitly_verified_source_version(self):
+        writer = PdfWriter()
+        writer.add_blank_page(600, 800)
+        with tempfile.TemporaryDirectory() as temporary:
+            pdf = pathlib.Path(temporary) / 'source.pdf'
+            output = pathlib.Path(temporary) / 'scan'
+            writer.write(pdf)
+            result = subprocess.run([sys.executable, str(ROOT / 'scripts/scan-adobe-sheet.py'),
+                                     str(pdf), '--source-version', 'Synthetic 12.999',
+                                     '--output', str(output)], capture_output=True, text=True, check=True)
+            report = json.loads((output / 'inventory.json').read_text())
+        self.assertEqual(report['sourceVersion'], 'Synthetic 12.999')
+        self.assertEqual(len(report['sourceSha256']), 64)
+        self.assertIn('Static scan', result.stdout)
+
     def test_inherited_actions_hidden_widgets_calculation_order_and_unplaced_fields(self):
         writer = PdfWriter()
         page = writer.add_blank_page(600, 800)
@@ -46,6 +63,7 @@ class InventoryTests(unittest.TestCase):
             path = pathlib.Path(temporary) / 'synthetic.pdf'
             writer.write(path)
             report = scanner.scan(path)
+        self.assertEqual(report['sourceVersion'], 'Unverified')
         field = report['widgets'][0]
         self.assertEqual(field['field'], 'Group.Score')
         self.assertTrue(field['readOnly'])
