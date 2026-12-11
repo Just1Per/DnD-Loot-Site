@@ -1038,6 +1038,11 @@ var CharacterRules = (() => {
       backgroundFeatChoices: Array.from({ length: 3 }, (_, i) => String(b.backgroundFeatChoices?.[i] || '').slice(0, 120)),
       scoreMethod: b.scoreMethod==='pointBuy'?'pointBuy':'manual',
       scoreMode: b.scoreMode === 'base' ? 'base' : 'total',
+      // Explicit player/DM entries, separate from automatically granted bonuses.
+      abilityAdjustments: Object.fromEntries(abilityKeys.map(key=>{
+        const raw=b.abilityAdjustments?.[key],bounded=(value,min,max)=>typeof value==='number'&&Number.isFinite(value)?Math.max(min,Math.min(max,Math.trunc(value))):0;
+        return[key,{level:bounded(raw?.level,0,20),magic:bounded(raw?.magic,-30,30),minimum:bounded(raw?.minimum,0,30)}];
+      })),
       autoSlots: !!b.autoSlots,
       asiPattern: b.asiPattern === '111' ? '111' : '21',
       flexibleChoices: Array.from({ length: 3 }, (_, i) => abilityKeys.includes(b.flexibleChoices?.[i]) ? b.flexibleChoices[i] : ''),

@@ -1,0 +1,1023 @@
+{
+  "format": 1,
+  "scope": "Current function-family review, not a completion percentage or a full dynamic-menu branch audit.",
+  "evidenceNote": "Implementation and regression paths are traceable evidence, not proof that tests were run by this generator. No source script is executed.",
+  "reviewedAgainst": "bb1b30808f840040cc1f5d3268b9224d0d673dbc plus this branch",
+  "sources": [
+    {
+      "format": 1,
+      "sourceVersion": "MPMB 13.0.4 Printer Friendly",
+      "sourceSha256": "2f81ae4d45a726d6a59910db6ffd2afdce4aa470a1f4f78c4f186eef195032b6",
+      "scope": "Static metadata only. Filled values, callback arguments and executable PDF scripts are excluded.",
+      "counts": {
+        "pages": 6,
+        "widgets": 4548,
+        "buttons": 567,
+        "dynamicUI": 287
+      },
+      "id": "paper-template",
+      "moduleCount": 24
+    },
+    {
+      "format": 1,
+      "sourceVersion": "MPMB 12.999 Printer Friendly",
+      "sourceSha256": "42fd3f41c926ffe1318062dd6ca43c3ce47d0891c003758f8890c7b773ca6190",
+      "scope": "Static metadata only. Filled values, callback arguments and executable PDF scripts are excluded.",
+      "counts": {
+        "pages": 6,
+        "widgets": 5428,
+        "buttons": 632,
+        "dynamicUI": 428
+      },
+      "id": "populated-reference",
+      "moduleCount": 21
+    }
+  ],
+  "families": [
+    {
+      "id": "abilities",
+      "page": 1,
+      "title": "Ability scores and component editor",
+      "status": "partial",
+      "sourceCalls": [],
+      "supported": [
+        "Six entered scores, 27-point buy, edition-specific origin choices, effective totals, saves and skills.",
+        "Applied origin, feat, class and equipment contributions; explicit level increase, magic adjustment and minimum, with transactional Apply/Cancel."
+      ],
+      "remaining": [
+        "Optional Honor/Sanity and remaining original advanced ability/training workflows need a separate source-branch review."
+      ],
+      "implementation": [
+        "js/modules/character-adobe-ability-ui.js",
+        "js/modules/character-sheet-model.js",
+        "js/modules/character-rules.js"
+      ],
+      "tests": [
+        "tests/ability-components.cjs",
+        "tests/adobe-ability-components-browser.cjs",
+        "tests/adobe-origin-ability-bonuses-browser.cjs",
+        "tests/adobe-native-abilities-browser.cjs"
+      ],
+      "sourceReview": {
+        "version": "12.999",
+        "module": "AbilityScores",
+        "functions": [
+          "AbilityScores_Button",
+          "ASCalcTotal",
+          "ASCalcPointBuy"
+        ],
+        "reviewed": "Six-ability component arithmetic and magic floor; no script execution.",
+        "remaining": "Optional seventh ability and remaining training/progression branches are outside this review."
+      },
+      "sourceOccurrences": [
+        {
+          "source": "paper-template",
+          "calls": {}
+        },
+        {
+          "source": "populated-reference",
+          "calls": {}
+        }
+      ]
+    },
+    {
+      "id": "experience",
+      "page": 1,
+      "title": "Experience and level advancement",
+      "status": "partial",
+      "sourceCalls": [
+        "AddExperiencePoints"
+      ],
+      "supported": [
+        "Saved experience preference, XP entry/bonus, next-level threshold and shared level/class workflows."
+      ],
+      "remaining": [
+        "Review all original XP dialog branches against both PDF versions."
+      ],
+      "implementation": [
+        "js/modules/character-adobe-class-ui.js"
+      ],
+      "tests": [
+        "tests/adobe-native-classes-browser.cjs"
+      ],
+      "sourceOccurrences": [
+        {
+          "source": "paper-template",
+          "calls": {
+            "AddExperiencePoints": 1
+          }
+        },
+        {
+          "source": "populated-reference",
+          "calls": {
+            "AddExperiencePoints": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "classes",
+      "page": 1,
+      "title": "Classes and progression",
+      "status": "partial",
+      "sourceCalls": [
+        "MakeClassMenu",
+        "ClassFeatureOptions"
+      ],
+      "supported": [
+        "Native multiclass and subclass choices, capped actual class levels and shared feature/resource calculations."
+      ],
+      "remaining": [
+        "Remaining class-menu training/progression branches.",
+        "186 subclass adapters are partial mechanics support, not proof of Adobe source parity."
+      ],
+      "implementation": [
+        "js/modules/character-adobe-class-ui.js",
+        "js/modules/character-class-feature-choices.js"
+      ],
+      "tests": [
+        "tests/adobe-native-classes-browser.cjs"
+      ],
+      "sourceOccurrences": [
+        {
+          "source": "paper-template",
+          "calls": {
+            "MakeClassMenu": 1,
+            "ClassFeatureOptions": 1
+          }
+        },
+        {
+          "source": "populated-reference",
+          "calls": {
+            "MakeClassMenu": 1,
+            "ClassFeatureOptions": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "origins",
+      "page": 1,
+      "title": "Race/species and background choices",
+      "status": "partial",
+      "sourceCalls": [
+        "MakeRaceMenu",
+        "RaceFeatureOptions",
+        "MakeBackgroundMenu",
+        "BackgroundOptions"
+      ],
+      "supported": [
+        "Pinned origin selectors, editable racial/background text, starting ability choices and source-aware granted spell choices."
+      ],
+      "remaining": [
+        "Remaining source-specific background extra-choice menus and original race-menu branches."
+      ],
+      "implementation": [
+        "js/modules/character-adobe-builder-ui.js",
+        "js/modules/character-racial-trait-text.js",
+        "js/modules/character-background-features.js"
+      ],
+      "tests": [
+        "tests/adobe-pinned-origins-browser.cjs",
+        "tests/adobe-background-feature-weight-browser.cjs",
+        "tests/adobe-origin-ability-bonuses-browser.cjs"
+      ],
+      "sourceOccurrences": [
+        {
+          "source": "paper-template",
+          "calls": {
+            "MakeRaceMenu": 1,
+            "RaceFeatureOptions": 1,
+            "MakeBackgroundMenu": 1,
+            "BackgroundOptions": 1
+          }
+        },
+        {
+          "source": "populated-reference",
+          "calls": {
+            "MakeRaceMenu": 1,
+            "RaceFeatureOptions": 1,
+            "MakeBackgroundMenu": 1,
+            "BackgroundOptions": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "skills",
+      "page": 1,
+      "title": "Skills, saves and modifiers",
+      "status": "partial",
+      "sourceCalls": [
+        "MakeSkillsMenu_SkillsOptions"
+      ],
+      "supported": [
+        "Native training, protected inherited expertise, ordering, bounded formulas and shared proficiency modifiers."
+      ],
+      "remaining": [
+        "Check remaining original menu branches; arbitrary source code expressions are intentionally unsupported."
+      ],
+      "implementation": [
+        "js/modules/character-modifier-ui.js",
+        "js/modules/character-modifiers.js",
+        "js/modules/character-adobe-ability-ui.js"
+      ],
+      "tests": [
+        "tests/adobe-native-abilities-browser.cjs",
+        "tests/adobe-skill-hover-browser.cjs"
+      ],
+      "sourceOccurrences": [
+        {
+          "source": "paper-template",
+          "calls": {
+            "MakeSkillsMenu_SkillsOptions": 1
+          }
+        },
+        {
+          "source": "populated-reference",
+          "calls": {
+            "MakeSkillsMenu_SkillsOptions": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "hit-points",
+      "page": 1,
+      "title": "Hit points, maximum HP and recovery",
+      "status": "partial",
+      "sourceCalls": [
+        "MakeHPMenu_HPOptions",
+        "HealItNow"
+      ],
+      "supported": [
+        "Fixed/rolled/manual maximum HP, native recovery previews, class/Constitution effects and separate companion HP."
+      ],
+      "remaining": [
+        "Review remaining character and companion source menu variants."
+      ],
+      "implementation": [
+        "js/modules/character-hit-point-ui.js",
+        "js/modules/character-hit-point-options.js",
+        "js/modules/character-companion-hp-ui.js"
+      ],
+      "tests": [
+        "tests/adobe-hp-methods-browser.cjs",
+        "tests/adobe-hp-flyout-browser.cjs",
+        "tests/adobe-companion-hp-browser.cjs"
+      ],
+      "sourceOccurrences": [
+        {
+          "source": "paper-template",
+          "calls": {
+            "MakeHPMenu_HPOptions": 2,
+            "HealItNow": 2
+          }
+        },
+        {
+          "source": "populated-reference",
+          "calls": {
+            "MakeHPMenu_HPOptions": 2,
+            "HealItNow": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "defenses",
+      "page": 1,
+      "title": "Armor, saves and spell DC display",
+      "status": "partial",
+      "sourceCalls": [
+        "Toggle2ndAbilityDC"
+      ],
+      "supported": [
+        "Shared armor/shield and class defenses, additive AC parts, primary/secondary casting ability and independent displayed DC adjustment."
+      ],
+      "remaining": [
+        "Source branch review of remaining field-specific modifiers."
+      ],
+      "implementation": [
+        "js/modules/character-adobe-fields.js",
+        "js/modules/character-adobe-view.js",
+        "js/modules/character-equipment.js"
+      ],
+      "tests": [
+        "tests/adobe-defenses-dc-browser.cjs",
+        "tests/adobe-dc-ability-controls-browser.cjs"
+      ],
+      "sourceOccurrences": [
+        {
+          "source": "paper-template",
+          "calls": {
+            "Toggle2ndAbilityDC": 1
+          }
+        },
+        {
+          "source": "populated-reference",
+          "calls": {
+            "Toggle2ndAbilityDC": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "attacks",
+      "page": 1,
+      "title": "Attack rows and row menus",
+      "status": "partial",
+      "sourceCalls": [
+        "MakeWeaponMenu",
+        "WeaponOptions"
+      ],
+      "supported": [
+        "Recognized weapons/enhancements, shared attack/damage, five stable rows, move/insert/clear/delete and inventory reference copy."
+      ],
+      "remaining": [
+        "Conditional spell/item damage and further original recognition/menu branches."
+      ],
+      "implementation": [
+        "js/modules/character-named-equipment-ui.js",
+        "js/modules/character-actions.js"
+      ],
+      "tests": [
+        "tests/adobe-attack-menus-browser.cjs",
+        "tests/adobe-attack-access-browser.cjs",
+        "tests/adobe-attack-choice-flyout-browser.cjs"
+      ],
+      "sourceOccurrences": [
+        {
+          "source": "paper-template",
+          "calls": {
+            "MakeWeaponMenu": 8,
+            "WeaponOptions": 8
+          }
+        },
+        {
+          "source": "populated-reference",
+          "calls": {
+            "MakeWeaponMenu": 8,
+            "WeaponOptions": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "actions",
+      "page": 1,
+      "title": "Actions, bonus actions and reactions",
+      "status": "partial",
+      "sourceCalls": [
+        "MakeActionMenu_ActionOptions",
+        "MakeActionMenu",
+        "ActionOptions"
+      ],
+      "supported": [
+        "Twelve saved rows per group, row operations and overflow moves; supported feat reaction reminders."
+      ],
+      "remaining": [
+        "Automatic reminder population for all relevant class and spell effects."
+      ],
+      "implementation": [
+        "js/modules/character-paper-combat.js",
+        "js/modules/character-paper-combat-ui.js"
+      ],
+      "tests": [
+        "tests/adobe-feat-reactions-browser.cjs",
+        "tests/adobe-combat-feats-equipment-browser.cjs"
+      ],
+      "sourceOccurrences": [
+        {
+          "source": "paper-template",
+          "calls": {
+            "MakeActionMenu_ActionOptions": 36
+          }
+        },
+        {
+          "source": "populated-reference",
+          "calls": {
+            "MakeActionMenu": 36,
+            "ActionOptions": 36
+          }
+        }
+      ]
+    },
+    {
+      "id": "resources",
+      "page": 1,
+      "title": "Limited features and rest recovery",
+      "status": "partial",
+      "sourceCalls": [
+        "LimFeaOptions",
+        "MakeLimFeaMenu",
+        "ResetFeaSR",
+        "ResetFeaLR",
+        "ResetFeaDawn"
+      ],
+      "supported": [
+        "Derived resources, bounded spending/undo, short/long/dawn recovery and original row operations."
+      ],
+      "remaining": [
+        "Computed/custom item resource pools and remaining source recovery/menu branches."
+      ],
+      "implementation": [
+        "js/modules/character-paper-resource-ui.js",
+        "js/modules/character-item-resources.js",
+        "js/modules/character-item-resource-ui.js"
+      ],
+      "tests": [
+        "tests/adobe-resource-menus-browser.cjs",
+        "tests/adobe-item-resources-browser.cjs",
+        "tests/adobe-feature-counters-browser.cjs"
+      ],
+      "sourceOccurrences": [
+        {
+          "source": "paper-template",
+          "calls": {
+            "LimFeaOptions": 16,
+            "MakeLimFeaMenu": 16,
+            "ResetFeaSR": 1,
+            "ResetFeaLR": 1,
+            "ResetFeaDawn": 1
+          }
+        },
+        {
+          "source": "populated-reference",
+          "calls": {
+            "LimFeaOptions": 16,
+            "MakeLimFeaMenu": 16,
+            "ResetFeaSR": 1,
+            "ResetFeaLR": 1,
+            "ResetFeaDawn": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "ammunition",
+      "page": 1,
+      "title": "Ammunition and Reload",
+      "status": "partial",
+      "sourceCalls": [
+        "LoadAmmo"
+      ],
+      "supported": [
+        "Two saved trackers, 8/10/20/50-position glyph variants, use/undo and reload without adding stock."
+      ],
+      "remaining": [
+        "Finish source-branch review; inventory and tracker quantities remain explicit separate controls."
+      ],
+      "implementation": [
+        "js/modules/character-paper-combat.js",
+        "js/modules/character-paper-combat-ui.js"
+      ],
+      "tests": [
+        "tests/adobe-combat-feats-equipment-browser.cjs"
+      ],
+      "sourceOccurrences": [
+        {
+          "source": "paper-template",
+          "calls": {
+            "LoadAmmo": 2
+          }
+        },
+        {
+          "source": "populated-reference",
+          "calls": {
+            "LoadAmmo": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "feats",
+      "page": 2,
+      "title": "Feat selection and copied sheet text",
+      "status": "partial",
+      "sourceCalls": [
+        "MakeFeatMenu_FeatOptions",
+        "MakeFeatMenu",
+        "FeatOptions"
+      ],
+      "supported": [
+        "Native source/edition choices, prerequisites, editable player-owned text copies and granted spell choices."
+      ],
+      "remaining": [
+        "Remaining original feat-row/menu variants and conditional effects."
+      ],
+      "implementation": [
+        "js/modules/character-adobe-feat-ui.js",
+        "js/modules/character-feat-rules.js"
+      ],
+      "tests": [
+        "tests/adobe-native-feats-browser.cjs",
+        "tests/adobe-player-feats-browser.cjs",
+        "tests/adobe-personal-feats-browser.cjs"
+      ],
+      "sourceOccurrences": [
+        {
+          "source": "paper-template",
+          "calls": {
+            "MakeFeatMenu_FeatOptions": 12
+          }
+        },
+        {
+          "source": "populated-reference",
+          "calls": {
+            "MakeFeatMenu": 12,
+            "FeatOptions": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "inventory",
+      "page": 2,
+      "title": "Equipment, packs, gear, tools and row menus",
+      "status": "partial",
+      "sourceCalls": [
+        "InventoryLineOptions",
+        "MakeInventoryLineMenu",
+        "InventoryOptions",
+        "MakeInventoryMenu"
+      ],
+      "supported": [
+        "Packs, 106 gear and 37 tool catalogue entries; background equipment, row/column/page commands and quantity combining.",
+        "Owned containers show carrier/path and explicit placement previews; companion equipment has its own 17-row table."
+      ],
+      "remaining": [
+        "Metric/imperial settings, further free-text/synonym/nonnumeric recognition and remaining companion row/footer commands.",
+        "Full volume/compartment allocation and remaining item/base-gear variants."
+      ],
+      "implementation": [
+        "js/modules/character-paper-gear-ui.js",
+        "js/modules/character-paper-inventory.js",
+        "js/modules/character-item-containers-ui.js",
+        "js/modules/character-companion-equipment-ui.js"
+      ],
+      "tests": [
+        "tests/adobe-gear-catalog-browser.cjs",
+        "tests/adobe-gear-page-transfers-browser.cjs",
+        "tests/adobe-gear-combining-browser.cjs",
+        "tests/adobe-companion-equipment-browser.cjs"
+      ],
+      "sourceOccurrences": [
+        {
+          "source": "paper-template",
+          "calls": {
+            "InventoryLineOptions": 143,
+            "MakeInventoryLineMenu": 143,
+            "InventoryOptions": 1,
+            "MakeInventoryMenu": 1
+          }
+        },
+        {
+          "source": "populated-reference",
+          "calls": {
+            "InventoryLineOptions": 143,
+            "MakeInventoryLineMenu": 143,
+            "InventoryOptions": 1,
+            "MakeInventoryMenu": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "weight",
+      "page": 2,
+      "title": "Carried weight and section switches",
+      "status": "partial",
+      "sourceCalls": [
+        "WeightToCalc_Button"
+      ],
+      "supported": [
+        "Twelve section weight flags, per-column subtotals, coin choice, empty quantity as one, carrying/encumbrance and supported movement consequences."
+      ],
+      "remaining": [
+        "Remaining original unit options and class/form-specific carrying inheritance."
+      ],
+      "implementation": [
+        "js/modules/character-carrying.js",
+        "js/modules/character-paper-weight.js"
+      ],
+      "tests": [
+        "tests/adobe-weight-settings-browser.cjs",
+        "tests/adobe-weight-subtotals-browser.cjs"
+      ],
+      "sourceOccurrences": [
+        {
+          "source": "paper-template",
+          "calls": {
+            "WeightToCalc_Button": 1
+          }
+        },
+        {
+          "source": "populated-reference",
+          "calls": {
+            "WeightToCalc_Button": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "magic-items",
+      "page": 2,
+      "title": "Magic items, variants and attunement",
+      "status": "partial",
+      "sourceCalls": [
+        "MakeMagicItemMenu_MagicItemOptions",
+        "MakeMagicItemMenu",
+        "MagicItemOptions"
+      ],
+      "supported": [
+        "Owned-item controls, attunement circles, inventory attuned footer, saved row order and supported base/generic variants and effects."
+      ],
+      "remaining": [
+        "Optional per-item attunement-checkbox visibility, remaining base-gear variants and conditional powers."
+      ],
+      "implementation": [
+        "js/modules/character-paper-magic-ui.js",
+        "js/modules/character-magic-items.js",
+        "js/modules/character-magic-item-choices.js"
+      ],
+      "tests": [
+        "tests/adobe-magic-menu-browser.cjs",
+        "tests/adobe-magic-variant-browser.cjs",
+        "tests/adobe-magic-footer-browser.cjs",
+        "tests/adobe-attunement-inventory-browser.cjs"
+      ],
+      "sourceOccurrences": [
+        {
+          "source": "paper-template",
+          "calls": {
+            "MakeMagicItemMenu_MagicItemOptions": 17
+          }
+        },
+        {
+          "source": "populated-reference",
+          "calls": {
+            "MakeMagicItemMenu": 17,
+            "MagicItemOptions": 17
+          }
+        }
+      ]
+    },
+    {
+      "id": "notes-pages",
+      "page": 3,
+      "title": "Notes and page lifecycle",
+      "status": "partial",
+      "sourceCalls": [
+        "MakeNotesMenu_NotesOptions"
+      ],
+      "supported": [
+        "Writing-line settings, journal/continuations, add/hide/remove pages, retained content and restoration."
+      ],
+      "remaining": [
+        "Remaining original layout/reset variants; deleting a page deliberately preserves character data as requested."
+      ],
+      "implementation": [
+        "js/modules/character-adobe-pages.js",
+        "js/modules/character-adobe-stack-ui.js",
+        "js/modules/character-adobe-view.js"
+      ],
+      "tests": [
+        "tests/adobe-page-deletion-browser.cjs",
+        "tests/adobe-page-layout-browser.cjs",
+        "tests/adobe-notes-options-browser.cjs"
+      ],
+      "sourceOccurrences": [
+        {
+          "source": "paper-template",
+          "calls": {
+            "MakeNotesMenu_NotesOptions": 2
+          }
+        },
+        {
+          "source": "populated-reference",
+          "calls": {
+            "MakeNotesMenu_NotesOptions": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "spells",
+      "page": 4,
+      "title": "Spell generation, row presentation and preparation",
+      "status": "partial",
+      "sourceCalls": [
+        "MakePreparedMenu_PreparedOptions",
+        "MakeSpellMenu_SpellOptions",
+        "SetSpellCheckbox"
+      ],
+      "supported": [
+        "Separate Class/Race/Feat guide, native known/prepared selection, extra/manual spells, editable copied spell rows and short damage/area descriptions."
+      ],
+      "remaining": [
+        "Remaining source-specific race/feat picker layouts, slot/icon menus and original row variants."
+      ],
+      "implementation": [
+        "js/modules/character-adobe-spell-ui.js",
+        "js/modules/character-spellcasting.js",
+        "js/modules/character-adobe-fields.js"
+      ],
+      "tests": [
+        "tests/adobe-native-spells-browser.cjs",
+        "tests/adobe-spell-sources-browser.cjs",
+        "tests/adobe-additional-spells-browser.cjs",
+        "tests/adobe-spell-list-browser.cjs"
+      ],
+      "sourceOccurrences": [
+        {
+          "source": "paper-template",
+          "calls": {
+            "MakePreparedMenu_PreparedOptions": 2,
+            "MakeSpellMenu_SpellOptions": 2,
+            "SetSpellCheckbox": 127
+          }
+        },
+        {
+          "source": "populated-reference",
+          "calls": {
+            "MakePreparedMenu_PreparedOptions": 3,
+            "MakeSpellMenu_SpellOptions": 3,
+            "SetSpellCheckbox": 183
+          }
+        }
+      ]
+    },
+    {
+      "id": "spell-glossary",
+      "page": 4,
+      "title": "Spell glossary menus",
+      "status": "needs-review",
+      "sourceCalls": [
+        "MakeGlossMenu_GlossOptions"
+      ],
+      "supported": [
+        "Read-only glossary/reference artwork is present."
+      ],
+      "remaining": [
+        "Original interactive glossary menu branches need individual review."
+      ],
+      "implementation": [
+        "js/modules/character-adobe-view.js"
+      ],
+      "tests": [
+        "tests/adobe-spell-pages-browser.cjs"
+      ],
+      "sourceOccurrences": [
+        {
+          "source": "paper-template",
+          "calls": {
+            "MakeGlossMenu_GlossOptions": 2
+          }
+        },
+        {
+          "source": "populated-reference",
+          "calls": {
+            "MakeGlossMenu_GlossOptions": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "companions",
+      "page": 5,
+      "title": "Companions and creature menus",
+      "status": "partial",
+      "sourceCalls": [
+        "MakeCompMenu",
+        "CompOptions"
+      ],
+      "supported": [
+        "Creature/familiar picker, independent cards, HP/recovery, derived attacks, pictures, fields and equipment."
+      ],
+      "remaining": [
+        "Class/level-specific companion scaling and item bonuses; remaining original copy/layout/menu branches."
+      ],
+      "implementation": [
+        "js/modules/character-adobe-pages.js",
+        "js/modules/character-creature-ui.js",
+        "js/modules/character-companion-equipment-ui.js"
+      ],
+      "tests": [
+        "tests/adobe-companions-browser.cjs",
+        "tests/adobe-companion-attacks-browser.cjs",
+        "tests/adobe-companion-images-browser.cjs",
+        "tests/adobe-companion-equipment-browser.cjs"
+      ],
+      "sourceOccurrences": [
+        {
+          "source": "paper-template",
+          "calls": {
+            "MakeCompMenu": 1,
+            "CompOptions": 1
+          }
+        },
+        {
+          "source": "populated-reference",
+          "calls": {
+            "MakeCompMenu": 1,
+            "CompOptions": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "wild-shape",
+      "page": 5,
+      "title": "Wild Shape",
+      "status": "partial",
+      "sourceCalls": [
+        "MakeWildshapeMenu",
+        "WildshapeOptions"
+      ],
+      "supported": [
+        "Edition-aware form choices, shared use/return commands, 2014 separate HP and revised form rules."
+      ],
+      "remaining": [
+        "Remaining original hit-die metadata and further conditional source menus."
+      ],
+      "implementation": [
+        "js/modules/character-adobe-pages.js",
+        "js/modules/character-wild-shape.js"
+      ],
+      "tests": [
+        "tests/adobe-wild-shape-browser.cjs"
+      ],
+      "sourceOccurrences": [
+        {
+          "source": "paper-template",
+          "calls": {
+            "MakeWildshapeMenu": 1,
+            "WildshapeOptions": 1
+          }
+        },
+        {
+          "source": "populated-reference",
+          "calls": {
+            "MakeWildshapeMenu": 1,
+            "WildshapeOptions": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "adventure-log",
+      "page": 6,
+      "title": "Adventure Log pages and entries",
+      "status": "partial",
+      "sourceCalls": [
+        "MakeAdvLogLineMenu_AdvLogLineOptions",
+        "MakeAdvLogMenu_AdvLogOptions"
+      ],
+      "supported": [
+        "Six-entry pages, 120-entry bound, row operations, signed exact-cents balances and carry-forward arithmetic."
+      ],
+      "remaining": [
+        "Controlled character XP/coin/item transfer and original date/page options."
+      ],
+      "implementation": [
+        "js/modules/character-adventure-log.js",
+        "js/modules/character-paper-log-ui.js"
+      ],
+      "tests": [
+        "tests/adobe-adventure-log-browser.cjs",
+        "tests/adobe-log-operations-browser.cjs",
+        "tests/adobe-log-menus-browser.cjs"
+      ],
+      "sourceOccurrences": [
+        {
+          "source": "paper-template",
+          "calls": {
+            "MakeAdvLogLineMenu_AdvLogLineOptions": 6,
+            "MakeAdvLogMenu_AdvLogOptions": 1
+          }
+        },
+        {
+          "source": "populated-reference",
+          "calls": {
+            "MakeAdvLogLineMenu_AdvLogLineOptions": 6,
+            "MakeAdvLogMenu_AdvLogOptions": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "icons",
+      "page": 6,
+      "title": "Header, faction and Adventure League icons",
+      "status": "partial",
+      "sourceCalls": [
+        "MakeIconMenu_IconOptions"
+      ],
+      "supported": [
+        "13 class icons, 15 faction variants, 10 league seasons, private images, preview/Apply/Cancel and print flags."
+      ],
+      "remaining": [
+        "PDF import/conversion and remaining source reset variants."
+      ],
+      "implementation": [
+        "js/modules/character-paper-icons-ui.js"
+      ],
+      "tests": [
+        "tests/adobe-paper-icons-browser.cjs"
+      ],
+      "sourceOccurrences": [
+        {
+          "source": "paper-template",
+          "calls": {
+            "MakeIconMenu_IconOptions": 7
+          }
+        },
+        {
+          "source": "populated-reference",
+          "calls": {
+            "MakeIconMenu_IconOptions": 7
+          }
+        }
+      ]
+    },
+    {
+      "id": "global-settings",
+      "page": 7,
+      "title": "Global toolbar, source/automation/reset settings",
+      "status": "needs-review",
+      "sourceCalls": [
+        "MakeButtons"
+      ],
+      "supported": [
+        "Web save/export, page management, shared dialogs and native print controls."
+      ],
+      "remaining": [
+        "Enumerate remaining global toolbar and dynamic source/automation/layout/reset branches individually.",
+        "A routed button alone does not demonstrate parity with all its source-menu options."
+      ],
+      "implementation": [
+        "js/modules/character-adobe-view.js",
+        "js/modules/character-adobe-stack-ui.js"
+      ],
+      "tests": [
+        "tests/adobe-page-choices-browser.cjs",
+        "tests/adobe-multipage-print-browser.cjs"
+      ],
+      "sourceOccurrences": [
+        {
+          "source": "paper-template",
+          "calls": {
+            "MakeButtons": 1
+          }
+        },
+        {
+          "source": "populated-reference",
+          "calls": {
+            "MakeButtons": 1
+          }
+        }
+      ]
+    }
+  ],
+  "unresolvedCalls": [],
+  "dynamicReviewQueue": [
+    {
+      "source": "paper-template",
+      "status": "needs-review",
+      "sites": 287,
+      "modules": {
+        "AbilityScores": 16,
+        "ClassSelection": 55,
+        "Functions1": 38,
+        "Functions2": 16,
+        "Functions3": 19,
+        "FunctionsImport": 30,
+        "FunctionsResources": 33,
+        "FunctionsSpells": 45,
+        "Lists": 35
+      }
+    },
+    {
+      "source": "populated-reference",
+      "status": "needs-review",
+      "sites": 428,
+      "modules": {
+        "AbilityScores": 44,
+        "ClassSelection": 55,
+        "Functions1": 38,
+        "Functions2": 15,
+        "FunctionsImport": 29,
+        "FunctionsResources": 32,
+        "FunctionsSpells": 181,
+        "Lists": 34
+      }
+    }
+  ],
+  "limitations": [
+    "Repeated templates and artwork are not distinct player features.",
+    "Calls are routing evidence; nested menu branches require explicit review.",
+    "Unexpanded dynamic sites, calculated-field events and visual/print equivalence remain separate review work.",
+    "The populated 12.999 reference and the 13.0.4 paper template are different source versions.",
+    "Rule support for 2014/2024 is audited separately; an adapter is not full automation."
+  ]
+}

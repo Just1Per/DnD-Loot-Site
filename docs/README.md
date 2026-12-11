@@ -1,6 +1,6 @@
 # Dokumentation — aktuelle indgange
 
-Opdateret 3. december 2026. Start her frem for at følge en gammel PR-instruktion
+Opdateret 11. december 2026. Start her frem for at følge en gammel PR-instruktion
 eller et historisk release-checkpoint. Historik, beslutninger, kildebevis og
 recovery-vejledninger bevares i deres oprindelige filer.
 
@@ -9,6 +9,8 @@ recovery-vejledninger bevares i deres oprindelige filer.
 - [Adobe character sheet: backlog og leverancer](adobe-sheet-backlog.md).
   Adobe er den offentlige visning. Bevar de fælles formularer og komponenter,
   som popups stadig bruger; den gamle Standard-kode er ikke klar til sletning.
+- [Aktuel Adobe-funktionsaudit](adobe-inventory/function-parity.md): 23 funktionsgrupper,
+  kildeversioner, kode/testhenvisninger og åbne menugrene. Ingen fuld parity er erklæret.
 - [Regelautomatisering: aktuel audit](rule-automation-audit.md) og
   [implementering/afgrænsning](rule-automation-expansion.md). Alle 186 subclasses
   har adapters. Audit-JSON er grundlaget for de resterende manuelle mekanikker.

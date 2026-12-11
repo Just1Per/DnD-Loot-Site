@@ -1,0 +1,417 @@
+# Current Adobe function parity review
+
+Current function-family review, not a completion percentage or a full dynamic-menu branch audit.
+
+Use this review for current scope; [web-bindings.md](web-bindings.md) retains detailed historical checkpoints. No full-parity percentage is asserted.
+
+## References
+
+- **MPMB 13.0.4 Printer Friendly** (`paper-template`): 567 button occurrences; 287 dynamic UI sites. SHA-256 `2f81ae4d45a726d6a59910db6ffd2afdce4aa470a1f4f78c4f186eef195032b6`.
+- **MPMB 12.999 Printer Friendly** (`populated-reference`): 632 button occurrences; 428 dynamic UI sites. SHA-256 `42fd3f41c926ffe1318062dd6ca43c3ce47d0891c003758f8890c7b773ca6190`.
+
+The populated original is version 12.999. The web paper geometry uses 13.0.4. The scans contain metadata only; neither source version is silently substituted for the other.
+
+## Review in sheet order
+
+| Order | Function family | Status | Confirmed remaining work |
+|---|---|---|---|
+| 1 | [Ability scores and component editor](#abilities) | partial | Optional Honor/Sanity and remaining original advanced ability/training workflows need a separate source-branch review. |
+| 1 | [Experience and level advancement](#experience) | partial | Review all original XP dialog branches against both PDF versions. |
+| 1 | [Classes and progression](#classes) | partial | Remaining class-menu training/progression branches. 186 subclass adapters are partial mechanics support, not proof of Adobe source parity. |
+| 1 | [Race/species and background choices](#origins) | partial | Remaining source-specific background extra-choice menus and original race-menu branches. |
+| 1 | [Skills, saves and modifiers](#skills) | partial | Check remaining original menu branches; arbitrary source code expressions are intentionally unsupported. |
+| 1 | [Hit points, maximum HP and recovery](#hit-points) | partial | Review remaining character and companion source menu variants. |
+| 1 | [Armor, saves and spell DC display](#defenses) | partial | Source branch review of remaining field-specific modifiers. |
+| 1 | [Attack rows and row menus](#attacks) | partial | Conditional spell/item damage and further original recognition/menu branches. |
+| 1 | [Actions, bonus actions and reactions](#actions) | partial | Automatic reminder population for all relevant class and spell effects. |
+| 1 | [Limited features and rest recovery](#resources) | partial | Computed/custom item resource pools and remaining source recovery/menu branches. |
+| 1 | [Ammunition and Reload](#ammunition) | partial | Finish source-branch review; inventory and tracker quantities remain explicit separate controls. |
+| 2 | [Feat selection and copied sheet text](#feats) | partial | Remaining original feat-row/menu variants and conditional effects. |
+| 2 | [Equipment, packs, gear, tools and row menus](#inventory) | partial | Metric/imperial settings, further free-text/synonym/nonnumeric recognition and remaining companion row/footer commands. Full volume/compartment allocation and remaining item/base-gear variants. |
+| 2 | [Carried weight and section switches](#weight) | partial | Remaining original unit options and class/form-specific carrying inheritance. |
+| 2 | [Magic items, variants and attunement](#magic-items) | partial | Optional per-item attunement-checkbox visibility, remaining base-gear variants and conditional powers. |
+| 3 | [Notes and page lifecycle](#notes-pages) | partial | Remaining original layout/reset variants; deleting a page deliberately preserves character data as requested. |
+| 4 | [Spell generation, row presentation and preparation](#spells) | partial | Remaining source-specific race/feat picker layouts, slot/icon menus and original row variants. |
+| 4 | [Spell glossary menus](#spell-glossary) | needs-review | Original interactive glossary menu branches need individual review. |
+| 5 | [Companions and creature menus](#companions) | partial | Class/level-specific companion scaling and item bonuses; remaining original copy/layout/menu branches. |
+| 5 | [Wild Shape](#wild-shape) | partial | Remaining original hit-die metadata and further conditional source menus. |
+| 6 | [Adventure Log pages and entries](#adventure-log) | partial | Controlled character XP/coin/item transfer and original date/page options. |
+| 6 | [Header, faction and Adventure League icons](#icons) | partial | PDF import/conversion and remaining source reset variants. |
+| 7 | [Global toolbar, source/automation/reset settings](#global-settings) | needs-review | Enumerate remaining global toolbar and dynamic source/automation/layout/reset branches individually. A routed button alone does not demonstrate parity with all its source-menu options. |
+
+<a id="abilities"></a>
+
+### Ability scores and component editor
+
+**Status:** partial.
+
+- Delivered: Six entered scores, 27-point buy, edition-specific origin choices, effective totals, saves and skills.
+- Delivered: Applied origin, feat, class and equipment contributions; explicit level increase, magic adjustment and minimum, with transactional Apply/Cancel.
+- Open: Optional Honor/Sanity and remaining original advanced ability/training workflows need a separate source-branch review.
+
+Source review: `12.999` · `AbilityScores` · `AbilityScores_Button`, `ASCalcTotal`, `ASCalcPointBuy`. Six-ability component arithmetic and magic floor; no script execution.
+
+Original button callbacks: field/dialog workflow, not a pushbutton callback.
+
+Implementation: [character-adobe-ability-ui.js](../../js/modules/character-adobe-ability-ui.js), [character-sheet-model.js](../../js/modules/character-sheet-model.js), [character-rules.js](../../js/modules/character-rules.js).
+
+Regressions: [ability-components.cjs](../../tests/ability-components.cjs), [adobe-ability-components-browser.cjs](../../tests/adobe-ability-components-browser.cjs), [adobe-origin-ability-bonuses-browser.cjs](../../tests/adobe-origin-ability-bonuses-browser.cjs), [adobe-native-abilities-browser.cjs](../../tests/adobe-native-abilities-browser.cjs).
+
+<a id="experience"></a>
+
+### Experience and level advancement
+
+**Status:** partial.
+
+- Delivered: Saved experience preference, XP entry/bonus, next-level threshold and shared level/class workflows.
+- Open: Review all original XP dialog branches against both PDF versions.
+
+Original button callbacks: `AddExperiencePoints`.
+
+Implementation: [character-adobe-class-ui.js](../../js/modules/character-adobe-class-ui.js).
+
+Regressions: [adobe-native-classes-browser.cjs](../../tests/adobe-native-classes-browser.cjs).
+
+<a id="classes"></a>
+
+### Classes and progression
+
+**Status:** partial.
+
+- Delivered: Native multiclass and subclass choices, capped actual class levels and shared feature/resource calculations.
+- Open: Remaining class-menu training/progression branches.
+- Open: 186 subclass adapters are partial mechanics support, not proof of Adobe source parity.
+
+Original button callbacks: `MakeClassMenu`, `ClassFeatureOptions`.
+
+Implementation: [character-adobe-class-ui.js](../../js/modules/character-adobe-class-ui.js), [character-class-feature-choices.js](../../js/modules/character-class-feature-choices.js).
+
+Regressions: [adobe-native-classes-browser.cjs](../../tests/adobe-native-classes-browser.cjs).
+
+<a id="origins"></a>
+
+### Race/species and background choices
+
+**Status:** partial.
+
+- Delivered: Pinned origin selectors, editable racial/background text, starting ability choices and source-aware granted spell choices.
+- Open: Remaining source-specific background extra-choice menus and original race-menu branches.
+
+Original button callbacks: `MakeRaceMenu`, `RaceFeatureOptions`, `MakeBackgroundMenu`, `BackgroundOptions`.
+
+Implementation: [character-adobe-builder-ui.js](../../js/modules/character-adobe-builder-ui.js), [character-racial-trait-text.js](../../js/modules/character-racial-trait-text.js), [character-background-features.js](../../js/modules/character-background-features.js).
+
+Regressions: [adobe-pinned-origins-browser.cjs](../../tests/adobe-pinned-origins-browser.cjs), [adobe-background-feature-weight-browser.cjs](../../tests/adobe-background-feature-weight-browser.cjs), [adobe-origin-ability-bonuses-browser.cjs](../../tests/adobe-origin-ability-bonuses-browser.cjs).
+
+<a id="skills"></a>
+
+### Skills, saves and modifiers
+
+**Status:** partial.
+
+- Delivered: Native training, protected inherited expertise, ordering, bounded formulas and shared proficiency modifiers.
+- Open: Check remaining original menu branches; arbitrary source code expressions are intentionally unsupported.
+
+Original button callbacks: `MakeSkillsMenu_SkillsOptions`.
+
+Implementation: [character-modifier-ui.js](../../js/modules/character-modifier-ui.js), [character-modifiers.js](../../js/modules/character-modifiers.js), [character-adobe-ability-ui.js](../../js/modules/character-adobe-ability-ui.js).
+
+Regressions: [adobe-native-abilities-browser.cjs](../../tests/adobe-native-abilities-browser.cjs), [adobe-skill-hover-browser.cjs](../../tests/adobe-skill-hover-browser.cjs).
+
+<a id="hit-points"></a>
+
+### Hit points, maximum HP and recovery
+
+**Status:** partial.
+
+- Delivered: Fixed/rolled/manual maximum HP, native recovery previews, class/Constitution effects and separate companion HP.
+- Open: Review remaining character and companion source menu variants.
+
+Original button callbacks: `MakeHPMenu_HPOptions`, `HealItNow`.
+
+Implementation: [character-hit-point-ui.js](../../js/modules/character-hit-point-ui.js), [character-hit-point-options.js](../../js/modules/character-hit-point-options.js), [character-companion-hp-ui.js](../../js/modules/character-companion-hp-ui.js).
+
+Regressions: [adobe-hp-methods-browser.cjs](../../tests/adobe-hp-methods-browser.cjs), [adobe-hp-flyout-browser.cjs](../../tests/adobe-hp-flyout-browser.cjs), [adobe-companion-hp-browser.cjs](../../tests/adobe-companion-hp-browser.cjs).
+
+<a id="defenses"></a>
+
+### Armor, saves and spell DC display
+
+**Status:** partial.
+
+- Delivered: Shared armor/shield and class defenses, additive AC parts, primary/secondary casting ability and independent displayed DC adjustment.
+- Open: Source branch review of remaining field-specific modifiers.
+
+Original button callbacks: `Toggle2ndAbilityDC`.
+
+Implementation: [character-adobe-fields.js](../../js/modules/character-adobe-fields.js), [character-adobe-view.js](../../js/modules/character-adobe-view.js), [character-equipment.js](../../js/modules/character-equipment.js).
+
+Regressions: [adobe-defenses-dc-browser.cjs](../../tests/adobe-defenses-dc-browser.cjs), [adobe-dc-ability-controls-browser.cjs](../../tests/adobe-dc-ability-controls-browser.cjs).
+
+<a id="attacks"></a>
+
+### Attack rows and row menus
+
+**Status:** partial.
+
+- Delivered: Recognized weapons/enhancements, shared attack/damage, five stable rows, move/insert/clear/delete and inventory reference copy.
+- Open: Conditional spell/item damage and further original recognition/menu branches.
+
+Original button callbacks: `MakeWeaponMenu`, `WeaponOptions`.
+
+Implementation: [character-named-equipment-ui.js](../../js/modules/character-named-equipment-ui.js), [character-actions.js](../../js/modules/character-actions.js).
+
+Regressions: [adobe-attack-menus-browser.cjs](../../tests/adobe-attack-menus-browser.cjs), [adobe-attack-access-browser.cjs](../../tests/adobe-attack-access-browser.cjs), [adobe-attack-choice-flyout-browser.cjs](../../tests/adobe-attack-choice-flyout-browser.cjs).
+
+<a id="actions"></a>
+
+### Actions, bonus actions and reactions
+
+**Status:** partial.
+
+- Delivered: Twelve saved rows per group, row operations and overflow moves; supported feat reaction reminders.
+- Open: Automatic reminder population for all relevant class and spell effects.
+
+Original button callbacks: `MakeActionMenu_ActionOptions`, `MakeActionMenu`, `ActionOptions`.
+
+Implementation: [character-paper-combat.js](../../js/modules/character-paper-combat.js), [character-paper-combat-ui.js](../../js/modules/character-paper-combat-ui.js).
+
+Regressions: [adobe-feat-reactions-browser.cjs](../../tests/adobe-feat-reactions-browser.cjs), [adobe-combat-feats-equipment-browser.cjs](../../tests/adobe-combat-feats-equipment-browser.cjs).
+
+<a id="resources"></a>
+
+### Limited features and rest recovery
+
+**Status:** partial.
+
+- Delivered: Derived resources, bounded spending/undo, short/long/dawn recovery and original row operations.
+- Open: Computed/custom item resource pools and remaining source recovery/menu branches.
+
+Original button callbacks: `LimFeaOptions`, `MakeLimFeaMenu`, `ResetFeaSR`, `ResetFeaLR`, `ResetFeaDawn`.
+
+Implementation: [character-paper-resource-ui.js](../../js/modules/character-paper-resource-ui.js), [character-item-resources.js](../../js/modules/character-item-resources.js), [character-item-resource-ui.js](../../js/modules/character-item-resource-ui.js).
+
+Regressions: [adobe-resource-menus-browser.cjs](../../tests/adobe-resource-menus-browser.cjs), [adobe-item-resources-browser.cjs](../../tests/adobe-item-resources-browser.cjs), [adobe-feature-counters-browser.cjs](../../tests/adobe-feature-counters-browser.cjs).
+
+<a id="ammunition"></a>
+
+### Ammunition and Reload
+
+**Status:** partial.
+
+- Delivered: Two saved trackers, 8/10/20/50-position glyph variants, use/undo and reload without adding stock.
+- Open: Finish source-branch review; inventory and tracker quantities remain explicit separate controls.
+
+Original button callbacks: `LoadAmmo`.
+
+Implementation: [character-paper-combat.js](../../js/modules/character-paper-combat.js), [character-paper-combat-ui.js](../../js/modules/character-paper-combat-ui.js).
+
+Regressions: [adobe-combat-feats-equipment-browser.cjs](../../tests/adobe-combat-feats-equipment-browser.cjs).
+
+<a id="feats"></a>
+
+### Feat selection and copied sheet text
+
+**Status:** partial.
+
+- Delivered: Native source/edition choices, prerequisites, editable player-owned text copies and granted spell choices.
+- Open: Remaining original feat-row/menu variants and conditional effects.
+
+Original button callbacks: `MakeFeatMenu_FeatOptions`, `MakeFeatMenu`, `FeatOptions`.
+
+Implementation: [character-adobe-feat-ui.js](../../js/modules/character-adobe-feat-ui.js), [character-feat-rules.js](../../js/modules/character-feat-rules.js).
+
+Regressions: [adobe-native-feats-browser.cjs](../../tests/adobe-native-feats-browser.cjs), [adobe-player-feats-browser.cjs](../../tests/adobe-player-feats-browser.cjs), [adobe-personal-feats-browser.cjs](../../tests/adobe-personal-feats-browser.cjs).
+
+<a id="inventory"></a>
+
+### Equipment, packs, gear, tools and row menus
+
+**Status:** partial.
+
+- Delivered: Packs, 106 gear and 37 tool catalogue entries; background equipment, row/column/page commands and quantity combining.
+- Delivered: Owned containers show carrier/path and explicit placement previews; companion equipment has its own 17-row table.
+- Open: Metric/imperial settings, further free-text/synonym/nonnumeric recognition and remaining companion row/footer commands.
+- Open: Full volume/compartment allocation and remaining item/base-gear variants.
+
+Original button callbacks: `InventoryLineOptions`, `MakeInventoryLineMenu`, `InventoryOptions`, `MakeInventoryMenu`.
+
+Implementation: [character-paper-gear-ui.js](../../js/modules/character-paper-gear-ui.js), [character-paper-inventory.js](../../js/modules/character-paper-inventory.js), [character-item-containers-ui.js](../../js/modules/character-item-containers-ui.js), [character-companion-equipment-ui.js](../../js/modules/character-companion-equipment-ui.js).
+
+Regressions: [adobe-gear-catalog-browser.cjs](../../tests/adobe-gear-catalog-browser.cjs), [adobe-gear-page-transfers-browser.cjs](../../tests/adobe-gear-page-transfers-browser.cjs), [adobe-gear-combining-browser.cjs](../../tests/adobe-gear-combining-browser.cjs), [adobe-companion-equipment-browser.cjs](../../tests/adobe-companion-equipment-browser.cjs).
+
+<a id="weight"></a>
+
+### Carried weight and section switches
+
+**Status:** partial.
+
+- Delivered: Twelve section weight flags, per-column subtotals, coin choice, empty quantity as one, carrying/encumbrance and supported movement consequences.
+- Open: Remaining original unit options and class/form-specific carrying inheritance.
+
+Original button callbacks: `WeightToCalc_Button`.
+
+Implementation: [character-carrying.js](../../js/modules/character-carrying.js), [character-paper-weight.js](../../js/modules/character-paper-weight.js).
+
+Regressions: [adobe-weight-settings-browser.cjs](../../tests/adobe-weight-settings-browser.cjs), [adobe-weight-subtotals-browser.cjs](../../tests/adobe-weight-subtotals-browser.cjs).
+
+<a id="magic-items"></a>
+
+### Magic items, variants and attunement
+
+**Status:** partial.
+
+- Delivered: Owned-item controls, attunement circles, inventory attuned footer, saved row order and supported base/generic variants and effects.
+- Open: Optional per-item attunement-checkbox visibility, remaining base-gear variants and conditional powers.
+
+Original button callbacks: `MakeMagicItemMenu_MagicItemOptions`, `MakeMagicItemMenu`, `MagicItemOptions`.
+
+Implementation: [character-paper-magic-ui.js](../../js/modules/character-paper-magic-ui.js), [character-magic-items.js](../../js/modules/character-magic-items.js), [character-magic-item-choices.js](../../js/modules/character-magic-item-choices.js).
+
+Regressions: [adobe-magic-menu-browser.cjs](../../tests/adobe-magic-menu-browser.cjs), [adobe-magic-variant-browser.cjs](../../tests/adobe-magic-variant-browser.cjs), [adobe-magic-footer-browser.cjs](../../tests/adobe-magic-footer-browser.cjs), [adobe-attunement-inventory-browser.cjs](../../tests/adobe-attunement-inventory-browser.cjs).
+
+<a id="notes-pages"></a>
+
+### Notes and page lifecycle
+
+**Status:** partial.
+
+- Delivered: Writing-line settings, journal/continuations, add/hide/remove pages, retained content and restoration.
+- Open: Remaining original layout/reset variants; deleting a page deliberately preserves character data as requested.
+
+Original button callbacks: `MakeNotesMenu_NotesOptions`.
+
+Implementation: [character-adobe-pages.js](../../js/modules/character-adobe-pages.js), [character-adobe-stack-ui.js](../../js/modules/character-adobe-stack-ui.js), [character-adobe-view.js](../../js/modules/character-adobe-view.js).
+
+Regressions: [adobe-page-deletion-browser.cjs](../../tests/adobe-page-deletion-browser.cjs), [adobe-page-layout-browser.cjs](../../tests/adobe-page-layout-browser.cjs), [adobe-notes-options-browser.cjs](../../tests/adobe-notes-options-browser.cjs).
+
+<a id="spells"></a>
+
+### Spell generation, row presentation and preparation
+
+**Status:** partial.
+
+- Delivered: Separate Class/Race/Feat guide, native known/prepared selection, extra/manual spells, editable copied spell rows and short damage/area descriptions.
+- Open: Remaining source-specific race/feat picker layouts, slot/icon menus and original row variants.
+
+Original button callbacks: `MakePreparedMenu_PreparedOptions`, `MakeSpellMenu_SpellOptions`, `SetSpellCheckbox`.
+
+Implementation: [character-adobe-spell-ui.js](../../js/modules/character-adobe-spell-ui.js), [character-spellcasting.js](../../js/modules/character-spellcasting.js), [character-adobe-fields.js](../../js/modules/character-adobe-fields.js).
+
+Regressions: [adobe-native-spells-browser.cjs](../../tests/adobe-native-spells-browser.cjs), [adobe-spell-sources-browser.cjs](../../tests/adobe-spell-sources-browser.cjs), [adobe-additional-spells-browser.cjs](../../tests/adobe-additional-spells-browser.cjs), [adobe-spell-list-browser.cjs](../../tests/adobe-spell-list-browser.cjs).
+
+<a id="spell-glossary"></a>
+
+### Spell glossary menus
+
+**Status:** needs-review.
+
+- Delivered: Read-only glossary/reference artwork is present.
+- Open: Original interactive glossary menu branches need individual review.
+
+Original button callbacks: `MakeGlossMenu_GlossOptions`.
+
+Implementation: [character-adobe-view.js](../../js/modules/character-adobe-view.js).
+
+Regressions: [adobe-spell-pages-browser.cjs](../../tests/adobe-spell-pages-browser.cjs).
+
+<a id="companions"></a>
+
+### Companions and creature menus
+
+**Status:** partial.
+
+- Delivered: Creature/familiar picker, independent cards, HP/recovery, derived attacks, pictures, fields and equipment.
+- Open: Class/level-specific companion scaling and item bonuses; remaining original copy/layout/menu branches.
+
+Original button callbacks: `MakeCompMenu`, `CompOptions`.
+
+Implementation: [character-adobe-pages.js](../../js/modules/character-adobe-pages.js), [character-creature-ui.js](../../js/modules/character-creature-ui.js), [character-companion-equipment-ui.js](../../js/modules/character-companion-equipment-ui.js).
+
+Regressions: [adobe-companions-browser.cjs](../../tests/adobe-companions-browser.cjs), [adobe-companion-attacks-browser.cjs](../../tests/adobe-companion-attacks-browser.cjs), [adobe-companion-images-browser.cjs](../../tests/adobe-companion-images-browser.cjs), [adobe-companion-equipment-browser.cjs](../../tests/adobe-companion-equipment-browser.cjs).
+
+<a id="wild-shape"></a>
+
+### Wild Shape
+
+**Status:** partial.
+
+- Delivered: Edition-aware form choices, shared use/return commands, 2014 separate HP and revised form rules.
+- Open: Remaining original hit-die metadata and further conditional source menus.
+
+Original button callbacks: `MakeWildshapeMenu`, `WildshapeOptions`.
+
+Implementation: [character-adobe-pages.js](../../js/modules/character-adobe-pages.js), [character-wild-shape.js](../../js/modules/character-wild-shape.js).
+
+Regressions: [adobe-wild-shape-browser.cjs](../../tests/adobe-wild-shape-browser.cjs).
+
+<a id="adventure-log"></a>
+
+### Adventure Log pages and entries
+
+**Status:** partial.
+
+- Delivered: Six-entry pages, 120-entry bound, row operations, signed exact-cents balances and carry-forward arithmetic.
+- Open: Controlled character XP/coin/item transfer and original date/page options.
+
+Original button callbacks: `MakeAdvLogLineMenu_AdvLogLineOptions`, `MakeAdvLogMenu_AdvLogOptions`.
+
+Implementation: [character-adventure-log.js](../../js/modules/character-adventure-log.js), [character-paper-log-ui.js](../../js/modules/character-paper-log-ui.js).
+
+Regressions: [adobe-adventure-log-browser.cjs](../../tests/adobe-adventure-log-browser.cjs), [adobe-log-operations-browser.cjs](../../tests/adobe-log-operations-browser.cjs), [adobe-log-menus-browser.cjs](../../tests/adobe-log-menus-browser.cjs).
+
+<a id="icons"></a>
+
+### Header, faction and Adventure League icons
+
+**Status:** partial.
+
+- Delivered: 13 class icons, 15 faction variants, 10 league seasons, private images, preview/Apply/Cancel and print flags.
+- Open: PDF import/conversion and remaining source reset variants.
+
+Original button callbacks: `MakeIconMenu_IconOptions`.
+
+Implementation: [character-paper-icons-ui.js](../../js/modules/character-paper-icons-ui.js).
+
+Regressions: [adobe-paper-icons-browser.cjs](../../tests/adobe-paper-icons-browser.cjs).
+
+<a id="global-settings"></a>
+
+### Global toolbar, source/automation/reset settings
+
+**Status:** needs-review.
+
+- Delivered: Web save/export, page management, shared dialogs and native print controls.
+- Open: Enumerate remaining global toolbar and dynamic source/automation/layout/reset branches individually.
+- Open: A routed button alone does not demonstrate parity with all its source-menu options.
+
+Original button callbacks: `MakeButtons`.
+
+Implementation: [character-adobe-view.js](../../js/modules/character-adobe-view.js), [character-adobe-stack-ui.js](../../js/modules/character-adobe-stack-ui.js).
+
+Regressions: [adobe-page-choices-browser.cjs](../../tests/adobe-page-choices-browser.cjs), [adobe-multipage-print-browser.cjs](../../tests/adobe-multipage-print-browser.cjs).
+
+## Unresolved discovery
+
+- paper-template: 287 dynamic menu/dialog sites await branch-by-branch review.
+- populated-reference: 428 dynamic menu/dialog sites await branch-by-branch review.
+- Unclassified button callbacks: 0. This is routing coverage, not functional completion.
+
+- Repeated templates and artwork are not distinct player features.
+- Calls are routing evidence; nested menu branches require explicit review.
+- Unexpanded dynamic sites, calculated-field events and visual/print equivalence remain separate review work.
+- The populated 12.999 reference and the 13.0.4 paper template are different source versions.
+- Rule support for 2014/2024 is audited separately; an adapter is not full automation.
+
+## Reproduce
+
+`node scripts/audit-adobe-functions.cjs` regenerates this document and its JSON. `--check` rejects stale outputs or newly unclassified callbacks. Manual reviews live in `function-review.json`.
+
+To refresh the populated reference metadata, first verify its printed version label, then scan without executing scripts:
+
+```sh
+python3 scripts/scan-adobe-sheet.py /path/to/reference.pdf --source-version "MPMB 12.999 Printer Friendly" --output /tmp/adobe-reference
+node scripts/audit-adobe-functions.cjs --reference /tmp/adobe-reference/inventory.json
+```
+
+The compact reference snapshot deliberately omits all widget values and source scripts. Updating evidence files never changes a manually reviewed status.

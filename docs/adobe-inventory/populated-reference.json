@@ -1,0 +1,2755 @@
+{
+  "format": 1,
+  "sourceVersion": "MPMB 12.999 Printer Friendly",
+  "sourceSha256": "42fd3f41c926ffe1318062dd6ca43c3ce47d0891c003758f8890c7b773ca6190",
+  "scope": "Static metadata only. Filled values, callback arguments and executable PDF scripts are excluded.",
+  "counts": {
+    "pages": 6,
+    "widgets": 5428,
+    "buttons": 632,
+    "dynamicUI": 428
+  },
+  "buttonCalls": {
+    "ActionOptions": 36,
+    "AddExperiencePoints": 1,
+    "BackgroundOptions": 1,
+    "ClassFeatureOptions": 1,
+    "CompOptions": 1,
+    "FeatOptions": 12,
+    "HealItNow": 2,
+    "InventoryLineOptions": 143,
+    "InventoryOptions": 1,
+    "LimFeaOptions": 16,
+    "LoadAmmo": 2,
+    "MagicItemOptions": 17,
+    "MakeActionMenu": 36,
+    "MakeAdvLogLineMenu_AdvLogLineOptions": 6,
+    "MakeAdvLogMenu_AdvLogOptions": 1,
+    "MakeBackgroundMenu": 1,
+    "MakeButtons": 1,
+    "MakeClassMenu": 1,
+    "MakeCompMenu": 1,
+    "MakeFeatMenu": 12,
+    "MakeGlossMenu_GlossOptions": 3,
+    "MakeHPMenu_HPOptions": 2,
+    "MakeIconMenu_IconOptions": 7,
+    "MakeInventoryLineMenu": 143,
+    "MakeInventoryMenu": 1,
+    "MakeLimFeaMenu": 16,
+    "MakeMagicItemMenu": 17,
+    "MakeNotesMenu_NotesOptions": 1,
+    "MakePreparedMenu_PreparedOptions": 3,
+    "MakeRaceMenu": 1,
+    "MakeSkillsMenu_SkillsOptions": 1,
+    "MakeSpellMenu_SpellOptions": 3,
+    "MakeWeaponMenu": 8,
+    "MakeWildshapeMenu": 1,
+    "RaceFeatureOptions": 1,
+    "ResetFeaDawn": 1,
+    "ResetFeaLR": 1,
+    "ResetFeaSR": 1,
+    "SetSpellCheckbox": 183,
+    "Toggle2ndAbilityDC": 1,
+    "WeaponOptions": 8,
+    "WeightToCalc_Button": 1,
+    "WildshapeOptions": 1
+  },
+  "modules": [
+    {
+      "name": "AbilityScores",
+      "bytes": 39506,
+      "sha256": "ae687acecc55b64ca98099071b43517f5430a2a9bde43da5c6cebe5822628364",
+      "functionDefinitions": 5
+    },
+    {
+      "name": "ClassSelection",
+      "bytes": 49843,
+      "sha256": "8007b48741f0554a8dd71ef53fe2f2b1410a9c100512e591e819ca9c73423515",
+      "functionDefinitions": 5
+    },
+    {
+      "name": "Functions0",
+      "bytes": 33557,
+      "sha256": "3e27d013dc9a9480332719f8c7edf71aaea1cdca5a872484cd55516d34fa44e6",
+      "functionDefinitions": 46
+    },
+    {
+      "name": "Functions1",
+      "bytes": 414411,
+      "sha256": "316ee2c92034f04eff937f558e4bdb716884e696cf38e47d8db5e9f29acc6c35",
+      "functionDefinitions": 179
+    },
+    {
+      "name": "Functions2",
+      "bytes": 272987,
+      "sha256": "ac0d4a4356e3aee2ca42ad72149ee7d77ffc95972fcc58354ca0012b5b194871",
+      "functionDefinitions": 104
+    },
+    {
+      "name": "FunctionsImport",
+      "bytes": 117842,
+      "sha256": "c00e95b6f0261a51a649918541c8c534e6bcd99de715f60397c447d1276d60d8",
+      "functionDefinitions": 24
+    },
+    {
+      "name": "FunctionsResources",
+      "bytes": 41866,
+      "sha256": "d1a70895767147e4854947d8fda951218a3e76aca5660aa28757c00f5da92b4b",
+      "functionDefinitions": 15
+    },
+    {
+      "name": "FunctionsSpells",
+      "bytes": 200637,
+      "sha256": "7e7c81cf826638e2a262b798d17b33602e5565b30752a0062cd12cc1530a1c65",
+      "functionDefinitions": 47
+    },
+    {
+      "name": "Icons",
+      "bytes": 55155,
+      "sha256": "55fe400e0585b1f5b416f16bd13061911fa7a42bad6351c6cf6741d78b3f1e93",
+      "functionDefinitions": 1
+    },
+    {
+      "name": "Lists",
+      "bytes": 65406,
+      "sha256": "41f28029a454ce2674aa171b340eb3baba7cd356dc693c2bc6076a7625ae74c4",
+      "functionDefinitions": 2
+    },
+    {
+      "name": "ListsBackgrounds",
+      "bytes": 3710,
+      "sha256": "1a7d18c63ee58f0f1f15fd1348fa028d569ba4b2f6dd83801b169a11ac59af24",
+      "functionDefinitions": 0
+    },
+    {
+      "name": "ListsClasses",
+      "bytes": 149153,
+      "sha256": "d9ed330cbd03a08c3cb7a3b265ad6ac6cee4e4ad628f98fa7163d8ab62c73d9f",
+      "functionDefinitions": 0
+    },
+    {
+      "name": "ListsCreatures",
+      "bytes": 149130,
+      "sha256": "669166f3f2f37e333c617dfb2295a334aba856e4b22d59af3f96886e59a0ed8f",
+      "functionDefinitions": 0
+    },
+    {
+      "name": "ListsFeats",
+      "bytes": 477,
+      "sha256": "f3205804183b958b00ffad0c61d792bf3dbb1f46a85ded424c54cb7f5a354613",
+      "functionDefinitions": 0
+    },
+    {
+      "name": "ListsGear",
+      "bytes": 49959,
+      "sha256": "f534ba1ed5e4913034ecb77c03cf69c719e3917ff46b665c840b3e210c58d3e6",
+      "functionDefinitions": 0
+    },
+    {
+      "name": "ListsPsionics",
+      "bytes": 149,
+      "sha256": "8cbb8ff3c1108c45cec0ed5de74863be53b747abe566211625dfdcbb10ebbeff",
+      "functionDefinitions": 0
+    },
+    {
+      "name": "ListsRaces",
+      "bytes": 21426,
+      "sha256": "c81f58b59fe02d206ce3350bf96a66c1df0818c8d2761eb7b5a853a4ebf6b538",
+      "functionDefinitions": 0
+    },
+    {
+      "name": "ListsSources",
+      "bytes": 530,
+      "sha256": "5ba2bf855f544afc2d8145e1cf1be5889fcd1bd60d894341155963817e6c11a4",
+      "functionDefinitions": 0
+    },
+    {
+      "name": "ListsSpells",
+      "bytes": 423741,
+      "sha256": "39be477db90568649604b7bdddc1c3b3766961ae8cffe40d8d694404afdfdeb8",
+      "functionDefinitions": 0
+    },
+    {
+      "name": "Shutdown",
+      "bytes": 226,
+      "sha256": "baf72b2155bc42aaf68e272fd27bcc74e7c1d99788133f1f08b0870b02220cdb",
+      "functionDefinitions": 1
+    },
+    {
+      "name": "Startup",
+      "bytes": 1154,
+      "sha256": "38647d50ebb919f724feb1c73d3bb29dbb6e41637cdca11859dc03094cb5f8b8",
+      "functionDefinitions": 1
+    }
+  ],
+  "dynamicUI": [
+    {
+      "module": "AbilityScores",
+      "kind": "dialog",
+      "line": 1341,
+      "review": "unexpanded"
+    },
+    {
+      "module": "AbilityScores",
+      "kind": "dialog-control",
+      "line": 851,
+      "review": "unexpanded"
+    },
+    {
+      "module": "AbilityScores",
+      "kind": "dialog-control",
+      "line": 867,
+      "review": "unexpanded"
+    },
+    {
+      "module": "AbilityScores",
+      "kind": "dialog-control",
+      "line": 873,
+      "review": "unexpanded"
+    },
+    {
+      "module": "AbilityScores",
+      "kind": "dialog-control",
+      "line": 879,
+      "review": "unexpanded"
+    },
+    {
+      "module": "AbilityScores",
+      "kind": "dialog-control",
+      "line": 885,
+      "review": "unexpanded"
+    },
+    {
+      "module": "AbilityScores",
+      "kind": "dialog-control",
+      "line": 891,
+      "review": "unexpanded"
+    },
+    {
+      "module": "AbilityScores",
+      "kind": "dialog-control",
+      "line": 897,
+      "review": "unexpanded"
+    },
+    {
+      "module": "AbilityScores",
+      "kind": "dialog-control",
+      "line": 903,
+      "review": "unexpanded"
+    },
+    {
+      "module": "AbilityScores",
+      "kind": "dialog-control",
+      "line": 1004,
+      "review": "unexpanded"
+    },
+    {
+      "module": "AbilityScores",
+      "kind": "dialog-control",
+      "line": 1010,
+      "review": "unexpanded"
+    },
+    {
+      "module": "AbilityScores",
+      "kind": "dialog-control",
+      "line": 1016,
+      "review": "unexpanded"
+    },
+    {
+      "module": "AbilityScores",
+      "kind": "dialog-control",
+      "line": 1022,
+      "review": "unexpanded"
+    },
+    {
+      "module": "AbilityScores",
+      "kind": "dialog-control",
+      "line": 1028,
+      "review": "unexpanded"
+    },
+    {
+      "module": "AbilityScores",
+      "kind": "dialog-control",
+      "line": 1034,
+      "review": "unexpanded"
+    },
+    {
+      "module": "AbilityScores",
+      "kind": "dialog-control",
+      "line": 1040,
+      "review": "unexpanded"
+    },
+    {
+      "module": "AbilityScores",
+      "kind": "dialog-control",
+      "line": 1057,
+      "review": "unexpanded"
+    },
+    {
+      "module": "AbilityScores",
+      "kind": "dialog-control",
+      "line": 1063,
+      "review": "unexpanded"
+    },
+    {
+      "module": "AbilityScores",
+      "kind": "dialog-control",
+      "line": 1069,
+      "review": "unexpanded"
+    },
+    {
+      "module": "AbilityScores",
+      "kind": "dialog-control",
+      "line": 1075,
+      "review": "unexpanded"
+    },
+    {
+      "module": "AbilityScores",
+      "kind": "dialog-control",
+      "line": 1081,
+      "review": "unexpanded"
+    },
+    {
+      "module": "AbilityScores",
+      "kind": "dialog-control",
+      "line": 1087,
+      "review": "unexpanded"
+    },
+    {
+      "module": "AbilityScores",
+      "kind": "dialog-control",
+      "line": 1093,
+      "review": "unexpanded"
+    },
+    {
+      "module": "AbilityScores",
+      "kind": "dialog-control",
+      "line": 1110,
+      "review": "unexpanded"
+    },
+    {
+      "module": "AbilityScores",
+      "kind": "dialog-control",
+      "line": 1116,
+      "review": "unexpanded"
+    },
+    {
+      "module": "AbilityScores",
+      "kind": "dialog-control",
+      "line": 1122,
+      "review": "unexpanded"
+    },
+    {
+      "module": "AbilityScores",
+      "kind": "dialog-control",
+      "line": 1128,
+      "review": "unexpanded"
+    },
+    {
+      "module": "AbilityScores",
+      "kind": "dialog-control",
+      "line": 1134,
+      "review": "unexpanded"
+    },
+    {
+      "module": "AbilityScores",
+      "kind": "dialog-control",
+      "line": 1140,
+      "review": "unexpanded"
+    },
+    {
+      "module": "AbilityScores",
+      "kind": "dialog-control",
+      "line": 1146,
+      "review": "unexpanded"
+    },
+    {
+      "module": "AbilityScores",
+      "kind": "dialog-control",
+      "line": 1163,
+      "review": "unexpanded"
+    },
+    {
+      "module": "AbilityScores",
+      "kind": "dialog-control",
+      "line": 1169,
+      "review": "unexpanded"
+    },
+    {
+      "module": "AbilityScores",
+      "kind": "dialog-control",
+      "line": 1175,
+      "review": "unexpanded"
+    },
+    {
+      "module": "AbilityScores",
+      "kind": "dialog-control",
+      "line": 1181,
+      "review": "unexpanded"
+    },
+    {
+      "module": "AbilityScores",
+      "kind": "dialog-control",
+      "line": 1187,
+      "review": "unexpanded"
+    },
+    {
+      "module": "AbilityScores",
+      "kind": "dialog-control",
+      "line": 1193,
+      "review": "unexpanded"
+    },
+    {
+      "module": "AbilityScores",
+      "kind": "dialog-control",
+      "line": 1199,
+      "review": "unexpanded"
+    },
+    {
+      "module": "AbilityScores",
+      "kind": "dialog-control",
+      "line": 1216,
+      "review": "unexpanded"
+    },
+    {
+      "module": "AbilityScores",
+      "kind": "dialog-control",
+      "line": 1222,
+      "review": "unexpanded"
+    },
+    {
+      "module": "AbilityScores",
+      "kind": "dialog-control",
+      "line": 1228,
+      "review": "unexpanded"
+    },
+    {
+      "module": "AbilityScores",
+      "kind": "dialog-control",
+      "line": 1234,
+      "review": "unexpanded"
+    },
+    {
+      "module": "AbilityScores",
+      "kind": "dialog-control",
+      "line": 1240,
+      "review": "unexpanded"
+    },
+    {
+      "module": "AbilityScores",
+      "kind": "dialog-control",
+      "line": 1246,
+      "review": "unexpanded"
+    },
+    {
+      "module": "AbilityScores",
+      "kind": "dialog-control",
+      "line": 1252,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog",
+      "line": 955,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog",
+      "line": 1269,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog",
+      "line": 1478,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 408,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 426,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 444,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 475,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 506,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 511,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 515,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 523,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 542,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 547,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 551,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 559,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 578,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 583,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 587,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 595,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 614,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 619,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 623,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 631,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 650,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 655,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 659,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 667,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 686,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 691,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 695,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 703,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 722,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 727,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 731,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 739,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 758,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 763,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 767,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 775,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 794,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 799,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 803,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 811,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 833,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 906,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 931,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 937,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 1133,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 1139,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 1150,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 1169,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 1188,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 1207,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 1238,
+      "review": "unexpanded"
+    },
+    {
+      "module": "ClassSelection",
+      "kind": "dialog-control",
+      "line": 1352,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions1",
+      "kind": "dialog",
+      "line": 2385,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions1",
+      "kind": "dialog",
+      "line": 6434,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions1",
+      "kind": "dialog",
+      "line": 6589,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions1",
+      "kind": "dialog",
+      "line": 7696,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions1",
+      "kind": "dialog",
+      "line": 9029,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions1",
+      "kind": "dialog",
+      "line": 9206,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions1",
+      "kind": "toolbar",
+      "line": 10,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions1",
+      "kind": "toolbar",
+      "line": 20,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions1",
+      "kind": "toolbar",
+      "line": 30,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions1",
+      "kind": "toolbar",
+      "line": 38,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions1",
+      "kind": "toolbar",
+      "line": 49,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions1",
+      "kind": "toolbar",
+      "line": 60,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions1",
+      "kind": "toolbar",
+      "line": 68,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions1",
+      "kind": "toolbar",
+      "line": 76,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions1",
+      "kind": "toolbar",
+      "line": 84,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions1",
+      "kind": "toolbar",
+      "line": 92,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions1",
+      "kind": "toolbar",
+      "line": 104,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions1",
+      "kind": "toolbar",
+      "line": 115,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions1",
+      "kind": "toolbar",
+      "line": 124,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions1",
+      "kind": "toolbar",
+      "line": 133,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions1",
+      "kind": "toolbar",
+      "line": 142,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions1",
+      "kind": "toolbar",
+      "line": 150,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions1",
+      "kind": "toolbar",
+      "line": 158,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions1",
+      "kind": "toolbar",
+      "line": 167,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions1",
+      "kind": "dialog-control",
+      "line": 7479,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions1",
+      "kind": "dialog-control",
+      "line": 7494,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions1",
+      "kind": "dialog-control",
+      "line": 7509,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions1",
+      "kind": "dialog-control",
+      "line": 7524,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions1",
+      "kind": "dialog-control",
+      "line": 7539,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions1",
+      "kind": "dialog-control",
+      "line": 7554,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions1",
+      "kind": "dialog-control",
+      "line": 7569,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions1",
+      "kind": "dialog-control",
+      "line": 7584,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions1",
+      "kind": "dialog-control",
+      "line": 7599,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions1",
+      "kind": "dialog-control",
+      "line": 7614,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions1",
+      "kind": "dialog-control",
+      "line": 7629,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions1",
+      "kind": "dialog-control",
+      "line": 7644,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions1",
+      "kind": "dialog-control",
+      "line": 7671,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions1",
+      "kind": "dialog-control",
+      "line": 7676,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions2",
+      "kind": "dialog",
+      "line": 1869,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions2",
+      "kind": "dialog",
+      "line": 5152,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions2",
+      "kind": "dialog",
+      "line": 5609,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions2",
+      "kind": "dialog",
+      "line": 5815,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions2",
+      "kind": "dialog",
+      "line": 6866,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions2",
+      "kind": "dialog-control",
+      "line": 1844,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions2",
+      "kind": "dialog-control",
+      "line": 1849,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions2",
+      "kind": "dialog-control",
+      "line": 1854,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions2",
+      "kind": "dialog-control",
+      "line": 5129,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions2",
+      "kind": "dialog-control",
+      "line": 5592,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions2",
+      "kind": "dialog-control",
+      "line": 5755,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions2",
+      "kind": "dialog-control",
+      "line": 5781,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions2",
+      "kind": "dialog-control",
+      "line": 5801,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions2",
+      "kind": "dialog-control",
+      "line": 6719,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Functions2",
+      "kind": "dialog-control",
+      "line": 6736,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsImport",
+      "kind": "dialog",
+      "line": 212,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsImport",
+      "kind": "dialog",
+      "line": 384,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsImport",
+      "kind": "dialog",
+      "line": 1871,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsImport",
+      "kind": "dialog",
+      "line": 2111,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsImport",
+      "kind": "dialog",
+      "line": 2565,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsImport",
+      "kind": "dialog-control",
+      "line": 128,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsImport",
+      "kind": "dialog-control",
+      "line": 149,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsImport",
+      "kind": "dialog-control",
+      "line": 192,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsImport",
+      "kind": "dialog-control",
+      "line": 312,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsImport",
+      "kind": "dialog-control",
+      "line": 320,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsImport",
+      "kind": "dialog-control",
+      "line": 327,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsImport",
+      "kind": "dialog-control",
+      "line": 343,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsImport",
+      "kind": "dialog-control",
+      "line": 349,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsImport",
+      "kind": "dialog-control",
+      "line": 1855,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsImport",
+      "kind": "dialog-control",
+      "line": 2004,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsImport",
+      "kind": "dialog-control",
+      "line": 2010,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsImport",
+      "kind": "dialog-control",
+      "line": 2016,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsImport",
+      "kind": "dialog-control",
+      "line": 2022,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsImport",
+      "kind": "dialog-control",
+      "line": 2028,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsImport",
+      "kind": "dialog-control",
+      "line": 2077,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsImport",
+      "kind": "dialog-control",
+      "line": 2092,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsImport",
+      "kind": "dialog-control",
+      "line": 2447,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsImport",
+      "kind": "dialog-control",
+      "line": 2455,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsImport",
+      "kind": "dialog-control",
+      "line": 2471,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsImport",
+      "kind": "dialog-control",
+      "line": 2497,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsImport",
+      "kind": "dialog-control",
+      "line": 2503,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsImport",
+      "kind": "dialog-control",
+      "line": 2509,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsImport",
+      "kind": "dialog-control",
+      "line": 2515,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsImport",
+      "kind": "dialog-control",
+      "line": 2521,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsResources",
+      "kind": "dialog",
+      "line": 175,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsResources",
+      "kind": "dialog",
+      "line": 708,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsResources",
+      "kind": "dialog",
+      "line": 1157,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsResources",
+      "kind": "dialog-control",
+      "line": 163,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsResources",
+      "kind": "dialog-control",
+      "line": 524,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsResources",
+      "kind": "dialog-control",
+      "line": 531,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsResources",
+      "kind": "dialog-control",
+      "line": 537,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsResources",
+      "kind": "dialog-control",
+      "line": 545,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsResources",
+      "kind": "dialog-control",
+      "line": 549,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsResources",
+      "kind": "dialog-control",
+      "line": 553,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsResources",
+      "kind": "dialog-control",
+      "line": 557,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsResources",
+      "kind": "dialog-control",
+      "line": 573,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsResources",
+      "kind": "dialog-control",
+      "line": 582,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsResources",
+      "kind": "dialog-control",
+      "line": 590,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsResources",
+      "kind": "dialog-control",
+      "line": 612,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsResources",
+      "kind": "dialog-control",
+      "line": 619,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsResources",
+      "kind": "dialog-control",
+      "line": 625,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsResources",
+      "kind": "dialog-control",
+      "line": 631,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsResources",
+      "kind": "dialog-control",
+      "line": 637,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsResources",
+      "kind": "dialog-control",
+      "line": 643,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsResources",
+      "kind": "dialog-control",
+      "line": 654,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsResources",
+      "kind": "dialog-control",
+      "line": 660,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsResources",
+      "kind": "dialog-control",
+      "line": 666,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsResources",
+      "kind": "dialog-control",
+      "line": 672,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsResources",
+      "kind": "dialog-control",
+      "line": 678,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsResources",
+      "kind": "dialog-control",
+      "line": 1105,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsResources",
+      "kind": "dialog-control",
+      "line": 1111,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsResources",
+      "kind": "dialog-control",
+      "line": 1115,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsResources",
+      "kind": "dialog-control",
+      "line": 1119,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsResources",
+      "kind": "dialog-control",
+      "line": 1123,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsResources",
+      "kind": "dialog-control",
+      "line": 1134,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsResources",
+      "kind": "dialog-control",
+      "line": 1144,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog",
+      "line": 3101,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog",
+      "line": 3193,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog",
+      "line": 3277,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog",
+      "line": 3338,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog",
+      "line": 4448,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog",
+      "line": 4492,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1139,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1159,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1175,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1191,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1207,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1223,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1239,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1255,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1271,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1287,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1303,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1319,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1335,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1351,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1367,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1383,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1399,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1438,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1446,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1451,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1456,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1461,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1466,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1471,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1476,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1481,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1486,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1491,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1592,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1600,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1605,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1610,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1615,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1620,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1625,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1630,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1635,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1640,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1645,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1650,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1655,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1660,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1665,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1670,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1675,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1680,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1685,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1703,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1708,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1713,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1718,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1730,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 1989,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2002,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2008,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2012,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2016,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2020,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2031,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2038,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2042,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2169,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2174,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2179,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2184,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2189,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2194,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2199,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2204,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2209,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2214,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2219,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2224,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2229,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2234,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2239,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2244,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2249,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2254,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2259,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2264,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2277,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2282,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2287,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2292,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2297,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2302,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2307,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2312,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2317,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2322,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2327,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2332,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2337,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2342,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2347,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2352,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2357,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2362,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2367,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2372,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2385,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2390,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2395,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2400,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2405,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2410,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2415,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2420,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2425,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2430,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2435,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2440,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2445,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2450,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2455,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2460,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2465,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2470,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2475,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2480,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2493,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2498,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2503,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2508,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2513,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2518,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2523,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2528,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2533,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2538,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2543,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2548,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2553,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2558,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2563,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2568,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2573,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2578,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2583,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2588,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2602,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2733,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2752,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2757,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2762,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2767,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2772,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2777,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2782,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2787,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2792,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2797,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2806,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2811,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2816,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2821,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2826,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2831,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2836,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2841,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2846,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2851,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2860,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2865,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2870,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2875,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2880,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2885,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2890,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2895,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2900,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 2905,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 4437,
+      "review": "unexpanded"
+    },
+    {
+      "module": "FunctionsSpells",
+      "kind": "dialog-control",
+      "line": 4480,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Lists",
+      "kind": "dialog-control",
+      "line": 669,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Lists",
+      "kind": "dialog-control",
+      "line": 673,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Lists",
+      "kind": "dialog-control",
+      "line": 677,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Lists",
+      "kind": "dialog-control",
+      "line": 681,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Lists",
+      "kind": "dialog-control",
+      "line": 685,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Lists",
+      "kind": "dialog-control",
+      "line": 692,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Lists",
+      "kind": "dialog-control",
+      "line": 696,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Lists",
+      "kind": "dialog-control",
+      "line": 700,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Lists",
+      "kind": "dialog-control",
+      "line": 704,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Lists",
+      "kind": "dialog-control",
+      "line": 708,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Lists",
+      "kind": "dialog-control",
+      "line": 712,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Lists",
+      "kind": "dialog-control",
+      "line": 724,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Lists",
+      "kind": "dialog-control",
+      "line": 729,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Lists",
+      "kind": "dialog-control",
+      "line": 750,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Lists",
+      "kind": "dialog-control",
+      "line": 848,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Lists",
+      "kind": "dialog-control",
+      "line": 863,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Lists",
+      "kind": "dialog-control",
+      "line": 878,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Lists",
+      "kind": "dialog-control",
+      "line": 893,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Lists",
+      "kind": "dialog-control",
+      "line": 908,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Lists",
+      "kind": "dialog-control",
+      "line": 1093,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Lists",
+      "kind": "dialog-control",
+      "line": 1098,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Lists",
+      "kind": "dialog-control",
+      "line": 1113,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Lists",
+      "kind": "dialog-control",
+      "line": 1118,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Lists",
+      "kind": "dialog-control",
+      "line": 1409,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Lists",
+      "kind": "dialog-control",
+      "line": 1415,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Lists",
+      "kind": "dialog-control",
+      "line": 1427,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Lists",
+      "kind": "dialog-control",
+      "line": 1433,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Lists",
+      "kind": "dialog-control",
+      "line": 1442,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Lists",
+      "kind": "dialog-control",
+      "line": 1448,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Lists",
+      "kind": "dialog-control",
+      "line": 1466,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Lists",
+      "kind": "dialog-control",
+      "line": 1471,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Lists",
+      "kind": "dialog-control",
+      "line": 1483,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Lists",
+      "kind": "dialog-control",
+      "line": 1493,
+      "review": "unexpanded"
+    },
+    {
+      "module": "Lists",
+      "kind": "dialog-control",
+      "line": 1498,
+      "review": "unexpanded"
+    }
+  ]
+}

@@ -181,3 +181,13 @@ acceptance remains a preview test, not a claim made by these automated checks.
 ## Spell / feat catalogue
 
 See [catalogue import and usage](rules-catalog.md) for coverage, schema 6, testing and the optional database import.
+
+## Ability score components on the Adobe sheet
+
+Click an ability score on page 1 to open **Ability scores & skills**. The component table keeps all six abilities together; on a phone, scroll the table sideways. Enter rolled/base values or select 27-point buy. Starting bonuses still use race choices in 2014 and background choices in 2024.
+
+Automatic rows show the amounts actually applied from your origin, selected feats, class features and equipped magic items. **Level increase** is a manual allocation agreed with the DM, capped at 20; it does not select a feat or spend an ASI allowance. **Magic adjustment** adds or subtracts a manual amount before equipped-item effects. **Magic minimum** raises a lower score to that number; zero disables it. The small Applied values explain score limits and overlapping effects. Scores remain within 1–30.
+
+Use these manual fields only for increases that are not already supplied automatically. In **Final totals** mode, entered scores stay final and these manual components are retained as inactive references; existing item automation keeps its usual behavior. Switching modes does not convert your entries or maximum HP. Review maximum HP when converting an existing character. Current HP, temporary HP, used resources and the protected DM/ASI budget are retained.
+
+**Apply to sheet** updates the open character; **Save sheet** persists it. Cancel leaves it unchanged. Optional Honor/Sanity and remaining advanced original training/progression dialogs are still outside this component editor's scope.

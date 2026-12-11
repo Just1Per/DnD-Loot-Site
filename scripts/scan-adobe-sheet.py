@@ -55,7 +55,7 @@ def named_pairs(tree):
     for child in tree.get('/Kids',[]):result.extend(named_pairs(child))
     return result
 
-def scan(path):
+def scan(path, source_version='Unverified'):
     reader=PdfReader(path);root=reader.trailer['/Root'];names=obj(root.get('/Names',{}));pages=[];known={}
     for i,page in enumerate(reader.pages):
         key=page.indirect_reference.idnum;known[key]=len(pages);pages.append({'id':'page-'+str(i+1),'page':i+1,'templates':[],'object':page})
@@ -102,7 +102,7 @@ def scan(path):
         patterns={'dialog':r'\bapp\.execDialog\s*\(','popup-menu':r'\b(?:app\.)?popUpMenu(?:Ex)?\s*\(','toolbar':r'\bapp\.addToolButton\s*\(','dialog-control':r'\btype\s*:\s*[\"\'](button|popup|edit_text|check_box|radio|list_box|hier_list_box)[\"\']'}
         for kind,pattern in patterns.items():
             for match in re.finditer(pattern,text):dynamic.append({'module':name,'kind':kind,'line':text.count('\n',0,match.start())+1,'review':'unexpanded'})
-    return {'format':1,'sourceVersion':'MPMB 13.0.4 Printer Friendly','sourceSha256':hashlib.sha256(path.read_bytes()).hexdigest(),'limits':['Static inventory; no Acrobat JS execution.','Filled values and long rule/script text excluded.','Dynamic menus/dialogs require manual expansion and branch review.','Discovery is not implemented functional parity.'],'pages':page_rows,'modules':modules,'dynamicUI':dynamic,'widgets':records,'unplacedFields':unplaced,'fieldGroups':groups,'calculationOrder':calculation_order,'pageActions':page_actions,'documentActions':action_records(root.get('/OpenAction'),'open')+[a for event,action in obj(root.get('/AA',{})).items()for a in action_records(action,str(event).lstrip('/'))]}
+    return {'format':1,'sourceVersion':source_version,'sourceSha256':hashlib.sha256(path.read_bytes()).hexdigest(),'limits':['Static inventory; no Acrobat JS execution.','Filled values and long rule/script text excluded.','Dynamic menus/dialogs require manual expansion and branch review.','Discovery is not implemented functional parity.'],'pages':page_rows,'modules':modules,'dynamicUI':dynamic,'widgets':records,'unplacedFields':unplaced,'fieldGroups':groups,'calculationOrder':calculation_order,'pageActions':page_actions,'documentActions':action_records(root.get('/OpenAction'),'open')+[a for event,action in obj(root.get('/AA',{})).items()for a in action_records(action,str(event).lstrip('/'))]}
 
 def markdown(report):
     widgets=report['widgets'];buttons=[r for r in widgets if r['kind']=='button'];active=sum(p['widgetCount']for p in report['pages']if p['page']);types=collections.Counter(r['kind']for r in widgets)
@@ -115,4 +115,13 @@ def markdown(report):
     return '\n'.join(lines)+'\n'
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('pdf',type=pathlib.Path);parser.add_argument('--output',type=pathlib.Path,default=pathlib.Path('docs/adobe-inventory'));args=parser.parse_args();report=scan(args.pdf);args.output.mkdir(parents=True,exist_ok=True);(args.output/'inventory.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n');(args.output/'README.md').write_text(markdown(report));print(markdown(report).split('## Every discovered pushbutton')[0])
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('pdf',type=pathlib.Path)
+    parser.add_argument('--output',type=pathlib.Path,default=pathlib.Path('docs/adobe-inventory'))
+    parser.add_argument('--source-version',default='Unverified',help='Manually verified version label; PDF scripts are never executed.')
+    args=parser.parse_args()
+    report=scan(args.pdf,source_version=args.source_version)
+    args.output.mkdir(parents=True,exist_ok=True)
+    (args.output/'inventory.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+    (args.output/'README.md').write_text(markdown(report))
+    print(markdown(report).split('## Every discovered pushbutton')[0])
