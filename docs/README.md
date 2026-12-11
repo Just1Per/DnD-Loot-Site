@@ -1,6 +1,6 @@
 # Dokumentation — aktuelle indgange
 
-Opdateret 26. november 2026. Start her frem for at følge en gammel PR-instruktion
+Opdateret 3. december 2026. Start her frem for at følge en gammel PR-instruktion
 eller et historisk release-checkpoint. Historik, beslutninger, kildebevis og
 recovery-vejledninger bevares i deres oprindelige filer.
 
@@ -22,6 +22,8 @@ recovery-vejledninger bevares i deres oprindelige filer.
   Målinger, katalogvurdering, valgte forbedringer og konkret opfølgning.
 
 ## Udvikling og test
+
+- [Stabil browserinstallation i CI](ci-browser-installation.md): signerede Ubuntu-kilder, begrænsede installationsgenforsøg og diagnoseartefakter.
 
 - [README i repoets rod](../README.md): installation, profiler og deployment-grænser.
 - [Kodens opdeling](code-map.md): fælles scope og modulernes ansvar.

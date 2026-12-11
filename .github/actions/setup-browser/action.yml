@@ -1,0 +1,11 @@
+name: Set up Chromium and PDF tools
+description: Signed Ubuntu-only system dependencies and bounded installation retries for pinned Playwright.
+runs:
+  using: composite
+  steps:
+    - name: Select signed Ubuntu browser package sources
+      shell: bash
+      run: sudo -n bash "$GITHUB_ACTION_PATH/../../scripts/prepare-browser-apt.sh"
+    - name: Install system dependencies, PDF tools and Chromium
+      shell: bash
+      run: node "$GITHUB_ACTION_PATH/../../scripts/install-browser.cjs"
