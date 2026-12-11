@@ -190,4 +190,4 @@ Automatic rows show the amounts actually applied from your origin, selected feat
 
 Use these manual fields only for increases that are not already supplied automatically. In **Final totals** mode, entered scores stay final and these manual components are retained as inactive references; existing item automation keeps its usual behavior. Switching modes does not convert your entries or maximum HP. Review maximum HP when converting an existing character. Current HP, temporary HP, used resources and the protected DM/ASI budget are retained.
 
-**Apply to sheet** updates the open character; **Save sheet** persists it. Cancel leaves it unchanged. Optional Honor/Sanity and remaining advanced original training/progression dialogs are still outside this component editor's scope.
+**Apply to sheet** updates the open character; **Save sheet** persists it. Cancel leaves it unchanged. Optional Honor/Sanity, direct edits to automatic origin/feat component rows, and remaining advanced original training/progression dialogs are still outside this component editor's scope.

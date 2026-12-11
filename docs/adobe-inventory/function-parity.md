@@ -15,7 +15,7 @@ The populated original is version 12.999. The web paper geometry uses 13.0.4. Th
 
 | Order | Function family | Status | Confirmed remaining work |
 |---|---|---|---|
-| 1 | [Ability scores and component editor](#abilities) | partial | Optional Honor/Sanity and remaining original advanced ability/training workflows need a separate source-branch review. |
+| 1 | [Ability scores and component editor](#abilities) | partial | Optional Honor/Sanity and remaining original advanced ability/training workflows need a separate source-branch review. Original direct-edit variants for automatic origin/feat component rows remain unported; the web currently uses their source choices. |
 | 1 | [Experience and level advancement](#experience) | partial | Review all original XP dialog branches against both PDF versions. |
 | 1 | [Classes and progression](#classes) | partial | Remaining class-menu training/progression branches. 186 subclass adapters are partial mechanics support, not proof of Adobe source parity. |
 | 1 | [Race/species and background choices](#origins) | partial | Remaining source-specific background extra-choice menus and original race-menu branches. |
@@ -48,6 +48,7 @@ The populated original is version 12.999. The web paper geometry uses 13.0.4. Th
 - Delivered: Six entered scores, 27-point buy, edition-specific origin choices, effective totals, saves and skills.
 - Delivered: Applied origin, feat, class and equipment contributions; explicit level increase, magic adjustment and minimum, with transactional Apply/Cancel.
 - Open: Optional Honor/Sanity and remaining original advanced ability/training workflows need a separate source-branch review.
+- Open: Original direct-edit variants for automatic origin/feat component rows remain unported; the web currently uses their source choices.
 
 Source review: `12.999` · `AbilityScores` · `AbilityScores_Button`, `ASCalcTotal`, `ASCalcPointBuy`. Six-ability component arithmetic and magic floor; no script execution.
 

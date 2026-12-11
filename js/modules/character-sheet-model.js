@@ -421,7 +421,7 @@ var CharacterSheetModel = (() => {
       ac: d.ac + feats.acBonus,
       scores,
       abilityComponents,
-      hpMax: d.hpMax + (d.build.scoreMode === 'base' ? effects.hpBonus : 0),
+      hpMax: Math.max(0,d.hpMax + (d.build.scoreMode === 'base' ? effects.hpBonus : 0)),
       pb,
       mods,
       saves,

@@ -45,7 +45,8 @@
         "Applied origin, feat, class and equipment contributions; explicit level increase, magic adjustment and minimum, with transactional Apply/Cancel."
       ],
       "remaining": [
-        "Optional Honor/Sanity and remaining original advanced ability/training workflows need a separate source-branch review."
+        "Optional Honor/Sanity and remaining original advanced ability/training workflows need a separate source-branch review.",
+        "Original direct-edit variants for automatic origin/feat component rows remain unported; the web currently uses their source choices."
       ],
       "implementation": [
         "js/modules/character-adobe-ability-ui.js",

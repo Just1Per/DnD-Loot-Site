@@ -30,3 +30,7 @@ test('normalization rejects malformed manual components and preserves bounded nu
  const data=make();data.build.abilityAdjustments={str:{level:Infinity,magic:'30',minimum:null},dex:{level:-2,magic:-100,minimum:100},con:{level:21.9,magic:1.9,minimum:18.9},unknown:{level:20}};
  const normalized=M.normalize(data);assert.deepEqual(normalized.build.abilityAdjustments.str,{level:0,magic:0,minimum:0});assert.deepEqual(normalized.build.abilityAdjustments.dex,{level:0,magic:-30,minimum:30});assert.deepEqual(normalized.build.abilityAdjustments.con,{level:20,magic:1,minimum:18});assert.equal(Object.keys(normalized.build.abilityAdjustments).length,6);assert.deepEqual(M.normalize(normalized).build,normalized.build);assert.deepEqual(M.derive(JSON.parse(JSON.stringify(normalized)),4).scores,M.derive(normalized,4).scores);
 });
+
+test('negative Constitution adjustments cannot produce a negative maximum HP or alter current/temp HP',()=>{
+ const data=make();data.hpMax=10;data.build.abilityAdjustments.con.magic=-30;const r=M.derive(data,4);assert.equal(r.scores.con,1);assert.equal(r.hpMax,0);assert.equal(data.hpCurrent,7);assert.equal(data.hpTemp,3);assert.equal(data.hpMax,10);
+});

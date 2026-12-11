@@ -65,6 +65,7 @@ var CharacterAdobeEngine=(()=>{
    hp.options=hpOptions;
    // Constitution changes are already counted by calculateHP, not added again.
    hp.constitutionSources=[
+    ...[['level','Manual level increase'],['magic','Manual magic adjustment'],['minimum','Manual magic minimum']].filter(([key])=>r.abilityComponents?.con?.[key]).map(([,name])=>({kind:'manual',name,before:null,after:null})),
     ...(r.classAbilityFeatures||[]).filter(feature=>feature.appliedAbilityIncreases?.con).map(feature=>({kind:'class',name:feature.name,before:null,after:null})),
     ...(r.feats?.reports||[]).filter(f=>f.appliedAbilityIncreases?.con)
      .map(f=>({kind:'feat',name:f.def.name,before:null,after:null})),
