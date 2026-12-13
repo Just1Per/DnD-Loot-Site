@@ -143,3 +143,5 @@
 .adobe-mobile-sheet-help{display:none}
 @media(max-width:760px){.adobe-mobile-sheet-help{display:block;margin:10px 0;padding:10px 12px;border-left:3px solid var(--theme-accent);background:var(--theme-paper-soft);color:var(--theme-ink);font:13px/1.5 Arial,sans-serif}}
 @media print{.adobe-mobile-sheet-help{display:none!important}}
+
+.adobe-optional-art{position:absolute;pointer-events:none;object-fit:fill}

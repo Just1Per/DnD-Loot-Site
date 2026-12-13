@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "reviewedAgainst": "0c839d9e1b6f475ff9da8174d07d62235ad15da5 plus this branch",
+  "reviewedAgainst": "790586724831f657c75408d677307305deb9e7d8 plus this branch",
   "families": [
     {
       "id": "abilities",
@@ -11,10 +11,11 @@
       "supported": [
         "Six entered scores, 27-point buy, edition-specific origin choices, effective totals, saves and skills.",
         "Applied origin, feat, class and equipment contributions; explicit level increase, magic adjustment and minimum, with transactional Apply/Cancel.",
-        "Automatic/Custom origin and feat score rows, bounded direct bonus entry, source-matched persistence and Restore automatic; other feat effects and protected ASI state are retained."
+        "Automatic/Custom origin and feat score rows, bounded direct bonus entry, source-matched persistence and Restore automatic; other feat effects and protected ASI state are retained.",
+        "Optional Honor/Sanity score components, save/check totals, shared 27-point budget, HoS formulas, class-wide save training and proficiency dice; original seventh-ability frame with alternate senses/passive fields in paper and print."
       ],
       "remaining": [
-        "Optional Honor/Sanity and remaining original advanced ability/training workflows need a separate source-branch review."
+        "Remaining original advanced ability/training workflows and conditional optional-stat use in class/creature/spell automation require further source-branch review."
       ],
       "implementation": [
         "js/modules/character-adobe-ability-ui.js",
@@ -30,7 +31,10 @@
         "tests/adobe-origin-ability-bonuses-browser.cjs",
         "tests/adobe-native-abilities-browser.cjs",
         "tests/ability-component-overrides.cjs",
-        "tests/adobe-ability-overrides-browser.cjs"
+        "tests/adobe-ability-overrides-browser.cjs",
+        "tests/optional-abilities.cjs",
+        "tests/adobe-optional-ability-metadata.cjs",
+        "tests/adobe-optional-abilities-browser.cjs"
       ],
       "sourceReview": {
         "version": "12.999",
@@ -38,10 +42,11 @@
         "functions": [
           "AbilityScores_Button",
           "ASCalcTotal",
-          "ASCalcPointBuy"
+          "ASCalcPointBuy",
+          "ShowHonorSanity"
         ],
-        "reviewed": "Six-ability component arithmetic, direct racial/feat bonus entries and magic floor; source scripts inspected statically and never executed.",
-        "remaining": "Optional seventh ability and remaining training/progression branches are outside this review."
+        "reviewed": "Six-ability component arithmetic, direct racial/feat entries, optional seventh-ability components/shared point-buy, ShowHonorSanity field/artwork visibility and alternate senses/passive coordinates. Static source inspection only.",
+        "remaining": "Other advanced training/progression and conditional optional-stat selectors remain outside this review."
       }
     },
     {

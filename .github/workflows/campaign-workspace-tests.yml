@@ -5,6 +5,7 @@ name: Campaign workspace checks
     - index.html
     - data/adobe-pages/**
     - scripts/build-adobe-pages.py
+    - scripts/build-adobe-optional-ability.py
     - scripts/scan-adobe-sheet.py
     - prototypes/character-control/**
     - scripts/build-adobe-control-prototype.py

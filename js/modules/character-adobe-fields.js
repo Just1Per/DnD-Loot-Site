@@ -30,6 +30,12 @@ var CharacterAdobeFields=(()=>{
   const id=typeof field==='string'?field:field.id,{data,derived:d,identity,options={}}=context;
   const secondDC=data.adobe?.paperCombat?.secondaryDC?.visible===true;
   if(typeof field==='object'&&field.dcLayout&&((field.dcLayout==='dual')!==secondDC))return computed('',{hidden:true,kind:field.kind});
+  if(['Text.HoS.Ability','HoS','HoS Mod','Text.HoS.Save','HoS ST Prof','HoS ST Mod'].includes(id)){
+   const o=d.optionalAbility||{enabled:false,name:'Optional ability'},hidden=!o.enabled,extra={hidden,command:'optionalAbility',singleClick:true,label:o.name+(id==='HoS'?' score':id==='HoS Mod'?' modifier':id==='HoS ST Prof'?' saving throw proficiency':id==='HoS ST Mod'?' saving throw':' label'),reason:'Edit the optional '+o.name+' ability, bonuses and save in Ability scores & skills.'};
+   if(id==='Text.HoS.Ability'||id==='Text.HoS.Save')return computed(o.name.toUpperCase(),{...extra,singleClick:false,fitWidth:true,minFontSize:3.5});
+   if(id==='HoS ST Prof')return computed(o.saveProficient,{...extra,kind:'checkbox'});
+   return computed(id==='HoS'?o.score:id==='HoS Mod'?sign(o.modifier):sign(o.save),{...extra,fitWidth:true,minFontSize:3.5});
+  }
   if(id==='Background Extra'){const detail=context.backgroundDetail||{key:'custom',value:''};return{state:'editable',kind:'text',value:detail.value,max:200,backgroundDetail:detail.key,reason:'A short detail for this background, such as a temple, specialty or former role. This does not change your background or grant proficiencies.'};}
   if(id==='Lifestyle'){
    const value=context.lifestyle?.id||data.profile.lifestyle,choices=options.lifestyles||[],saved=value&&!choices.some(row=>row.value===value)?[{value,label:value}]:[];

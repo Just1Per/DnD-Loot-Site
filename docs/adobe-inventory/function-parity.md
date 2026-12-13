@@ -15,7 +15,7 @@ The populated original is version 12.999. The web paper geometry uses 13.0.4. Th
 
 | Order | Function family | Status | Confirmed remaining work |
 |---|---|---|---|
-| 1 | [Ability scores and component editor](#abilities) | partial | Optional Honor/Sanity and remaining original advanced ability/training workflows need a separate source-branch review. |
+| 1 | [Ability scores and component editor](#abilities) | partial | Remaining original advanced ability/training workflows and conditional optional-stat use in class/creature/spell automation require further source-branch review. |
 | 1 | [Experience and level advancement](#experience) | partial | Review all original XP dialog branches against both PDF versions. |
 | 1 | [Classes and progression](#classes) | partial | Remaining class-menu training/progression branches. 186 subclass adapters are partial mechanics support, not proof of Adobe source parity. |
 | 1 | [Race/species and background choices](#origins) | partial | Remaining source-specific background extra-choice menus and original race-menu branches. |
@@ -48,15 +48,16 @@ The populated original is version 12.999. The web paper geometry uses 13.0.4. Th
 - Delivered: Six entered scores, 27-point buy, edition-specific origin choices, effective totals, saves and skills.
 - Delivered: Applied origin, feat, class and equipment contributions; explicit level increase, magic adjustment and minimum, with transactional Apply/Cancel.
 - Delivered: Automatic/Custom origin and feat score rows, bounded direct bonus entry, source-matched persistence and Restore automatic; other feat effects and protected ASI state are retained.
-- Open: Optional Honor/Sanity and remaining original advanced ability/training workflows need a separate source-branch review.
+- Delivered: Optional Honor/Sanity score components, save/check totals, shared 27-point budget, HoS formulas, class-wide save training and proficiency dice; original seventh-ability frame with alternate senses/passive fields in paper and print.
+- Open: Remaining original advanced ability/training workflows and conditional optional-stat use in class/creature/spell automation require further source-branch review.
 
-Source review: `12.999` · `AbilityScores` · `AbilityScores_Button`, `ASCalcTotal`, `ASCalcPointBuy`. Six-ability component arithmetic, direct racial/feat bonus entries and magic floor; source scripts inspected statically and never executed.
+Source review: `12.999` · `AbilityScores` · `AbilityScores_Button`, `ASCalcTotal`, `ASCalcPointBuy`, `ShowHonorSanity`. Six-ability component arithmetic, direct racial/feat entries, optional seventh-ability components/shared point-buy, ShowHonorSanity field/artwork visibility and alternate senses/passive coordinates. Static source inspection only.
 
 Original button callbacks: field/dialog workflow, not a pushbutton callback.
 
 Implementation: [character-adobe-ability-ui.js](../../js/modules/character-adobe-ability-ui.js), [character-sheet-model.js](../../js/modules/character-sheet-model.js), [character-rules.js](../../js/modules/character-rules.js), [character-feat-rules.js](../../js/modules/character-feat-rules.js), [character-adobe-engine.js](../../js/modules/character-adobe-engine.js), [character-overview-ui.js](../../js/modules/character-overview-ui.js).
 
-Regressions: [ability-components.cjs](../../tests/ability-components.cjs), [adobe-ability-components-browser.cjs](../../tests/adobe-ability-components-browser.cjs), [adobe-origin-ability-bonuses-browser.cjs](../../tests/adobe-origin-ability-bonuses-browser.cjs), [adobe-native-abilities-browser.cjs](../../tests/adobe-native-abilities-browser.cjs), [ability-component-overrides.cjs](../../tests/ability-component-overrides.cjs), [adobe-ability-overrides-browser.cjs](../../tests/adobe-ability-overrides-browser.cjs).
+Regressions: [ability-components.cjs](../../tests/ability-components.cjs), [adobe-ability-components-browser.cjs](../../tests/adobe-ability-components-browser.cjs), [adobe-origin-ability-bonuses-browser.cjs](../../tests/adobe-origin-ability-bonuses-browser.cjs), [adobe-native-abilities-browser.cjs](../../tests/adobe-native-abilities-browser.cjs), [ability-component-overrides.cjs](../../tests/ability-component-overrides.cjs), [adobe-ability-overrides-browser.cjs](../../tests/adobe-ability-overrides-browser.cjs), [optional-abilities.cjs](../../tests/optional-abilities.cjs), [adobe-optional-ability-metadata.cjs](../../tests/adobe-optional-ability-metadata.cjs), [adobe-optional-abilities-browser.cjs](../../tests/adobe-optional-abilities-browser.cjs).
 
 <a id="experience"></a>
 

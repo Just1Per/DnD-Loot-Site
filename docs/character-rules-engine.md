@@ -191,7 +191,7 @@ Automatic rows show the amounts actually applied from your origin, selected feat
 
 Use these manual fields only for increases that are not already supplied automatically. In **Final totals** mode, entered scores stay final and these manual components are retained as inactive references; existing item automation keeps its usual behavior. Switching modes does not convert your entries or maximum HP. Review maximum HP when converting an existing character. Current HP, temporary HP, used resources and the protected DM/ASI budget are retained.
 
-**Apply to sheet** updates the open character; **Save sheet** persists it. Cancel leaves it unchanged. Optional Honor/Sanity and remaining advanced original training/progression dialogs are still outside this component editor's scope.
+**Apply to sheet** updates the open character; **Save sheet** persists it. Cancel leaves it unchanged. Honor/Sanity support is described below; remaining advanced original training/progression dialogs stay outside this component editor's scope.
 
 ### Custom origin and feat score rows
 
@@ -202,3 +202,15 @@ Custom origin values belong to the selected edition, race/background (or custom 
 Base values mode calculates these bonuses. Final totals mode keeps the custom values as inactive references. Point buy still charges only entered base scores. Constitution, HP, saves, checks and attacks use the shared effective scores; current/temp HP and the DM's ASI/feat allowances are retained. Save sheet persists the applied choices; no new Firebase rules are required.
 
 After custom score changes, review feat prerequisites in **Feats & choices**. The component row edits the score calculation; the existing prerequisite/exception controls remain the place for table-agreed eligibility decisions. Re-evaluating every conditional prerequisite after custom or magical score changes remains separate rule-automation work.
+
+### Honor or Sanity (optional ability)
+
+In **Ability scores & skills → Optional ability**, choose **Honor** or **Sanity**. This is the optional 2014 DMG variant, available by table agreement in either edition. One seventh score is active at a time; switching its label retains its values, and **None** hides it without deleting them.
+
+Set its base/entered score, manual origin/feat/level/magic bonuses, magic minimum, save adjustment and optional manual save proficiency. The shared Base/Final mode applies. No race/background/feat automatically grants this ability's bonuses. Ordinary component increases cap at 20, magic can reach 30, and the score stays within 1–30. The DM resolves Honor changes, Sanity loss, madness and related effects; update the score manually.
+
+Point buy includes this enabled base score in the **same 27-point pool**. You can move between ordinary and optional score tabs while redistributing points; Apply stays unavailable until all values and the total are valid. Turning the optional score off removes its cost and retains its saved values.
+
+Page 1 displays the original extra score/save frame and shifts Passive Perception and Vision into their source positions. It returns them when the option is off. Save proficiency includes actual-level Monk all-save training, fixed global save bonuses and proficiency-dice mode. The **HoS** variable uses the current optional modifier in bounded formulas. Choose the active optional ability for a custom check, or name it `(HoS)`; that check becomes unavailable while the optional ability is hidden.
+
+Save sheet persists the setting in `build.optionalAbility` under the existing private schema-14 document. It never grants class resources, modifies the six ordinary scores or replaces normal spellcasting/creature statistics. Automatic contextual uses outside these shared checks/saves remain separate review work. Both source and connected-page prints retain the selected score/frame; private current/temp HP and other resources stay unchanged.
