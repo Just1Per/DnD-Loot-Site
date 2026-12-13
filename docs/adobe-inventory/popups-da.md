@@ -29,7 +29,7 @@ Der er 48 registrerede popup-familier og 30 editor-routes.
 | adobePageActionsMenu | adobe-menu | Page options ved zoom/print → Hide this page / Manage pages | Skjuler en bestemt side uden at slette data; genopretning via Undo eller sideoversigten. | [character-adobe-stack-ui.js:166](../../js/modules/character-adobe-stack-ui.js#L166) |
 | adobeSpecialFeaturesMenu | adobe-menu | Show extra features | Blander native routes og shared bridges; se routetabel. | [character-adobe-view.js:159](../../js/modules/character-adobe-view.js#L159) |
 | adobeSharedEditor | moves-standard-body | Alle aktive bridge-routes i routetabellen | Flytter hele .sheet-body og #sheetSave; skjuler andre sektioner og gendanner dem ved lukning. | [character-adobe-view.js:226](../../js/modules/character-adobe-view.js#L226) |
-| adobeNotesOptions | adobe-dialog | Notes.Options | Linjer/fortsættelse er egne controls; Open journal åbner notes-bridge. | [character-adobe-view.js:334](../../js/modules/character-adobe-view.js#L334) |
+| adobeNotesOptions | adobe-dialog | Notes.Options | Linjer/fortsættelse er egne controls; Open journal åbner notes-bridge. | [character-adobe-view.js:335](../../js/modules/character-adobe-view.js#L335) |
 | sheetFeatInformation | shared-dialog | Feat information fra native featvalg | Selvstændig læsning, men modulet indeholder også katalog/resource-renderere. | [character-catalog-ui.js:99](../../js/modules/character-catalog-ui.js#L99) |
 | adobeCompanionEquipmentDialog | adobe-dialog | Companion equipment arrows, transfer destination og companion-card controls | Native carrier/row editor; delt private inventory og carrying-engine. | [character-companion-equipment-ui.js:15](../../js/modules/character-companion-equipment-ui.js#L15) |
 | sheetCompanionHPOptions | shared-dialog | Companion Set Max HP | Egen dialog; afhænger af companion state, ikke en flyttet popup-body. | [character-companion-hp-ui.js:13](../../js/modules/character-companion-hp-ui.js#L13) |
@@ -125,12 +125,12 @@ sharedCommand klikker stadig på kontroller i #characterSheetForm (bl.a. spell p
 | feats | [character-adobe-view.js:188](../../js/modules/character-adobe-view.js#L188) |
 | cmd | [character-adobe-view.js:188](../../js/modules/character-adobe-view.js#L188) |
 | conditions | [character-adobe-view.js:230](../../js/modules/character-adobe-view.js#L230) |
-| notes | [character-adobe-view.js:339](../../js/modules/character-adobe-view.js#L339) |
-| spells | [character-adobe-view.js:417](../../js/modules/character-adobe-view.js#L417) |
-| companion | [character-adobe-view.js:422](../../js/modules/character-adobe-view.js#L422) |
-| editorChoice.value | [character-adobe-view.js:423](../../js/modules/character-adobe-view.js#L423) |
-| st.editor | [character-adobe-view.js:433](../../js/modules/character-adobe-view.js#L433) |
-| key | [character-adobe-view.js:463](../../js/modules/character-adobe-view.js#L463) |
+| notes | [character-adobe-view.js:340](../../js/modules/character-adobe-view.js#L340) |
+| spells | [character-adobe-view.js:418](../../js/modules/character-adobe-view.js#L418) |
+| companion | [character-adobe-view.js:423](../../js/modules/character-adobe-view.js#L423) |
+| editorChoice.value | [character-adobe-view.js:424](../../js/modules/character-adobe-view.js#L424) |
+| st.editor | [character-adobe-view.js:434](../../js/modules/character-adobe-view.js#L434) |
+| key | [character-adobe-view.js:464](../../js/modules/character-adobe-view.js#L464) |
 | notes | [character-adventure-log-ui.js:6](../../js/modules/character-adventure-log-ui.js#L6) |
 | itemResources | [character-item-resource-ui.js:49](../../js/modules/character-item-resource-ui.js#L49) |
 | attacks | [character-named-equipment-ui.js:82](../../js/modules/character-named-equipment-ui.js#L82) |

@@ -36,6 +36,7 @@
         "adobe-native-abilities-browser.cjs",
         "adobe-only-browser.cjs",
         "adobe-optional-abilities-browser.cjs",
+        "adobe-optional-ability-compat-browser.cjs",
         "adobe-origin-ability-bonuses-browser.cjs",
         "site-palette-browser.cjs"
       ]
@@ -379,7 +380,7 @@
     {
       "id": "adobeNotesOptions",
       "file": "js/modules/character-adobe-view.js",
-      "line": 334,
+      "line": 335,
       "kind": "dialog",
       "category": "adobe-dialog",
       "entry": "Notes.Options",
@@ -1080,37 +1081,37 @@
     },
     {
       "file": "js/modules/character-adobe-view.js",
-      "line": 339,
+      "line": 340,
       "command": "notes",
       "expression": "'notes'"
     },
     {
       "file": "js/modules/character-adobe-view.js",
-      "line": 417,
+      "line": 418,
       "command": "spells",
       "expression": "'spells'"
     },
     {
       "file": "js/modules/character-adobe-view.js",
-      "line": 422,
+      "line": 423,
       "command": "companion",
       "expression": "'companion'"
     },
     {
       "file": "js/modules/character-adobe-view.js",
-      "line": 423,
+      "line": 424,
       "command": "dynamic",
       "expression": "editorChoice.value"
     },
     {
       "file": "js/modules/character-adobe-view.js",
-      "line": 433,
+      "line": 434,
       "command": "dynamic",
       "expression": "st.editor"
     },
     {
       "file": "js/modules/character-adobe-view.js",
-      "line": 463,
+      "line": 464,
       "command": "dynamic",
       "expression": "key"
     },
@@ -1194,7 +1195,7 @@
     },
     {
       "file": "js/modules/character-adobe-view.js",
-      "line": 422,
+      "line": 423,
       "expression": "'[data-wild-end]'"
     }
   ]
