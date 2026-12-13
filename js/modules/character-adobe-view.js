@@ -1,7 +1,7 @@
 'use strict';
 /* Alternate rendering of the current session. No SDK, storage or second engine. */
 var CharacterAdobeView=(()=>{
- const VERSION='20261213-optional-abilities-v156',assets=new Map(),sessions=new WeakMap();let current=null;
+ const VERSION='20261213-optional-load-v157',assets=new Map(),sessions=new WeakMap();let current=null;
  const SPELL_CAPACITY={front:55,more:70};let fieldMeasure=null;try{fieldMeasure=document.createElement('canvas').getContext?.('2d')||null;}catch{}
  const xpAdditionError=()=>document.getElementById('sheetXPAmount')?.getAttribute('aria-invalid')==='true'?document.getElementById('sheetXPAddStatus')?.textContent||'Correct the unapplied XP amount.':'';
  const option=(text,value)=>Object.assign(document.createElement('option'),{textContent:text,value});
@@ -318,7 +318,8 @@ var CharacterAdobeView=(()=>{
   paper.querySelector('.adobe-secondary-dc-icon')?.remove();if(!page.secondaryDC||!data.adobe.paperCombat.secondaryDC.visible)return;const source=page.secondaryDC,img=document.createElement('img'),[x,y,r,b]=source.rect;img.className='adobe-secondary-dc-icon';img.src=new URL('data/adobe-pages/'+source.asset+'?v='+VERSION,document.baseURI);img.alt='';img.setAttribute('aria-hidden','true');Object.assign(img.style,{left:100*x/page.width+'%',top:100*y/page.height+'%',width:100*(r-x)/page.width+'%',height:100*(b-y)/page.height+'%'});paper.insertBefore(img,paper.querySelector('.field'));
  }
  function applyOptionalAbility(paper,page,ctx){
-  paper.querySelector('.adobe-optional-art')?.remove();const meta=page.optionalAbility;if(!meta)return;const enabled=ctx.derived.optionalAbility.enabled;
+  // Lazy tools may be newer than the core retained in an already-open tab.
+  paper.querySelector('.adobe-optional-art')?.remove();const meta=page.optionalAbility;if(!meta)return;const enabled=ctx.derived.optionalAbility?.enabled===true;
   if(enabled){const source=meta.artwork,img=document.createElement('img'),[x,y,r,b]=source.rect;img.className='adobe-optional-art';img.src=new URL('data/adobe-pages/'+source.asset+'?v='+VERSION,document.baseURI);img.alt='';img.setAttribute('aria-hidden','true');Object.assign(img.style,{left:100*x/page.width+'%',top:100*y/page.height+'%',width:100*(r-x)/page.width+'%',height:100*(b-y)/page.height+'%'});paper.insertBefore(img,paper.querySelector('.field'));}
   for(const [id,rect]of Object.entries(meta.replacements)){const input=paper.querySelector('[data-pdf-field="'+id+'"]'),field=page.fields.find(f=>f.id===id);if(!input||!field)continue;const [x,y,r,b]=enabled?rect:field.rect;Object.assign(input.closest('.field').style,{left:100*x/page.width+'%',top:100*y/page.height+'%',width:100*(r-x)/page.width+'%',height:100*(b-y)/page.height+'%'});}
  }

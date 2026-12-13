@@ -23,6 +23,7 @@
     "adobe-ability-components-browser.cjs",
     "adobe-ability-overrides-browser.cjs",
     "adobe-optional-abilities-browser.cjs",
+    "adobe-optional-ability-compat-browser.cjs",
     "adobe-origin-ability-bonuses-browser.cjs",
     "adobe-native-feats-browser.cjs",
     "adobe-native-spells-browser.cjs",

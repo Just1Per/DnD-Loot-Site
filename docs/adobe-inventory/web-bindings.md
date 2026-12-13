@@ -6,6 +6,8 @@ This supplements the reproducible [static inventory](README.md). Its 567 pushbut
 
 The live contracts are `character-adobe-fields.js`, `character-adobe-view.js` and the shared controllers they call. No Acrobat JavaScript runs in the web app.
 
+Release v157: an already-open tab may retain the pre-Honor/Sanity core while downloading current lazy Adobe tools. Missing optional ability totals now leave the original six-score layout usable; the Optional ability tab explains that pending changes should be saved before reloading. Existing ability edits, save/reopen and the current Honor/Sanity workflow are covered by connected browser regressions.
+
 | Source area or control | Current web behavior | Verification / remaining gap |
 | --- | --- | --- |
 | Core identity, abilities, saves and skills | Shared character identity/derived totals; one click on an ability score or modifier opens the native draft editor; manual save/skill choices retain granted training | First-page browser and adapter tests; native modifier preview/apply/cancel/origin menus and skill ordering are implemented (v42). The six-ability component matrix now shows actual applied origin/feat/class/item contributions and saved explicit level/magic/minimum entries (v154); optional ability types and remaining advanced menus are still open |
