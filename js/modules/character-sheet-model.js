@@ -245,9 +245,10 @@ var CharacterSheetModel = (() => {
     {id:'standard',name:'Standard array',scores:[15,14,13,12,10,8],description:'The classic spread, also legal with Point Buy.'},
     {id:'balanced',name:'Balanced spread',scores:[14,14,14,10,10,10],description:'Three strong abilities with no negative base modifiers.'}
   ].map(row=>Object.freeze({...row,scores:Object.freeze(row.scores)})));
-  function pointBuy(abilities={}) {
+  function pointBuy(abilities={},optional={}) {
     const costs={8:0,9:1,10:2,11:3,12:4,13:5,14:7,15:9};
     const rows=Object.keys(CharacterSheetModel.abilities).map(key=>({key,score:Number(abilities[key]),cost:costs[abilities[key]]??null}));
+    if(['honor','sanity'].includes(optional.type))rows.push({key:'hos',score:Number(optional.base),cost:costs[optional.base]??null});
     const invalid=rows.filter(r=>r.cost===null).map(r=>r.key),spent=rows.reduce((n,r)=>n+(r.cost||0),0);
     return {rows,invalid,spent,remaining:27-spent,budget:27,valid:!invalid.length&&spent<=27};
   }
@@ -337,12 +338,16 @@ var CharacterSheetModel = (() => {
       row.minimum=scores[key]-beforeItems[key]-row.items;row.total=scores[key];row.modifier=mod(scores[key]);
     }
     if(d.build.scoreMode==='base')effects.hpBonus+=Math.max(1,Math.min(20,Number(level)||1))*(mod(scores.con)-mod(originCon));
+    const optional=Rules.optionalAbilityScores(d.build.optionalAbility,d.build.scoreMode);if(optional.enabled)mods.hos=optional.modifier;
     for(const key of Object.keys(abilities))mods[key]=mod(scores[key]);
     const saveAll=bonus('save.all'),skillAll=bonus('skill.all');
     for (const key of Object.keys(abilities)) {
       mods[key] = mod(scores[key]);
       saves[key] = mods[key] + (d.saves[key].proficient || effects.saves.includes(key) ? pb : 0) + bonus('save.'+key,d.saves[key].bonus)+saveAll + artificerFeatures.saveBonus+(effects.itemSavingThrowBonus||0)+(effects.itemAbilitySaveBonuses?.[key]||0);
     }
+    optional.inheritedProficiency=saveTraining.deathSaveProficiency;
+    optional.saveProficient=optional.proficient||optional.inheritedProficiency;
+    if(optional.enabled)saves.hos=optional.modifier+(optional.saveProficient?pb:0)+bonus('save.hos',optional.saveBonus)+saveAll+artificerFeatures.saveBonus+(effects.itemSavingThrowBonus||0);
     const Aura=globalThis.CharacterPaladinAuras||(typeof require==='function'?require('./character-paladin-auras'):null),paladinAuras=Aura.derive(d,{level,mods});for(const key of Object.keys(saves))saves[key]+=paladinAuras.bonus;
     classOrders.skillBonuses={};for(const report of classOrders.reports){report.bonus=report.skills.length?Math.max(1,mods.wis):0;for(const key of report.skills)classOrders.skillBonuses[key]=(classOrders.skillBonuses[key]||0)+report.bonus;}
     const Check=globalThis.CharacterToolChecks||(typeof require==='function'?require('./character-tool-checks'):null);
@@ -423,6 +428,7 @@ var CharacterSheetModel = (() => {
       ac: d.ac + feats.acBonus,
       scores,
       abilityComponents,
+      optionalAbility:optional,
       abilityOverrideInfo:{origin:originOverride,feats:featOverride},
       hpMax: Math.max(0,d.hpMax + (d.build.scoreMode === 'base' ? effects.hpBonus : 0)),
       pb,
@@ -474,6 +480,7 @@ var CharacterSheetModel = (() => {
     if(Override)Override.dice({...d,adobe:data.adobe||data.rulesChoices?.grants?.__adobe?.data||{}},result);
     if(effects.featDarkvisionBonus)effects.darkvision=(effects.darkvision||0)+effects.featDarkvisionBonus;
     (globalThis.CharacterFeatForms||(typeof require==='function'?require('./character-feat-forms'):null))?.apply(data,result,{level});
+    if(optional.enabled){optional.save=result.saves.hos;optional.saveDice=result.proficiencyDice&&optional.saveProficient?result.proficiencyDisplay:'';optional.check=optional.modifier+skillAll+(effects.itemAbilityCheckBonus||0)+(result.proficiencyDice?0:Check.untrained(pb,effects,'hos'));}
     return result;
   }
   function damage(data, amount) {

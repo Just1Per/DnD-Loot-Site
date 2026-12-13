@@ -10,6 +10,7 @@ test('popup ledger matches live dialog declarations, concrete flyouts and editor
 test('native interceptors are distinguished from active Standard-body bridges',()=>{
  const route=id=>current.routes.find(row=>row.command===id);
  assert.equal(route('features').popup,'adobeClassDialog');assert.equal(route('features').implementation,'native');
+ assert.equal(route('optionalAbility').popup,'adobeAbilityDialog');assert.equal(route('optionalAbility').implementation,'native');assert.equal(route('optionalAbility').selector,null);
  assert.equal(route('weight').implementation,'native');assert.equal(route('resources').implementation,'moves-standard-body');
  assert.equal(route('resources').selector,'#sheetFeatResources');assert.equal(route('spellSlots').selector,'#sheet-spells');
  const druid=current.popups.find(row=>row.id==='adobeDruidFormsDialog');assert.equal(druid.category,'moves-component');assert.match(druid.notes,/#sheetDruidWildShape/);

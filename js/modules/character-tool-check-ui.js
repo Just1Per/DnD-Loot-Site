@@ -20,6 +20,7 @@ function renderCharacterToolCheck(derived){
   }
  }
  const row=derived?.customToolCheck;if(!row)return;
+ const optional=host.querySelector('[data-custom-tool="ability"]');let hos=optional.querySelector('option[value="hos"]');if(derived.optionalAbility?.enabled||row.ability==='hos'){if(!hos){hos=document.createElement('option');hos.value='hos';optional.append(hos);}hos.textContent=derived.optionalAbility?.enabled?derived.optionalAbility.name:'HoS (inactive)';hos.disabled=!derived.optionalAbility?.enabled;}else hos?.remove();
  for(const input of host.querySelectorAll('[data-custom-tool]')){
   const field=input.dataset.customTool;if(input===document.activeElement||input.getAttribute('aria-invalid')==='true')continue;
   if(input.type==='checkbox')input.checked=row.rank>=(field==='expertise'?2:1);else input.value=String(row[field]??'');

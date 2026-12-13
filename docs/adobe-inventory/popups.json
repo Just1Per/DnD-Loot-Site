@@ -26,7 +26,7 @@
       "line": 7,
       "kind": "dialog",
       "category": "adobe-dialog",
-      "entry": "Ability-/skill-felter eller Special features",
+      "entry": "Ability-/skill-felter, Honor/Sanity eller Special features",
       "notes": "Eget draft; bruger fælles session/form-sync.",
       "testReferences": [
         "adobe-ability-components-browser.cjs",
@@ -35,6 +35,7 @@
         "adobe-dc-ability-controls-browser.cjs",
         "adobe-native-abilities-browser.cjs",
         "adobe-only-browser.cjs",
+        "adobe-optional-abilities-browser.cjs",
         "adobe-origin-ability-bonuses-browser.cjs",
         "site-palette-browser.cjs"
       ]
@@ -378,7 +379,7 @@
     {
       "id": "adobeNotesOptions",
       "file": "js/modules/character-adobe-view.js",
-      "line": 329,
+      "line": 334,
       "kind": "dialog",
       "category": "adobe-dialog",
       "entry": "Notes.Options",
@@ -519,13 +520,14 @@
     {
       "id": "sheetModifierDialog",
       "file": "js/modules/character-modifier-ui.js",
-      "line": 25,
+      "line": 26,
       "kind": "dialog",
       "category": "shared-dialog",
       "entry": "Bonusfelter, Ctrl/Meta/Shift-click, Modifiers",
       "notes": "Egen form; afhænger af shared modifier-render/update hooks.",
       "testReferences": [
         "adobe-modifiers-browser.cjs",
+        "adobe-optional-abilities-browser.cjs",
         "adobe-spell-modifiers-browser.cjs",
         "adobe-tool-check-browser.cjs"
       ]
@@ -533,7 +535,7 @@
     {
       "id": "sheetSkillOptions",
       "file": "js/modules/character-modifier-ui.js",
-      "line": 46,
+      "line": 47,
       "kind": "dialog",
       "category": "shared-dialog",
       "entry": "SkillsClick",
@@ -964,6 +966,13 @@
       "selector": "#sheetBuildControls",
       "implementation": "moves-standard-body",
       "popup": "adobeSharedEditor"
+    },
+    {
+      "command": "optionalAbility",
+      "title": "optionalAbility",
+      "selector": null,
+      "implementation": "native",
+      "popup": "adobeAbilityDialog"
     }
   ],
   "infrastructure": [
@@ -1071,37 +1080,37 @@
     },
     {
       "file": "js/modules/character-adobe-view.js",
-      "line": 334,
+      "line": 339,
       "command": "notes",
       "expression": "'notes'"
     },
     {
       "file": "js/modules/character-adobe-view.js",
-      "line": 412,
+      "line": 417,
       "command": "spells",
       "expression": "'spells'"
     },
     {
       "file": "js/modules/character-adobe-view.js",
-      "line": 417,
+      "line": 422,
       "command": "companion",
       "expression": "'companion'"
     },
     {
       "file": "js/modules/character-adobe-view.js",
-      "line": 418,
+      "line": 423,
       "command": "dynamic",
       "expression": "editorChoice.value"
     },
     {
       "file": "js/modules/character-adobe-view.js",
-      "line": 428,
+      "line": 433,
       "command": "dynamic",
       "expression": "st.editor"
     },
     {
       "file": "js/modules/character-adobe-view.js",
-      "line": 458,
+      "line": 463,
       "command": "dynamic",
       "expression": "key"
     },
@@ -1185,7 +1194,7 @@
     },
     {
       "file": "js/modules/character-adobe-view.js",
-      "line": 417,
+      "line": 422,
       "expression": "'[data-wild-end]'"
     }
   ]

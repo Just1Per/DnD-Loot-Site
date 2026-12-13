@@ -306,7 +306,7 @@ function abilityEmblem(key){
 }
 function renderPointBuySummary(d){
  const host=document.getElementById('sheetPointBuySummary'),s=sheetSession;if(!host||!s)return;
- const enabled=s.data.build.scoreMethod==='pointBuy',p=CharacterSheetModel.pointBuy(s.data.abilities);
+ const enabled=s.data.build.scoreMethod==='pointBuy',p=CharacterSheetModel.pointBuy(s.data.abilities,s.data.build.optionalAbility);
  host.innerHTML=enabled?`<div class="sheet-point-metrics"><div class="${p.valid?'':'sheet-point-invalid'}"><small>Point-buy spent</small><strong>${p.invalid.length?'—':p.spent} <em>/ 27</em></strong></div><div><small>Points remaining</small><strong>${p.invalid.length?'—':p.remaining}</strong></div></div><progress max="27" value="${Math.min(27,p.spent)}" aria-label="Point-buy points spent"></progress><p class="sheet-help">Point costs: 8 → 0 · 9 → 1 · 10 → 2 · 11 → 3 · 12 → 4 · 13 → 5 · 14 → 7 · 15 → 9. Bonuses are added afterward.</p>${p.invalid.length?'<p class="sheet-build-warning">Point buy requires base scores from 8 to 15.</p>':p.spent>27?'<p class="sheet-build-warning">'+(p.spent-27)+' points over budget.</p>':''}`:'<p class="sheet-help">Enter your rolled base scores. Species, background and feat bonuses are added automatically.</p>';
 
 }

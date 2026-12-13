@@ -1039,6 +1039,17 @@ var CharacterRules = (() => {
   }
   // Raising a capped component never lowers an already higher score; penalties still apply.
   const applyAbilityBonus=(score,bonus,maximum)=>Math.max(1,Math.min(30,Math.min(Math.max(score,maximum),score+bonus)));
+  function optionalAbility(raw={}){
+    const n=(key,fallback,min,max)=>typeof raw?.[key]==='number'&&Number.isFinite(raw[key])?Math.max(min,Math.min(max,Math.trunc(raw[key]))):fallback;
+    return{type:['honor','sanity'].includes(raw?.type)?raw.type:'none',base:n('base',10,1,30),origin:n('origin',0,-30,30),feat:n('feat',0,-30,30),level:n('level',0,0,20),magic:n('magic',0,-30,30),minimum:n('minimum',0,0,30),proficient:raw?.proficient===true,saveBonus:n('saveBonus',0,-100,100)};
+  }
+  function optionalAbilityScores(raw,scoreMode='base'){
+    const values=optionalAbility(raw),enabled=values.type!=='none',name=values.type==='honor'?'Honor':values.type==='sanity'?'Sanity':'Optional ability';let score=values.base;
+    const components={base:score,origin:0,feat:0,level:0,magic:0,minimum:0};
+    if(enabled&&scoreMode==='base')for(const [part,maximum]of [['origin',20],['feat',20],['level',20],['magic',30]]){const before=score;score=applyAbilityBonus(score,values[part],maximum);components[part]=score-before;}
+    if(enabled&&scoreMode==='base'){const before=score;score=Math.max(score,values.minimum);components.minimum=score-before;}
+    return{...values,enabled,name,score,modifier:Math.floor((score-10)/2),components};
+  }
   const normalize = b => {
     b = b && typeof b === 'object' ? b : {};
     return {
@@ -1058,6 +1069,7 @@ var CharacterRules = (() => {
       backgroundFeatChoices: Array.from({ length: 3 }, (_, i) => String(b.backgroundFeatChoices?.[i] || '').slice(0, 120)),
       scoreMethod: b.scoreMethod==='pointBuy'?'pointBuy':'manual',
       scoreMode: b.scoreMode === 'base' ? 'base' : 'total',
+      optionalAbility: optionalAbility(b.optionalAbility),
       abilityOverrides: abilityOverrides(b.abilityOverrides),
       // Explicit player/DM entries, separate from automatically granted bonuses.
       abilityAdjustments: Object.fromEntries(abilityKeys.map(key=>{
@@ -1373,6 +1385,8 @@ var CharacterRules = (() => {
     abilityOverrideScope,
     abilityOverrideState,
     applyAbilityBonus,
+    optionalAbility,
+    optionalAbilityScores,
     evaluate
   };
 })();

@@ -1,0 +1,109 @@
+{
+  "format": 1,
+  "sourceVersion": "MPMB 12.999 Printer Friendly",
+  "sourceSha256": "42fd3f41c926ffe1318062dd6ca43c3ce47d0891c003758f8890c7b773ca6190",
+  "scope": "Static frame, field names and coordinates only; all other widgets, filled values and scripts are excluded.",
+  "artwork": {
+    "asset": "optional-ability.webp",
+    "rect": [
+      22.684,
+      548.852,
+      212.545,
+      682.815
+    ]
+  },
+  "replacements": {
+    "Passive Perception": [
+      108.089,
+      604.324,
+      133.089,
+      621.824
+    ],
+    "Vision": [
+      97.825,
+      627.474,
+      204.79,
+      664.34
+    ]
+  },
+  "fields": [
+    {
+      "id": "Text.HoS.Ability",
+      "label": "Optional ability label",
+      "kind": "text",
+      "rect": [
+        40.09,
+        578.068,
+        65.61,
+        589.068
+      ],
+      "fontSize": 6.5,
+      "printable": true
+    },
+    {
+      "id": "HoS",
+      "label": "Optional ability score",
+      "kind": "text",
+      "rect": [
+        40.093,
+        618.057,
+        65.613,
+        635.667
+      ],
+      "fontSize": 7,
+      "printable": true
+    },
+    {
+      "id": "HoS Mod",
+      "label": "Optional ability modifier",
+      "kind": "text",
+      "rect": [
+        30.353,
+        586.515,
+        73.353,
+        615.515
+      ],
+      "fontSize": 18,
+      "printable": true
+    },
+    {
+      "id": "Text.HoS.Save",
+      "label": "Optional save label",
+      "kind": "text",
+      "rect": [
+        59.704,
+        659.709,
+        76.005,
+        671.145
+      ],
+      "fontSize": 7,
+      "printable": true
+    },
+    {
+      "id": "HoS ST Prof",
+      "label": "Optional saving throw proficiency",
+      "kind": "checkbox",
+      "rect": [
+        34.992,
+        664.942,
+        41.682,
+        671.632
+      ],
+      "fontSize": 8.7,
+      "printable": true
+    },
+    {
+      "id": "HoS ST Mod",
+      "label": "Optional saving throw total",
+      "kind": "text",
+      "rect": [
+        43.643,
+        663.127,
+        57.643,
+        674.127
+      ],
+      "fontSize": 7.7,
+      "printable": true
+    }
+  ]
+}

@@ -86,5 +86,6 @@ def export(source,target):
   (target/(key+'.json')).write_text(json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n');manifest.append({'id':key,'title':title,'fields':len(fields),'buttons':len(buttons),'optional':key.startswith('template-')});print(key,len(fields),len(buttons),flush=True)
  (target/'pages.json').write_text(json.dumps({'format':1,'sourceVersion':'MPMB 13.0.4','pages':manifest},indent=2)+'\n')
  spec=importlib.util.spec_from_file_location('companion_equipment',ROOT/'scripts/build-adobe-companion-equipment.py');equipment=importlib.util.module_from_spec(spec);spec.loader.exec_module(equipment);equipment.update(source,target)
+ spec=importlib.util.spec_from_file_location('optional_ability',ROOT/'scripts/build-adobe-optional-ability.py');optional=importlib.util.module_from_spec(spec);spec.loader.exec_module(optional);optional.export(source,target,'MPMB 13.0.4 Printer Friendly')
 if __name__=='__main__':
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('pdf',type=pathlib.Path);p.add_argument('--output',type=pathlib.Path,default=ROOT/'data/adobe-pages');a=p.parse_args();export(a.pdf,a.output)

@@ -2,14 +2,14 @@
 
 Genereret med `node scripts/audit-adobe-popups.cjs`. Dette er en statisk kortlægning, ikke et løfte om fuld funktionel paritet. Gentagne IDs er samme popup-familie. Testreferencer betyder, at testen nævner id’et; de er ikke i sig selv et bestået testresultat.
 
-Der er 48 registrerede popup-familier og 29 editor-routes.
+Der er 48 registrerede popup-familier og 30 editor-routes.
 
 ## Popup-familier
 
 | Popup | Type | Indgang | Afhængighed / hvad skal bevares | Kode |
 | --- | --- | --- | --- | --- |
 | sheetAttackPicker | shared-dialog | Add/edit attack fra Combat | Bevar action-renderer og dens handlers; åbnes også fra bridge. | [character-action-ui.js:6](../../js/modules/character-action-ui.js#L6) |
-| adobeAbilityDialog | adobe-dialog | Ability-/skill-felter eller Special features | Eget draft; bruger fælles session/form-sync. | [character-adobe-ability-ui.js:7](../../js/modules/character-adobe-ability-ui.js#L7) |
+| adobeAbilityDialog | adobe-dialog | Ability-/skill-felter, Honor/Sanity eller Special features | Eget draft; bruger fælles session/form-sync. | [character-adobe-ability-ui.js:7](../../js/modules/character-adobe-ability-ui.js#L7) |
 | adobeAdditionalSpellDialog | adobe-dialog | Add other spells ved spell-ark, spell sources og Special features | Eget katalog-/håndskrevet draft; uafhængig additional-kilde bevarer class-grænser og fælles private spell-data. | [character-adobe-additional-spell-ui.js:12](../../js/modules/character-adobe-additional-spell-ui.js#L12) |
 | adobeAttackChoiceMenu | adobe-menu | Attack name-felt | Kan åbne spellvalg og attack row-menu. | [character-adobe-attack-menu.js:19](../../js/modules/character-adobe-attack-menu.js#L19) |
 | adobeBackgroundChoiceDialog | adobe-menu | Baggrundens traits/ideals/bonds/flaws og Background Menu | Forslag og egne tekster; ingen flytning af Standard-panel. | [character-adobe-background-choice-ui.js:16](../../js/modules/character-adobe-background-choice-ui.js#L16) |
@@ -29,7 +29,7 @@ Der er 48 registrerede popup-familier og 29 editor-routes.
 | adobePageActionsMenu | adobe-menu | Page options ved zoom/print → Hide this page / Manage pages | Skjuler en bestemt side uden at slette data; genopretning via Undo eller sideoversigten. | [character-adobe-stack-ui.js:166](../../js/modules/character-adobe-stack-ui.js#L166) |
 | adobeSpecialFeaturesMenu | adobe-menu | Show extra features | Blander native routes og shared bridges; se routetabel. | [character-adobe-view.js:159](../../js/modules/character-adobe-view.js#L159) |
 | adobeSharedEditor | moves-standard-body | Alle aktive bridge-routes i routetabellen | Flytter hele .sheet-body og #sheetSave; skjuler andre sektioner og gendanner dem ved lukning. | [character-adobe-view.js:226](../../js/modules/character-adobe-view.js#L226) |
-| adobeNotesOptions | adobe-dialog | Notes.Options | Linjer/fortsættelse er egne controls; Open journal åbner notes-bridge. | [character-adobe-view.js:329](../../js/modules/character-adobe-view.js#L329) |
+| adobeNotesOptions | adobe-dialog | Notes.Options | Linjer/fortsættelse er egne controls; Open journal åbner notes-bridge. | [character-adobe-view.js:334](../../js/modules/character-adobe-view.js#L334) |
 | sheetFeatInformation | shared-dialog | Feat information fra native featvalg | Selvstændig læsning, men modulet indeholder også katalog/resource-renderere. | [character-catalog-ui.js:99](../../js/modules/character-catalog-ui.js#L99) |
 | adobeCompanionEquipmentDialog | adobe-dialog | Companion equipment arrows, transfer destination og companion-card controls | Native carrier/row editor; delt private inventory og carrying-engine. | [character-companion-equipment-ui.js:15](../../js/modules/character-companion-equipment-ui.js#L15) |
 | sheetCompanionHPOptions | shared-dialog | Companion Set Max HP | Egen dialog; afhænger af companion state, ikke en flyttet popup-body. | [character-companion-hp-ui.js:13](../../js/modules/character-companion-hp-ui.js#L13) |
@@ -39,8 +39,8 @@ Der er 48 registrerede popup-familier og 29 editor-routes.
 | sheetInventoryItemInformation | shared-dialog | Magic/gear information og item links | Kan åbne Edit item og ændre backpack/remove via fælles handlers. | [character-inventory-ui.js:67](../../js/modules/character-inventory-ui.js#L67) |
 | adobeItemContainerDialog | adobe-dialog | Containers ved equipment/companion heading, Special features, item information og equipment row | Native overview, carrier/path/capacity og explicit placement preview; bevar fælles stock, private Adobe-envelope, carrying og companion-transfer helpers. | [character-item-containers-ui.js:18](../../js/modules/character-item-containers-ui.js#L18) |
 | sheetItemResourceRecovery | shared-dialog | Dawn/item resource recovery | Åbnes fra resource-bridge; modulet renderer #sheetItemResources. | [character-item-resource-ui.js:53](../../js/modules/character-item-resource-ui.js#L53) |
-| sheetModifierDialog | shared-dialog | Bonusfelter, Ctrl/Meta/Shift-click, Modifiers | Egen form; afhænger af shared modifier-render/update hooks. | [character-modifier-ui.js:25](../../js/modules/character-modifier-ui.js#L25) |
-| sheetSkillOptions | shared-dialog | SkillsClick | Egen popup til rækkefølge/training; åbner native skills-editor. | [character-modifier-ui.js:46](../../js/modules/character-modifier-ui.js#L46) |
+| sheetModifierDialog | shared-dialog | Bonusfelter, Ctrl/Meta/Shift-click, Modifiers | Egen form; afhænger af shared modifier-render/update hooks. | [character-modifier-ui.js:26](../../js/modules/character-modifier-ui.js#L26) |
+| sheetSkillOptions | shared-dialog | SkillsClick | Egen popup til rækkefølge/training; åbner native skills-editor. | [character-modifier-ui.js:47](../../js/modules/character-modifier-ui.js#L47) |
 | sheetPaperAttackMenu | shared-dialog | Attack arrows eller attack picker → row options | Rækkefølge/clear/insert; kan åbne Combat-bridge. | [character-named-equipment-ui.js:75](../../js/modules/character-named-equipment-ui.js#L75) |
 | sheetSpellInformation | shared-dialog | Spell information fra native spellvalg og ark | Selvstændig læsedialog; må ikke slettes sammen med Overview-modulet. | [character-overview-ui.js:143](../../js/modules/character-overview-ui.js#L143) |
 | sheetHitDiceRecovery | shared-dialog | Hit Dice-controls fra Actions/ammunition | Preview og forbrug af Hit Dice; fælles form/session. | [character-paper-combat-ui.js:38](../../js/modules/character-paper-combat-ui.js#L38) |
@@ -92,6 +92,7 @@ Native branches kommer før editorTargets-opslaget. Deres gamle selectors er der
 | notes | adobeSharedEditor | moves-standard-body | #sheet-notes |
 | story | adobeSharedEditor | moves-standard-body | #sheet-story |
 | builder | adobeSharedEditor | moves-standard-body | #sheetBuildControls |
+| optionalAbility | adobeAbilityDialog | native | null |
 
 ## Infrastruktur og overlays
 
@@ -124,12 +125,12 @@ sharedCommand klikker stadig på kontroller i #characterSheetForm (bl.a. spell p
 | feats | [character-adobe-view.js:188](../../js/modules/character-adobe-view.js#L188) |
 | cmd | [character-adobe-view.js:188](../../js/modules/character-adobe-view.js#L188) |
 | conditions | [character-adobe-view.js:230](../../js/modules/character-adobe-view.js#L230) |
-| notes | [character-adobe-view.js:334](../../js/modules/character-adobe-view.js#L334) |
-| spells | [character-adobe-view.js:412](../../js/modules/character-adobe-view.js#L412) |
-| companion | [character-adobe-view.js:417](../../js/modules/character-adobe-view.js#L417) |
-| editorChoice.value | [character-adobe-view.js:418](../../js/modules/character-adobe-view.js#L418) |
-| st.editor | [character-adobe-view.js:428](../../js/modules/character-adobe-view.js#L428) |
-| key | [character-adobe-view.js:458](../../js/modules/character-adobe-view.js#L458) |
+| notes | [character-adobe-view.js:339](../../js/modules/character-adobe-view.js#L339) |
+| spells | [character-adobe-view.js:417](../../js/modules/character-adobe-view.js#L417) |
+| companion | [character-adobe-view.js:422](../../js/modules/character-adobe-view.js#L422) |
+| editorChoice.value | [character-adobe-view.js:423](../../js/modules/character-adobe-view.js#L423) |
+| st.editor | [character-adobe-view.js:433](../../js/modules/character-adobe-view.js#L433) |
+| key | [character-adobe-view.js:463](../../js/modules/character-adobe-view.js#L463) |
 | notes | [character-adventure-log-ui.js:6](../../js/modules/character-adventure-log-ui.js#L6) |
 | itemResources | [character-item-resource-ui.js:49](../../js/modules/character-item-resource-ui.js#L49) |
 | attacks | [character-named-equipment-ui.js:82](../../js/modules/character-named-equipment-ui.js#L82) |
