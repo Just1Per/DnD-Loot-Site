@@ -15,7 +15,7 @@ The populated original is version 12.999. The web paper geometry uses 13.0.4. Th
 
 | Order | Function family | Status | Confirmed remaining work |
 |---|---|---|---|
-| 1 | [Ability scores and component editor](#abilities) | partial | Optional Honor/Sanity and remaining original advanced ability/training workflows need a separate source-branch review. Original direct-edit variants for automatic origin/feat component rows remain unported; the web currently uses their source choices. |
+| 1 | [Ability scores and component editor](#abilities) | partial | Optional Honor/Sanity and remaining original advanced ability/training workflows need a separate source-branch review. |
 | 1 | [Experience and level advancement](#experience) | partial | Review all original XP dialog branches against both PDF versions. |
 | 1 | [Classes and progression](#classes) | partial | Remaining class-menu training/progression branches. 186 subclass adapters are partial mechanics support, not proof of Adobe source parity. |
 | 1 | [Race/species and background choices](#origins) | partial | Remaining source-specific background extra-choice menus and original race-menu branches. |
@@ -26,7 +26,7 @@ The populated original is version 12.999. The web paper geometry uses 13.0.4. Th
 | 1 | [Actions, bonus actions and reactions](#actions) | partial | Automatic reminder population for all relevant class and spell effects. |
 | 1 | [Limited features and rest recovery](#resources) | partial | Computed/custom item resource pools and remaining source recovery/menu branches. |
 | 1 | [Ammunition and Reload](#ammunition) | partial | Finish source-branch review; inventory and tracker quantities remain explicit separate controls. |
-| 2 | [Feat selection and copied sheet text](#feats) | partial | Remaining original feat-row/menu variants and conditional effects. |
+| 2 | [Feat selection and copied sheet text](#feats) | partial | Remaining original feat-row/menu variants and conditional effects. Re-evaluating ability prerequisites after custom or magical score changes remains a rule-automation review; use the existing feat prerequisite controls for table-agreed exceptions. |
 | 2 | [Equipment, packs, gear, tools and row menus](#inventory) | partial | Metric/imperial settings, further free-text/synonym/nonnumeric recognition and remaining companion row/footer commands. Full volume/compartment allocation and remaining item/base-gear variants. |
 | 2 | [Carried weight and section switches](#weight) | partial | Remaining original unit options and class/form-specific carrying inheritance. |
 | 2 | [Magic items, variants and attunement](#magic-items) | partial | Optional per-item attunement-checkbox visibility, remaining base-gear variants and conditional powers. |
@@ -47,16 +47,16 @@ The populated original is version 12.999. The web paper geometry uses 13.0.4. Th
 
 - Delivered: Six entered scores, 27-point buy, edition-specific origin choices, effective totals, saves and skills.
 - Delivered: Applied origin, feat, class and equipment contributions; explicit level increase, magic adjustment and minimum, with transactional Apply/Cancel.
+- Delivered: Automatic/Custom origin and feat score rows, bounded direct bonus entry, source-matched persistence and Restore automatic; other feat effects and protected ASI state are retained.
 - Open: Optional Honor/Sanity and remaining original advanced ability/training workflows need a separate source-branch review.
-- Open: Original direct-edit variants for automatic origin/feat component rows remain unported; the web currently uses their source choices.
 
-Source review: `12.999` · `AbilityScores` · `AbilityScores_Button`, `ASCalcTotal`, `ASCalcPointBuy`. Six-ability component arithmetic and magic floor; no script execution.
+Source review: `12.999` · `AbilityScores` · `AbilityScores_Button`, `ASCalcTotal`, `ASCalcPointBuy`. Six-ability component arithmetic, direct racial/feat bonus entries and magic floor; source scripts inspected statically and never executed.
 
 Original button callbacks: field/dialog workflow, not a pushbutton callback.
 
-Implementation: [character-adobe-ability-ui.js](../../js/modules/character-adobe-ability-ui.js), [character-sheet-model.js](../../js/modules/character-sheet-model.js), [character-rules.js](../../js/modules/character-rules.js).
+Implementation: [character-adobe-ability-ui.js](../../js/modules/character-adobe-ability-ui.js), [character-sheet-model.js](../../js/modules/character-sheet-model.js), [character-rules.js](../../js/modules/character-rules.js), [character-feat-rules.js](../../js/modules/character-feat-rules.js), [character-adobe-engine.js](../../js/modules/character-adobe-engine.js), [character-overview-ui.js](../../js/modules/character-overview-ui.js).
 
-Regressions: [ability-components.cjs](../../tests/ability-components.cjs), [adobe-ability-components-browser.cjs](../../tests/adobe-ability-components-browser.cjs), [adobe-origin-ability-bonuses-browser.cjs](../../tests/adobe-origin-ability-bonuses-browser.cjs), [adobe-native-abilities-browser.cjs](../../tests/adobe-native-abilities-browser.cjs).
+Regressions: [ability-components.cjs](../../tests/ability-components.cjs), [adobe-ability-components-browser.cjs](../../tests/adobe-ability-components-browser.cjs), [adobe-origin-ability-bonuses-browser.cjs](../../tests/adobe-origin-ability-bonuses-browser.cjs), [adobe-native-abilities-browser.cjs](../../tests/adobe-native-abilities-browser.cjs), [ability-component-overrides.cjs](../../tests/ability-component-overrides.cjs), [adobe-ability-overrides-browser.cjs](../../tests/adobe-ability-overrides-browser.cjs).
 
 <a id="experience"></a>
 
@@ -217,6 +217,7 @@ Regressions: [adobe-combat-feats-equipment-browser.cjs](../../tests/adobe-combat
 
 - Delivered: Native source/edition choices, prerequisites, editable player-owned text copies and granted spell choices.
 - Open: Remaining original feat-row/menu variants and conditional effects.
+- Open: Re-evaluating ability prerequisites after custom or magical score changes remains a rule-automation review; use the existing feat prerequisite controls for table-agreed exceptions.
 
 Original button callbacks: `MakeFeatMenu_FeatOptions`, `MakeFeatMenu`, `FeatOptions`.
 

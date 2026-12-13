@@ -1293,3 +1293,10 @@ dialog.adobe-flyout-host{position:fixed!important;inset:0!important;width:100vw!
 .adobe-ability-components td{position:relative}
 .adobe-ability-components .adobe-sr-only{position:absolute;left:0;top:0;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .adobe-ability-components td small{display:block;color:#665744;font-size:.75rem;margin-top:3px}
+
+.adobe-ability-components .adobe-ability-reset{font-size:.75rem;min-height:36px;padding:5px;width:100%;margin-top:4px}
+.adobe-ability-components th .sheet-field select{font-size:.8rem;width:100%;min-width:0}
+.adobe-ability-components input:disabled{opacity:1;color:#665744;background:#f8f2e8;border-color:#d8c7ad}
+.adobe-ability-components thead th:first-child{position:sticky;left:0;z-index:2;background:#f8f2e8}
+#adobeAbilityDialog .adobe-native-footer{z-index:3}
+#adobeAbilityDialog .adobe-native-steps{z-index:4}

@@ -294,9 +294,10 @@ var CharacterSheetModel = (() => {
     const artisanTool=ClassChoices.artisanTool(d,level);
     if(ClassChoices.artificerLevels(d,level).starting)effects.proficiencies=effects.proficiencies.filter(name=>name!=='Choose one artisan tool');
     if(artisanTool&&!effects.proficiencies.includes(artisanTool))effects.proficiencies.push(artisanTool);
-    const scores = {};
-    for (const key of Object.keys(abilities)) {
-      scores[key] = Math.min(30, d.abilities[key] + (d.build.scoreMode === 'base' ? Math.min(effects.asi[key] || 0, Math.max(0, 20 - d.abilities[key])) : 0));
+    const originOverride=Rules.abilityOverrideState('origin',d.build,effects.asi,d.build.edition==='2024'?d.background:d.species),scores={};
+    for(const key of Object.keys(abilities)){
+      const amount=originOverride.enabled?d.build.abilityOverrides.origin.values[key]:effects.asi[key]||0;
+      scores[key]=d.build.scoreMode==='base'?Rules.applyAbilityBonus(d.abilities[key],amount,20):d.abilities[key];
     }
     const originCon = scores.con;
     const abilityComponents=Object.fromEntries(Object.keys(abilities).map(key=>[key,{
@@ -310,6 +311,7 @@ var CharacterSheetModel = (() => {
     }
     const beforeFeats={...scores};
     const feats=Feats.apply(d,level,effects,scores,Object.keys(skills),Rules.tools);
+    const featOverride=Feats.applyAbilityOverride(d,feats,beforeFeats,scores);
     for(const key of Object.keys(abilities))abilityComponents[key].feats=scores[key]-beforeFeats[key];
     const beforeClassFeatures={...scores};
     const classAbilityFeatures=ClassChoices.abilityFeatures(d,{level}).map(feature=>{
@@ -421,6 +423,7 @@ var CharacterSheetModel = (() => {
       ac: d.ac + feats.acBonus,
       scores,
       abilityComponents,
+      abilityOverrideInfo:{origin:originOverride,feats:featOverride},
       hpMax: Math.max(0,d.hpMax + (d.build.scoreMode === 'base' ? effects.hpBonus : 0)),
       pb,
       mods,
