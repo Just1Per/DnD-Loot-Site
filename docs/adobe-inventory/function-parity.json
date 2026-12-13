@@ -2,7 +2,7 @@
   "format": 1,
   "scope": "Current function-family review, not a completion percentage or a full dynamic-menu branch audit.",
   "evidenceNote": "Implementation and regression paths are traceable evidence, not proof that tests were run by this generator. No source script is executed.",
-  "reviewedAgainst": "bb1b30808f840040cc1f5d3268b9224d0d673dbc plus this branch",
+  "reviewedAgainst": "0c839d9e1b6f475ff9da8174d07d62235ad15da5 plus this branch",
   "sources": [
     {
       "format": 1,
@@ -42,22 +42,27 @@
       "sourceCalls": [],
       "supported": [
         "Six entered scores, 27-point buy, edition-specific origin choices, effective totals, saves and skills.",
-        "Applied origin, feat, class and equipment contributions; explicit level increase, magic adjustment and minimum, with transactional Apply/Cancel."
+        "Applied origin, feat, class and equipment contributions; explicit level increase, magic adjustment and minimum, with transactional Apply/Cancel.",
+        "Automatic/Custom origin and feat score rows, bounded direct bonus entry, source-matched persistence and Restore automatic; other feat effects and protected ASI state are retained."
       ],
       "remaining": [
-        "Optional Honor/Sanity and remaining original advanced ability/training workflows need a separate source-branch review.",
-        "Original direct-edit variants for automatic origin/feat component rows remain unported; the web currently uses their source choices."
+        "Optional Honor/Sanity and remaining original advanced ability/training workflows need a separate source-branch review."
       ],
       "implementation": [
         "js/modules/character-adobe-ability-ui.js",
         "js/modules/character-sheet-model.js",
-        "js/modules/character-rules.js"
+        "js/modules/character-rules.js",
+        "js/modules/character-feat-rules.js",
+        "js/modules/character-adobe-engine.js",
+        "js/modules/character-overview-ui.js"
       ],
       "tests": [
         "tests/ability-components.cjs",
         "tests/adobe-ability-components-browser.cjs",
         "tests/adobe-origin-ability-bonuses-browser.cjs",
-        "tests/adobe-native-abilities-browser.cjs"
+        "tests/adobe-native-abilities-browser.cjs",
+        "tests/ability-component-overrides.cjs",
+        "tests/adobe-ability-overrides-browser.cjs"
       ],
       "sourceReview": {
         "version": "12.999",
@@ -67,7 +72,7 @@
           "ASCalcTotal",
           "ASCalcPointBuy"
         ],
-        "reviewed": "Six-ability component arithmetic and magic floor; no script execution.",
+        "reviewed": "Six-ability component arithmetic, direct racial/feat bonus entries and magic floor; source scripts inspected statically and never executed.",
         "remaining": "Optional seventh ability and remaining training/progression branches are outside this review."
       },
       "sourceOccurrences": [
@@ -504,7 +509,8 @@
         "Native source/edition choices, prerequisites, editable player-owned text copies and granted spell choices."
       ],
       "remaining": [
-        "Remaining original feat-row/menu variants and conditional effects."
+        "Remaining original feat-row/menu variants and conditional effects.",
+        "Re-evaluating ability prerequisites after custom or magical score changes remains a rule-automation review; use the existing feat prerequisite controls for table-agreed exceptions."
       ],
       "implementation": [
         "js/modules/character-adobe-feat-ui.js",

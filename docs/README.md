@@ -1,6 +1,6 @@
 # Dokumentation — aktuelle indgange
 
-Opdateret 11. december 2026. Start her frem for at følge en gammel PR-instruktion
+Opdateret 13. december 2026. Start her frem for at følge en gammel PR-instruktion
 eller et historisk release-checkpoint. Historik, beslutninger, kildebevis og
 recovery-vejledninger bevares i deres oprindelige filer.
 

@@ -1019,6 +1019,26 @@ var CharacterRules = (() => {
       2
     ]
   ];
+  // Saved custom component rows are tied to the exact origin/feat grants they replace.
+  // The key uses source names/IDs, choices and numbers; rule entries and spent uses are excluded.
+  function abilityOverrideScope(kind,build,grants,customOrigin=''){
+    return JSON.stringify(kind==='origin'
+      ?['origin-v1',build.edition,(build.edition==='2024'?build.background:build.race)||customOrigin,abilityKeys.map(key=>grants[key]||0)]
+      :['feats-v1',build.edition,grants.map(row=>[row.key,row.id,row.choice?.option||0,row.choice?.abilities||[],abilityKeys.map(key=>row.abilityIncreases?.[key]||0),row.abilityMaximum||20,!!row.warnings?.length])]);
+  }
+  function abilityOverrides(raw){
+    return Object.fromEntries(['origin','feats'].map(kind=>{
+      const row=raw?.[kind],valid=typeof row?.scope==='string'&&row.scope.length>0&&row.scope.length<=16384&&abilityKeys.every(key=>typeof row.values?.[key]==='number'&&Number.isSafeInteger(row.values[key])&&Math.abs(row.values[key])<=30);
+      return[kind,{scope:valid?row.scope:'',values:Object.fromEntries(abilityKeys.map(key=>[key,valid?row.values[key]:0]))}];
+    }));
+  }
+  function abilityOverrideState(kind,build,grants,customOrigin=''){
+    const scope=abilityOverrideScope(kind,build,grants,customOrigin),saved=build.abilityOverrides[kind];
+    const suggested=Object.fromEntries(abilityKeys.map(key=>[key,kind==='origin'?grants[key]||0:grants.reduce((sum,row)=>sum+(row.abilityIncreases?.[key]||0),0)]));
+    return{scope,enabled:saved.scope===scope,stale:!!saved.scope&&saved.scope!==scope,suggested,maximum:kind==='origin'?20:Math.max(20,...grants.filter(row=>row.abilityIncreases).map(row=>row.abilityMaximum||20))};
+  }
+  // Raising a capped component never lowers an already higher score; penalties still apply.
+  const applyAbilityBonus=(score,bonus,maximum)=>Math.max(1,Math.min(30,Math.min(Math.max(score,maximum),score+bonus)));
   const normalize = b => {
     b = b && typeof b === 'object' ? b : {};
     return {
@@ -1038,6 +1058,7 @@ var CharacterRules = (() => {
       backgroundFeatChoices: Array.from({ length: 3 }, (_, i) => String(b.backgroundFeatChoices?.[i] || '').slice(0, 120)),
       scoreMethod: b.scoreMethod==='pointBuy'?'pointBuy':'manual',
       scoreMode: b.scoreMode === 'base' ? 'base' : 'total',
+      abilityOverrides: abilityOverrides(b.abilityOverrides),
       // Explicit player/DM entries, separate from automatically granted bonuses.
       abilityAdjustments: Object.fromEntries(abilityKeys.map(key=>{
         const raw=b.abilityAdjustments?.[key],bounded=(value,min,max)=>typeof value==='number'&&Number.isFinite(value)?Math.max(min,Math.min(max,Math.trunc(value))):0;
@@ -1348,6 +1369,10 @@ var CharacterRules = (() => {
     languages,
     cantrips,
     normalize,
+    abilityOverrides,
+    abilityOverrideScope,
+    abilityOverrideState,
+    applyAbilityBonus,
     evaluate
   };
 })();

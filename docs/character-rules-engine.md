@@ -1,8 +1,10 @@
+> Current sheet: Adobe is the public view and private saves use schema **14**. The latest starting-bonus/component sections below describe the current editor. Earlier schema/deployment notes are historical; custom ability rows require a Hosting update, with no Firestore/Storage rule change.
+
 > Current automation follow-up: [23 November expansion](rule-automation-expansion.md) and [coverage / remaining review](rule-automation-audit.md). These supersede the early implementation limits below; all 186 subclasses have adapters, while targeting/timing and other recorded table decisions remain explicit.
 
-> Current release: read-only Overview, separate Feats tab, spell information and 35 backgrounds. New saves use schema **8**. See [overview/background update](character-overview-backgrounds.md).
+> Historical schema-8 checkpoint: read-only Overview, separate Feats tab, spell information and 35 backgrounds. New saves use schema **8**. See [overview/background update](character-overview-backgrounds.md).
 
-> Latest equipment update: new saves use schema **7**; publish the current Firestore rules. See [campaign equipment](character-equipment.md) for loot integration, AC and weapon calculations. Earlier schema references below describe previous updates.
+> Historical schema-7 equipment checkpoint: that release required publishing its Firestore rules. See [campaign equipment](character-equipment.md) for loot integration, AC and weapon calculations. Earlier schema references below describe previous updates.
 
 # Character builder: 2024 default, with 2014 support
 
@@ -142,10 +144,9 @@ labels. SRD 5.1 and 5.2.1 attribution is visible in `rules-attribution.html`.
 Supplement summaries are not represented as SRD-licensed book text. No Acrobat
 scripts from the supplied PDF execute on the website.
 
-## Firestore update required before saving 2024 sheets
+## Historical schemas 1–6 Firestore migration
 
-Manually publish **this branch's current `firestore.rules`**, including schema 6.
-The existing private characterSheets collection remains unchanged. Rules allow:
+At that checkpoint, operators published the then-current `firestore.rules` for schema 6. The following records that historical migration; current saves use schema 14 and the current component editor needs no rules update. The private characterSheets collection stayed the same. Those rules allowed:
 
 - schema 1: original manual sheets;
 - schema 2: 2014 builder sheets;
@@ -162,8 +163,8 @@ Owning player and campaign DM/owner retain private access; global admin alone
 gets no campaign bypass. No Functions, Storage changes or bulk migrations.
 
 Preview shares the existing Firebase project: use test characters. Refresh after
-deployment; module cache versions change together. Do not merge before preview
-acceptance and publishing the rules.
+deployment; module cache versions change together. The historical migration gate
+was preview acceptance and publishing the rules required by that release.
 
 ## Validation
 
@@ -190,4 +191,14 @@ Automatic rows show the amounts actually applied from your origin, selected feat
 
 Use these manual fields only for increases that are not already supplied automatically. In **Final totals** mode, entered scores stay final and these manual components are retained as inactive references; existing item automation keeps its usual behavior. Switching modes does not convert your entries or maximum HP. Review maximum HP when converting an existing character. Current HP, temporary HP, used resources and the protected DM/ASI budget are retained.
 
-**Apply to sheet** updates the open character; **Save sheet** persists it. Cancel leaves it unchanged. Optional Honor/Sanity, direct edits to automatic origin/feat component rows, and remaining advanced original training/progression dialogs are still outside this component editor's scope.
+**Apply to sheet** updates the open character; **Save sheet** persists it. Cancel leaves it unchanged. Optional Honor/Sanity and remaining advanced original training/progression dialogs are still outside this component editor's scope.
+
+### Custom origin and feat score rows
+
+In **Ability scores & skills**, each origin/feat row has an **Automatic / Custom** selector. Automatic uses the current source choices. Custom starts with their suggested bonuses (bounded to the input range) and lets you enter a whole-number bonus from −30 to +30 for each ability. It replaces that row's score contribution; selected feats continue to supply their other effects, such as Resilient save training. The Applied line shows the actual bonus after limits. Starting/ordinary feat increases cap at 20; a valid selected epic ability increase retains its higher source maximum. Penalties and existing higher scores are preserved within 1–30.
+
+Custom origin values belong to the selected edition, race/background (or custom origin name) and starting ability choices. Custom feat values belong to the selected feat instances and their ability choices/eligibility. A different source suspends the old row and uses automatic bonuses; the popup explains this. Returning to the same source restores its saved custom row. **Restore automatic** clears the saved custom row after Apply; Cancel keeps the character unchanged. Spending feat uses or gaining a level without changing the grants does not reset a custom row.
+
+Base values mode calculates these bonuses. Final totals mode keeps the custom values as inactive references. Point buy still charges only entered base scores. Constitution, HP, saves, checks and attacks use the shared effective scores; current/temp HP and the DM's ASI/feat allowances are retained. Save sheet persists the applied choices; no new Firebase rules are required.
+
+After custom score changes, review feat prerequisites in **Feats & choices**. The component row edits the score calculation; the existing prerequisite/exception controls remain the place for table-agreed eligibility decisions. Re-evaluating every conditional prerequisite after custom or magical score changes remains separate rule-automation work.

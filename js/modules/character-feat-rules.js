@@ -89,7 +89,7 @@ var CharacterFeatRules = (() => {
           else for(const a of picks)increases[a]=(increases[a]||0)+(select.amount||1);
         }
         if(!warnings.length){
-          report.abilityIncreases={...increases};report.appliedAbilityIncreases={};
+          report.abilityIncreases={...increases};report.abilityMaximum=option.max;report.appliedAbilityIncreases={};
           if(data.build.scoreMode==='base')for(const [a,n] of Object.entries(increases)){const applied=Math.max(0,Math.min(n,option.max-scores[a]));scores[a]+=applied;report.appliedAbilityIncreases[a]=applied;}
           automated.push('Ability increase (maximum '+option.max+'); '+(data.build.scoreMode==='base'?'included in totals':'reference only in Final totals mode'));
         }
@@ -214,12 +214,27 @@ var CharacterFeatRules = (() => {
       return{...grant,start,count,options,...(p.chooseClass?{castingClasses,castingClass:selectedClass?.classId||'',classAbility:selectedClass?.ability||''}:{})};
     }).filter(group=>group.count>0&&group.start+group.count<=8);
   }
+  function applyAbilityOverride(data,result,before,scores){
+    const R=typeof CharacterRules!=='undefined'?CharacterRules:require('./character-rules'),state=R.abilityOverrideState('feats',data.build,result.reports);
+    if(state.enabled){
+      for(const report of result.reports)if(report.abilityIncreases){
+        report.automaticAbilityIncreases={...report.appliedAbilityIncreases};report.appliedAbilityIncreases={};report.abilityScoreOverride=true;
+        report.automated=report.automated.map(note=>note.startsWith('Ability increase (maximum ')?'Ability increase: replaced by the custom Feat bonus row.':note);
+      }
+      if(data.build.scoreMode==='base')for(const key of abilityKeys)scores[key]=R.applyAbilityBonus(before[key],data.build.abilityOverrides.feats.values[key],state.maximum);
+    }
+    return state;
+  }
   function featureReports(data,{level=1,reports}={}){
     if(Array.isArray(reports))return reports;
     if(!data?.build||!entries(data,level).length)return[];
     const R=typeof CharacterRules!=='undefined'?CharacterRules:require('./character-rules'),M=globalThis.CharacterSheetModel||(typeof require==='function'?require('./character-sheet-model'):null),copy=M.normalize(data);copy.adobe=data.adobe||data.rulesChoices?.grants?.__adobe?.data||{};
-    const effects=R.evaluate(copy,level,Object.keys(M.skills)),scores={...copy.abilities};if(copy.build.scoreMode==='base')for(const [ability,increase]of Object.entries(effects.asi||{}))scores[ability]=Math.min(30,scores[ability]+increase);
-    return apply(copy,level,effects,scores,Object.keys(M.skills),R.tools).reports;
+    const effects=R.evaluate(copy,level,Object.keys(M.skills)),scores={...copy.abilities},origin=R.abilityOverrideState('origin',copy.build,effects.asi,copy.build.edition==='2024'?copy.background:copy.species);
+    if(copy.build.scoreMode==='base')for(const key of abilityKeys){
+      scores[key]=R.applyAbilityBonus(scores[key],origin.enabled?copy.build.abilityOverrides.origin.values[key]:effects.asi[key]||0,20);
+      scores[key]=R.applyAbilityBonus(scores[key],copy.build.abilityAdjustments[key].level,20);
+    }
+    const before={...scores},result=apply(copy,level,effects,scores,Object.keys(M.skills),R.tools);applyAbilityOverride(copy,result,before,scores);return result.reports;
   }
   function bookOptions(def,c=choice(),level=1){
     const book=spellPackage(def,c)?.copyBook,C=globalThis.CharacterCatalog||(typeof require==='function'?require('./character-catalog'):null);if(!book)return[];
@@ -320,6 +335,6 @@ var CharacterFeatRules = (() => {
     else {if(data.rulesChoices.feats.length>=30)throw Error('Maximum 30 additional feats.');data.rulesChoices.feats.push(feat.id);const count=data.rulesChoices.feats.filter(id=>id===feat.id).length;if(count>1)key+='--'+count;}
     data.rulesChoices.effects[key]=choice({...data.rulesChoices.effects[key],ignorePrerequisites:true});return key;
   }
-  return {reports:featureReports,definitions,definition,choice,entries,trainingOptions,resistanceChoices,mechanicFacts,spellPackage,spellChoices,spellSlotReach,mascotForm,bookOptions,expandedSpells,spellGrants,spellResources,apply,resource,setUsed,reset,remove,addManual};
+  return {reports:featureReports,definitions,definition,choice,entries,trainingOptions,resistanceChoices,mechanicFacts,spellPackage,spellChoices,spellSlotReach,mascotForm,bookOptions,expandedSpells,spellGrants,spellResources,apply,applyAbilityOverride,resource,setUsed,reset,remove,addManual};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=CharacterFeatRules;

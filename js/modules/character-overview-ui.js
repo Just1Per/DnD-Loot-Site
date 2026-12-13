@@ -263,13 +263,14 @@ function updateAbilityAndSkillControls(d) {
   const input=document.querySelector(`[name="abilities.${key}"]`),score=document.querySelector(`[data-ability-score="${key}"]`),detail=document.querySelector(`[data-ability-breakdown="${key}"]`);
   if(!input||!score)continue;
   input.closest('label').querySelector('span').textContent=base?'Base score':'Entered total';score.textContent=d.scores[key];
-  const origin=base?Math.min(d.effects.asi[key]||0,Math.max(0,20-s.data.abilities[key])):0;
+  const origin=base?d.abilityComponents[key].origin:0;
   const feat=base?d.scores[key]-s.data.abilities[key]-origin:0;
   const source=s.data.build.edition==='2024'?'background':'race';
   const originName=s.data.build.edition==='2024'?CharacterRules.modern.backgrounds[s.data.build.background]?.name:d.effects.race?.name;
-  const sources=d.feats.reports.filter(r=>r.abilityIncreases?.[key]).map(r=>`${r.def.name} (${r.def.edition}) ${M.signed(base?r.appliedAbilityIncreases[key]||0:r.abilityIncreases[key])}${base&&r.appliedAbilityIncreases[key]<r.abilityIncreases[key]?' · capped':''}${base?'':' · reference only'}`);
+  const sources=d.feats.reports.filter(r=>r.abilityIncreases?.[key]).map(r=>r.abilityScoreOverride?`${r.def.name} · ability increase replaced by custom Feat bonus`:`${r.def.name} (${r.def.edition}) ${M.signed(base?r.appliedAbilityIncreases[key]||0:r.abilityIncreases[key])}${base&&r.appliedAbilityIncreases[key]<r.abilityIncreases[key]?' · capped':''}${base?'':' · reference only'}`);
+  if(d.abilityOverrideInfo.feats.enabled)sources.push('Custom feat bonus '+M.signed(base?d.abilityComponents[key].feats:s.data.build.abilityOverrides.feats.values[key])+(base?'':' · reference only'));
   sources.push(...(d.classAbilityFeatures||[]).filter(row=>row.abilities.includes(key)).map(row=>row.name+' ('+row.edition+') '+M.signed(base?row.appliedAbilityIncreases[key]:row.increase)+' · maximum '+row.max+(base&&row.appliedAbilityIncreases[key]<row.increase?' · capped':'')+(base?'':' · reference only')));
-  detail.innerHTML=`<span>${s.data.abilities[key]} ${base?'base':'entered total'}</span><span>${sheetEscape(source+(originName?' · '+originName:''))} ${M.signed(base?origin:d.effects.asi[key]||0)}${base?'':' · reference only'}</span>${sources.map(v=>`<span>${sheetEscape(v)}</span>`).join('')}<strong>Final score ${d.scores[key]}</strong>`;
+  detail.innerHTML=`<span>${s.data.abilities[key]} ${base?'base':'entered total'}</span><span>${sheetEscape((d.abilityOverrideInfo.origin.enabled?'Custom '+source:source)+(originName?' · '+originName:''))} ${M.signed(base?origin:d.abilityOverrideInfo.origin.enabled?s.data.build.abilityOverrides.origin.values[key]:d.effects.asi[key]||0)}${base?'':' · reference only'}</span>${sources.map(v=>`<span>${sheetEscape(v)}</span>`).join('')}<strong>Final score ${d.scores[key]}</strong>`;
 
  }
  const notice=document.getElementById('sheetScoreModeNotice');

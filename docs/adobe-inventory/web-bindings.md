@@ -208,3 +208,11 @@ The native six-ability editor now presents the entered score, applied race/backg
 The populated supplied PDF identifies itself as **12.999**; the existing paper-template inventory identifies **13.0.4**. Both hashes and callback vocabularies are now recorded separately. The [generated function review](function-parity.md) classifies 23 workflow families with code/test references, while leaving nested dynamic menu branches visibly unresolved. It never turns discovery counts into a parity percentage.
 
 Verification: `tests/ability-components.cjs`, `tests/adobe-ability-components-browser.cjs`, existing native/origin ability suites, and `tests/adobe-function-parity.cjs`. Remaining original optional Honor/Sanity and advanced training/progression workflows are not declared complete.
+
+### Direct origin/feat component entry — v155
+
+The supplied 12.999 `AbilityScores_Button` stores editable racial and feat component values before `ASCalcTotal` combines them. The native matrix now supplies direct bonus entry through Automatic/Custom per row, retaining clear source references and explicit Restore automatic. It uses short original descriptions rather than Acrobat scripts or source prose.
+
+Saved `build.abilityOverrides` rows match the edition and their exact origin/feat grants. Changing sources suspends old entries; returning to the same source restores them. Restore automatic clears them only after Apply. Invalid imported rows fall back to automatic. Final totals keeps custom rows as references; point buy still counts only base values. Feat effects other than ability scores retain their normal source eligibility. Constitution HP projection uses the actual origin component and names custom sources without counting feat increases twice.
+
+`tests/ability-component-overrides.cjs` covers source/edition/choice boundaries, unchanged-level/spent-use retention, feat training, caps/penalties/epic maxima, classes/items, persistence and malformed imports. `tests/adobe-ability-overrides-browser.cjs` covers draft/Apply/Cancel/reset, source changes, private save/reopen, unchanged HP/resources/ASI state, 320px keyboard scrolling, axe, source PDF and access loss. Optional Honor/Sanity and other advanced progression menus remain open.
