@@ -1300,3 +1300,11 @@ dialog.adobe-flyout-host{position:fixed!important;inset:0!important;width:100vw!
 .adobe-ability-components thead th:first-child{position:sticky;left:0;z-index:2;background:#f8f2e8}
 #adobeAbilityDialog .adobe-native-footer{z-index:3}
 #adobeAbilityDialog .adobe-native-steps{z-index:4}
+.adobe-ability-reference{margin:16px 0;padding:12px;border:1px solid var(--theme-border,#d8c7ad);border-radius:6px;min-width:0}
+.adobe-ability-reference>summary{cursor:pointer;font-weight:700;min-height:44px;display:list-item;align-content:center;color:var(--theme-heading)}
+.adobe-ability-reference h4{margin:0}.adobe-ability-reference ul{padding-left:20px}
+.adobe-ability-reference-table{max-width:100%;overflow:auto;border:1px solid var(--theme-border,#d8c7ad);border-radius:6px}
+.adobe-ability-reference-table table{width:100%;min-width:540px;border-collapse:collapse;font-size:.85rem}
+.adobe-ability-reference-table caption{text-align:left;padding:10px;font-weight:700}
+.adobe-ability-reference-table th,.adobe-ability-reference-table td{padding:10px;text-align:left;border-bottom:1px solid var(--theme-border,#d8c7ad);vertical-align:top}
+.adobe-ability-reference-table small{display:block;font-weight:400}.adobe-ability-reference-table:focus-visible{outline:2px solid var(--theme-focus);outline-offset:2px}

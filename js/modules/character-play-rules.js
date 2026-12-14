@@ -73,6 +73,15 @@ var CharacterPlayRules = (()=>{
   if(feat.category==='O'&&b.lessons)return '';
   return b.remaining?'':'No available feat / ASI choice at this class level';
  }
+ // Compact numeric facts checked against pinned PHB/XPHB and TCE/EFA class metadata.
+ // Each inner list requires all its abilities; the outer list offers alternatives.
+ const multiclassAbilities={artificer:[['int']],barbarian:[['str']],bard:[['cha']],cleric:[['wis']],druid:[['wis']],fighter:[['str'],['dex']],monk:[['dex','wis']],paladin:[['str','cha']],ranger:[['dex','wis']],rogue:[['dex']],sorcerer:[['cha']],warlock:[['cha']],wizard:[['int']]};
+ function abilityReference(data,level,scores={},catalog=[]){
+  const b=budget(data,level,catalog),modern=data.build?.edition==='2024',CFC=typeof CharacterClassFeatureChoices!=='undefined'?CharacterClassFeatureChoices:require('./character-class-feature-choices'),artificer=CFC.artificerSource(data),source=id=>id==='artificer'?artificer.source:modern?'XPHB':'PHB';
+  const milestones=b.classBudgets.map(row=>({...row,source:source(row.classId),eligible:row.classId!=='artificer'||artificer.eligible,milestones:row.levels.map(at=>({level:at,unlocked:at<=row.level,kind:modern&&at===19&&(row.classId!=='artificer'||artificer.id==='efa')?'boon':'asi'}))}));
+  const selected=new Set(milestones.map(row=>row.classId)),multiclass=Object.entries(multiclassAbilities).filter(([id])=>id!=='artificer'||artificer.eligible).map(([classId,alternatives])=>({classId,source:source(classId),selected:selected.has(classId),alternatives:alternatives.map(keys=>keys.map(ability=>({ability,minimum:13,score:Number.isFinite(scores[ability])?scores[ability]:null}))),meets:alternatives.some(keys=>keys.every(key=>Number.isFinite(scores[key])&&scores[key]>=13))}));
+  return{edition:modern?'2024':'2014',budget:b,milestones,multiclass};
+ }
  // Advancement/prerequisite rules advise player choices; campaign catalogue policy is checked by callers.
  function featSelection(data,level,feat,catalog,scores){
   if(!feat)return {blocked:'Feat unavailable',guidance:''};
@@ -83,6 +92,6 @@ var CharacterPlayRules = (()=>{
   const blocked=duplicate?'This feat is already selected':!variant&&data.rulesChoices.feats.length>=30?'Maximum 30 additional feats.':'';
   return {blocked,guidance:blocked?'':guidance};
  }
- return {alignments,lifestyles,lifestyle,normalizeProfile:norm,normalizeAdvancement:advancement,budget,eligible,featSelection};
+ return {alignments,lifestyles,lifestyle,normalizeProfile:norm,normalizeAdvancement:advancement,budget,abilityReference,eligible,featSelection};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=CharacterPlayRules;

@@ -2,7 +2,7 @@
   "format": 1,
   "scope": "Current function-family review, not a completion percentage or a full dynamic-menu branch audit.",
   "evidenceNote": "Implementation and regression paths are traceable evidence, not proof that tests were run by this generator. No source script is executed.",
-  "reviewedAgainst": "790586724831f657c75408d677307305deb9e7d8 plus this branch",
+  "reviewedAgainst": "885a634671d717dacca3eedd04fe025a0f7bb5e6 + feat/adobe-ability-advancement-reference",
   "sources": [
     {
       "format": 1,
@@ -44,10 +44,11 @@
         "Six entered scores, 27-point buy, edition-specific origin choices, effective totals, saves and skills.",
         "Applied origin, feat, class and equipment contributions; explicit level increase, magic adjustment and minimum, with transactional Apply/Cancel.",
         "Automatic/Custom origin and feat score rows, bounded direct bonus entry, source-matched persistence and Restore automatic; other feat effects and protected ASI state are retained.",
-        "Optional Honor/Sanity score components, save/check totals, shared 27-point budget, HoS formulas, class-wide save training and proficiency dice; original seventh-ability frame with alternate senses/passive fields in paper and print."
+        "Optional Honor/Sanity score components, save/check totals, shared 27-point budget, HoS formulas, class-wide save training and proficiency dice; original seventh-ability frame with alternate senses/passive fields in paper and print.",
+        "Source-style class improvement and multiclass reference inside the ability draft: capped assigned levels, Fighter/Rogue extras, revised level-19 Boons versus legacy Artificer ASIs, existing spent/DM choice budgets and live 13-score comparisons with Fighter alternatives. Reference-only; no advancement is consumed."
       ],
       "remaining": [
-        "Remaining original advanced ability/training workflows and conditional optional-stat use in class/creature/spell automation require further source-branch review."
+        "Primary-ability recommendations and unexpanded 13.0.4 dynamic ability/training menus need further review. Conditional optional-stat use for custom class/creature/spell automation remains manual."
       ],
       "implementation": [
         "js/modules/character-adobe-ability-ui.js",
@@ -55,7 +56,8 @@
         "js/modules/character-rules.js",
         "js/modules/character-feat-rules.js",
         "js/modules/character-adobe-engine.js",
-        "js/modules/character-overview-ui.js"
+        "js/modules/character-overview-ui.js",
+        "js/modules/character-play-rules.js"
       ],
       "tests": [
         "tests/ability-components.cjs",
@@ -66,7 +68,9 @@
         "tests/adobe-ability-overrides-browser.cjs",
         "tests/optional-abilities.cjs",
         "tests/adobe-optional-ability-metadata.cjs",
-        "tests/adobe-optional-abilities-browser.cjs"
+        "tests/adobe-optional-abilities-browser.cjs",
+        "tests/ability-advancement-reference.cjs",
+        "tests/adobe-ability-reference-browser.cjs"
       ],
       "sourceReview": {
         "version": "12.999",
@@ -77,8 +81,8 @@
           "ASCalcPointBuy",
           "ShowHonorSanity"
         ],
-        "reviewed": "Six-ability component arithmetic, direct racial/feat entries, optional seventh-ability components/shared point-buy, ShowHonorSanity field/artwork visibility and alternate senses/passive coordinates. Static source inspection only.",
-        "remaining": "Other advanced training/progression and conditional optional-stat selectors remain outside this review."
+        "reviewed": "Six-ability component arithmetic, direct racial/feat entries, optional seventh-ability components/shared point-buy, ShowHonorSanity field/artwork visibility and alternate senses/passive coordinates. Static source inspection only. The supplied AbilityScores_Button class-improvement and multiclass reference sections are now represented by read-only class-level milestone and threshold guidance. Twenty-seven edition/source minimum-score fact sets were checked against pinned PHB/XPHB/TCE/EFA metadata; only numeric facts and authored guidance are used.",
+        "remaining": "Primary-ability recommendation text and unexpanded 13.0.4 dynamic branches remain open. The supplied 12.999 generic DC selectors list the six ordinary abilities; this review does not add automatic Honor/Sanity spellcasting."
       },
       "sourceOccurrences": [
         {
@@ -223,7 +227,8 @@
         "MakeSkillsMenu_SkillsOptions"
       ],
       "supported": [
-        "Native training, protected inherited expertise, ordering, bounded formulas and shared proficiency modifiers."
+        "Native training, protected inherited expertise, ordering, bounded formulas and shared proficiency modifiers.",
+        "Native skill training now exposes the existing manual half-proficiency rank, with rounded-down PB, protected higher grants, proficiency-dice behavior and private persistence."
       ],
       "remaining": [
         "Check remaining original menu branches; arbitrary source code expressions are intentionally unsupported."
@@ -235,7 +240,9 @@
       ],
       "tests": [
         "tests/adobe-native-abilities-browser.cjs",
-        "tests/adobe-skill-hover-browser.cjs"
+        "tests/adobe-skill-hover-browser.cjs",
+        "tests/ability-advancement-reference.cjs",
+        "tests/adobe-ability-reference-browser.cjs"
       ],
       "sourceOccurrences": [
         {
