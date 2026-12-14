@@ -15,7 +15,7 @@ The populated original is version 12.999. The web paper geometry uses 13.0.4. Th
 
 | Order | Function family | Status | Confirmed remaining work |
 |---|---|---|---|
-| 1 | [Ability scores and component editor](#abilities) | partial | Remaining original advanced ability/training workflows and conditional optional-stat use in class/creature/spell automation require further source-branch review. |
+| 1 | [Ability scores and component editor](#abilities) | partial | Primary-ability recommendations and unexpanded 13.0.4 dynamic ability/training menus need further review. Conditional optional-stat use for custom class/creature/spell automation remains manual. |
 | 1 | [Experience and level advancement](#experience) | partial | Review all original XP dialog branches against both PDF versions. |
 | 1 | [Classes and progression](#classes) | partial | Remaining class-menu training/progression branches. 186 subclass adapters are partial mechanics support, not proof of Adobe source parity. |
 | 1 | [Race/species and background choices](#origins) | partial | Remaining source-specific background extra-choice menus and original race-menu branches. |
@@ -49,15 +49,16 @@ The populated original is version 12.999. The web paper geometry uses 13.0.4. Th
 - Delivered: Applied origin, feat, class and equipment contributions; explicit level increase, magic adjustment and minimum, with transactional Apply/Cancel.
 - Delivered: Automatic/Custom origin and feat score rows, bounded direct bonus entry, source-matched persistence and Restore automatic; other feat effects and protected ASI state are retained.
 - Delivered: Optional Honor/Sanity score components, save/check totals, shared 27-point budget, HoS formulas, class-wide save training and proficiency dice; original seventh-ability frame with alternate senses/passive fields in paper and print.
-- Open: Remaining original advanced ability/training workflows and conditional optional-stat use in class/creature/spell automation require further source-branch review.
+- Delivered: Source-style class improvement and multiclass reference inside the ability draft: capped assigned levels, Fighter/Rogue extras, revised level-19 Boons versus legacy Artificer ASIs, existing spent/DM choice budgets and live 13-score comparisons with Fighter alternatives. Reference-only; no advancement is consumed.
+- Open: Primary-ability recommendations and unexpanded 13.0.4 dynamic ability/training menus need further review. Conditional optional-stat use for custom class/creature/spell automation remains manual.
 
-Source review: `12.999` · `AbilityScores` · `AbilityScores_Button`, `ASCalcTotal`, `ASCalcPointBuy`, `ShowHonorSanity`. Six-ability component arithmetic, direct racial/feat entries, optional seventh-ability components/shared point-buy, ShowHonorSanity field/artwork visibility and alternate senses/passive coordinates. Static source inspection only.
+Source review: `12.999` · `AbilityScores` · `AbilityScores_Button`, `ASCalcTotal`, `ASCalcPointBuy`, `ShowHonorSanity`. Six-ability component arithmetic, direct racial/feat entries, optional seventh-ability components/shared point-buy, ShowHonorSanity field/artwork visibility and alternate senses/passive coordinates. Static source inspection only. The supplied AbilityScores_Button class-improvement and multiclass reference sections are now represented by read-only class-level milestone and threshold guidance. Twenty-seven edition/source minimum-score fact sets were checked against pinned PHB/XPHB/TCE/EFA metadata; only numeric facts and authored guidance are used.
 
 Original button callbacks: field/dialog workflow, not a pushbutton callback.
 
-Implementation: [character-adobe-ability-ui.js](../../js/modules/character-adobe-ability-ui.js), [character-sheet-model.js](../../js/modules/character-sheet-model.js), [character-rules.js](../../js/modules/character-rules.js), [character-feat-rules.js](../../js/modules/character-feat-rules.js), [character-adobe-engine.js](../../js/modules/character-adobe-engine.js), [character-overview-ui.js](../../js/modules/character-overview-ui.js).
+Implementation: [character-adobe-ability-ui.js](../../js/modules/character-adobe-ability-ui.js), [character-sheet-model.js](../../js/modules/character-sheet-model.js), [character-rules.js](../../js/modules/character-rules.js), [character-feat-rules.js](../../js/modules/character-feat-rules.js), [character-adobe-engine.js](../../js/modules/character-adobe-engine.js), [character-overview-ui.js](../../js/modules/character-overview-ui.js), [character-play-rules.js](../../js/modules/character-play-rules.js).
 
-Regressions: [ability-components.cjs](../../tests/ability-components.cjs), [adobe-ability-components-browser.cjs](../../tests/adobe-ability-components-browser.cjs), [adobe-origin-ability-bonuses-browser.cjs](../../tests/adobe-origin-ability-bonuses-browser.cjs), [adobe-native-abilities-browser.cjs](../../tests/adobe-native-abilities-browser.cjs), [ability-component-overrides.cjs](../../tests/ability-component-overrides.cjs), [adobe-ability-overrides-browser.cjs](../../tests/adobe-ability-overrides-browser.cjs), [optional-abilities.cjs](../../tests/optional-abilities.cjs), [adobe-optional-ability-metadata.cjs](../../tests/adobe-optional-ability-metadata.cjs), [adobe-optional-abilities-browser.cjs](../../tests/adobe-optional-abilities-browser.cjs).
+Regressions: [ability-components.cjs](../../tests/ability-components.cjs), [adobe-ability-components-browser.cjs](../../tests/adobe-ability-components-browser.cjs), [adobe-origin-ability-bonuses-browser.cjs](../../tests/adobe-origin-ability-bonuses-browser.cjs), [adobe-native-abilities-browser.cjs](../../tests/adobe-native-abilities-browser.cjs), [ability-component-overrides.cjs](../../tests/ability-component-overrides.cjs), [adobe-ability-overrides-browser.cjs](../../tests/adobe-ability-overrides-browser.cjs), [optional-abilities.cjs](../../tests/optional-abilities.cjs), [adobe-optional-ability-metadata.cjs](../../tests/adobe-optional-ability-metadata.cjs), [adobe-optional-abilities-browser.cjs](../../tests/adobe-optional-abilities-browser.cjs), [ability-advancement-reference.cjs](../../tests/ability-advancement-reference.cjs), [adobe-ability-reference-browser.cjs](../../tests/adobe-ability-reference-browser.cjs).
 
 <a id="experience"></a>
 
@@ -112,13 +113,14 @@ Regressions: [adobe-pinned-origins-browser.cjs](../../tests/adobe-pinned-origins
 **Status:** partial.
 
 - Delivered: Native training, protected inherited expertise, ordering, bounded formulas and shared proficiency modifiers.
+- Delivered: Native skill training now exposes the existing manual half-proficiency rank, with rounded-down PB, protected higher grants, proficiency-dice behavior and private persistence.
 - Open: Check remaining original menu branches; arbitrary source code expressions are intentionally unsupported.
 
 Original button callbacks: `MakeSkillsMenu_SkillsOptions`.
 
 Implementation: [character-modifier-ui.js](../../js/modules/character-modifier-ui.js), [character-modifiers.js](../../js/modules/character-modifiers.js), [character-adobe-ability-ui.js](../../js/modules/character-adobe-ability-ui.js).
 
-Regressions: [adobe-native-abilities-browser.cjs](../../tests/adobe-native-abilities-browser.cjs), [adobe-skill-hover-browser.cjs](../../tests/adobe-skill-hover-browser.cjs).
+Regressions: [adobe-native-abilities-browser.cjs](../../tests/adobe-native-abilities-browser.cjs), [adobe-skill-hover-browser.cjs](../../tests/adobe-skill-hover-browser.cjs), [ability-advancement-reference.cjs](../../tests/ability-advancement-reference.cjs), [adobe-ability-reference-browser.cjs](../../tests/adobe-ability-reference-browser.cjs).
 
 <a id="hit-points"></a>
 

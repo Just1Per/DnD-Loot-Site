@@ -31,6 +31,7 @@
       "testReferences": [
         "adobe-ability-components-browser.cjs",
         "adobe-ability-overrides-browser.cjs",
+        "adobe-ability-reference-browser.cjs",
         "adobe-connected-sheet-browser.cjs",
         "adobe-dc-ability-controls-browser.cjs",
         "adobe-native-abilities-browser.cjs",
