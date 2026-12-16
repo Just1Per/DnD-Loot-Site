@@ -2,6 +2,16 @@
 
 The [16 December functional analysis](adobe-character-sheet-2024-analysis.md) checks both PDF versions against v158, separates 2024 rule changes from missing features, and records the remaining acceptance gates. The audit retains 21 partial families and two needing review; none is certified complete.
 
+Second video review (16 December, v162): [580 five-second samples across all five visible sections, plus one-second inspection of the opening menus](adobe-video-rereview-2026-12-16.md), identify five concrete open differences. These are analysis findings, not delivered changes. Several refine the existing global-settings/display-text backlog:
+
+- [ ] Separate class display aliases/composed display text from mechanical class IDs and levels (part 1, 0:24–0:26).
+- [ ] Offer faction suggestions alongside free organization text; preserve the existing separate private symbol selection (part 3, 23:50–24:10, plus PDF choice metadata).
+- [ ] Character-level sourcebook/category filters within campaign permissions (part 1, 0:16–0:18); edition filtering and Artificer version selection alone do not cover this.
+- [ ] Per-area Auto/Manual controls for attacks, background, class, feat and race, with defined retained values and safe return to automatic calculation (part 1, 0:27–0:30).
+- [ ] A separate, explicitly scoped whole-sheet reset; page deletion must continue to retain contents (part 1, 0:09–0:11).
+
+The source dialogs are mostly cancelled in these sequences: their presence/options are confirmed, but Apply/reset effects are not demonstrated. Existing distance/height unit, Spell Sheet Options and further layout/print/reset acceptance gates remain open. No source frames, recordings or filled character text are committed.
+
 Video parts 3–5 follow-up (16 December, v162): body height/weight now accept source-style unit-bearing or custom text, including deliberate blanks, while old numeric centimetre/kilogram values remain numeric. Regression covers shared editor/portrait/symbol changes, long narratives, private save/reopen, both print paths and per-class revised spell allowances. All five supplied clips are now sampled in the [video review](adobe-video-review-2026-12-16.md); the final Acrobat frames show a busy application rather than a completed spell sheet. Remaining unseen source branches stay open.
 
 Video follow-up (16 December, v161): visible class primary-ability guidance and standard array, direct empty feat-name access, and source-specific Healer Action reminders are implemented and covered by targeted regression tests. The supplied clips were sampled visually; part two starts with a long black interval, and audio was not transcribed. This is not a full Acrobat execution or certification. See the [video observations, edition differences and remaining demonstrations](adobe-video-review-2026-12-16.md).
