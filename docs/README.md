@@ -6,6 +6,9 @@ recovery-vejledninger bevares i deres oprindelige filer.
 
 ## Produkt og resterende arbejde
 
+- [Adobe kontra web med 2024-regler: samlet analyse](adobe-character-sheet-2024-analysis.md).
+  Dokumenterede funktionshuller, alle 23 områder, editionsforskelle og reproducerbare tests.
+
 - [Adobe character sheet: backlog og leverancer](adobe-sheet-backlog.md).
   Adobe er den offentlige visning. Bevar de fælles formularer og komponenter,
   som popups stadig bruger; den gamle Standard-kode er ikke klar til sletning.

@@ -1,0 +1,1597 @@
+{
+  "format": 1,
+  "reviewedCommit": "4b50f1beea391a7e14b1c217589f1a1ab7965391",
+  "certifiedOneToOne": false,
+  "scope": "Inventory/runtime/test evidence, not proof of every Acrobat branch. Source-hidden controls, artwork, repeated templates and internal fields are not automatically missing functions.",
+  "sources": [
+    {
+      "version": "MPMB 13.0.4 Printer Friendly",
+      "sha256": "2f81ae4d45a726d6a59910db6ffd2afdce4aa470a1f4f78c4f186eef195032b6",
+      "widgets": 4548,
+      "checkboxes": 515,
+      "buttons": 567,
+      "namedModules": 24,
+      "scannerFunctionMatches": 540,
+      "dynamicSites": 287,
+      "calculationOrderEntries": 463,
+      "actionEvents": {
+        "Bl": 345,
+        "C": 252,
+        "D": 36,
+        "F": 960,
+        "Fo": 143,
+        "K": 505,
+        "V": 675,
+        "activate": 755
+      }
+    },
+    {
+      "version": "MPMB 12.999 Printer Friendly",
+      "sha256": "42fd3f41c926ffe1318062dd6ca43c3ce47d0891c003758f8890c7b773ca6190",
+      "widgets": 5428,
+      "checkboxes": 581,
+      "buttons": 632,
+      "namedModules": 21,
+      "scannerFunctionMatches": 430,
+      "dynamicSites": 428,
+      "calculationOrderEntries": 517,
+      "actionEvents": {
+        "Bl": 419,
+        "C": 325,
+        "F": 1030,
+        "Fo": 143,
+        "K": 516,
+        "V": 790,
+        "activate": 733
+      }
+    }
+  ],
+  "families": [
+    {
+      "id": "abilities",
+      "title": "Ability scores and component editor",
+      "status": "partial",
+      "remaining": [
+        "Primary-ability recommendations and unexpanded 13.0.4 dynamic ability/training menus need further review. Conditional optional-stat use for custom class/creature/spell automation remains manual."
+      ],
+      "tests": [
+        "tests/ability-components.cjs",
+        "tests/adobe-ability-components-browser.cjs",
+        "tests/adobe-origin-ability-bonuses-browser.cjs",
+        "tests/adobe-native-abilities-browser.cjs",
+        "tests/ability-component-overrides.cjs",
+        "tests/adobe-ability-overrides-browser.cjs",
+        "tests/optional-abilities.cjs",
+        "tests/adobe-optional-ability-metadata.cjs",
+        "tests/adobe-optional-abilities-browser.cjs",
+        "tests/ability-advancement-reference.cjs",
+        "tests/adobe-ability-reference-browser.cjs"
+      ],
+      "implementation": [
+        "js/modules/character-adobe-ability-ui.js",
+        "js/modules/character-sheet-model.js",
+        "js/modules/character-rules.js",
+        "js/modules/character-feat-rules.js",
+        "js/modules/character-adobe-engine.js",
+        "js/modules/character-overview-ui.js",
+        "js/modules/character-play-rules.js"
+      ]
+    },
+    {
+      "id": "experience",
+      "title": "Experience and level advancement",
+      "status": "partial",
+      "remaining": [
+        "Review all original XP dialog branches against both PDF versions."
+      ],
+      "tests": [
+        "tests/adobe-native-classes-browser.cjs"
+      ],
+      "implementation": [
+        "js/modules/character-adobe-class-ui.js"
+      ]
+    },
+    {
+      "id": "classes",
+      "title": "Classes and progression",
+      "status": "partial",
+      "remaining": [
+        "Remaining class-menu training/progression branches.",
+        "186 subclass adapters are partial mechanics support, not proof of Adobe source parity."
+      ],
+      "tests": [
+        "tests/adobe-native-classes-browser.cjs"
+      ],
+      "implementation": [
+        "js/modules/character-adobe-class-ui.js",
+        "js/modules/character-class-feature-choices.js"
+      ]
+    },
+    {
+      "id": "origins",
+      "title": "Race/species and background choices",
+      "status": "partial",
+      "remaining": [
+        "Remaining source-specific background extra-choice menus and original race-menu branches."
+      ],
+      "tests": [
+        "tests/adobe-pinned-origins-browser.cjs",
+        "tests/adobe-background-feature-weight-browser.cjs",
+        "tests/adobe-origin-ability-bonuses-browser.cjs"
+      ],
+      "implementation": [
+        "js/modules/character-adobe-builder-ui.js",
+        "js/modules/character-racial-trait-text.js",
+        "js/modules/character-background-features.js"
+      ]
+    },
+    {
+      "id": "skills",
+      "title": "Skills, saves and modifiers",
+      "status": "partial",
+      "remaining": [
+        "Check remaining original menu branches; arbitrary source code expressions are intentionally unsupported."
+      ],
+      "tests": [
+        "tests/adobe-native-abilities-browser.cjs",
+        "tests/adobe-skill-hover-browser.cjs",
+        "tests/ability-advancement-reference.cjs",
+        "tests/adobe-ability-reference-browser.cjs"
+      ],
+      "implementation": [
+        "js/modules/character-modifier-ui.js",
+        "js/modules/character-modifiers.js",
+        "js/modules/character-adobe-ability-ui.js"
+      ]
+    },
+    {
+      "id": "hit-points",
+      "title": "Hit points, maximum HP and recovery",
+      "status": "partial",
+      "remaining": [
+        "Review remaining character and companion source menu variants."
+      ],
+      "tests": [
+        "tests/adobe-hp-methods-browser.cjs",
+        "tests/adobe-hp-flyout-browser.cjs",
+        "tests/adobe-companion-hp-browser.cjs"
+      ],
+      "implementation": [
+        "js/modules/character-hit-point-ui.js",
+        "js/modules/character-hit-point-options.js",
+        "js/modules/character-companion-hp-ui.js"
+      ]
+    },
+    {
+      "id": "defenses",
+      "title": "Armor, saves and spell DC display",
+      "status": "partial",
+      "remaining": [
+        "Source branch review of remaining field-specific modifiers."
+      ],
+      "tests": [
+        "tests/adobe-defenses-dc-browser.cjs",
+        "tests/adobe-dc-ability-controls-browser.cjs"
+      ],
+      "implementation": [
+        "js/modules/character-adobe-fields.js",
+        "js/modules/character-adobe-view.js",
+        "js/modules/character-equipment.js"
+      ]
+    },
+    {
+      "id": "attacks",
+      "title": "Attack rows and row menus",
+      "status": "partial",
+      "remaining": [
+        "Conditional spell/item damage and further original recognition/menu branches."
+      ],
+      "tests": [
+        "tests/adobe-attack-menus-browser.cjs",
+        "tests/adobe-attack-access-browser.cjs",
+        "tests/adobe-attack-choice-flyout-browser.cjs"
+      ],
+      "implementation": [
+        "js/modules/character-named-equipment-ui.js",
+        "js/modules/character-actions.js"
+      ]
+    },
+    {
+      "id": "actions",
+      "title": "Actions, bonus actions and reactions",
+      "status": "partial",
+      "remaining": [
+        "Automatic reminder population for all relevant class and spell effects."
+      ],
+      "tests": [
+        "tests/adobe-feat-reactions-browser.cjs",
+        "tests/adobe-combat-feats-equipment-browser.cjs"
+      ],
+      "implementation": [
+        "js/modules/character-paper-combat.js",
+        "js/modules/character-paper-combat-ui.js"
+      ]
+    },
+    {
+      "id": "resources",
+      "title": "Limited features and rest recovery",
+      "status": "partial",
+      "remaining": [
+        "Computed/custom item resource pools and remaining source recovery/menu branches."
+      ],
+      "tests": [
+        "tests/adobe-resource-menus-browser.cjs",
+        "tests/adobe-item-resources-browser.cjs",
+        "tests/adobe-feature-counters-browser.cjs"
+      ],
+      "implementation": [
+        "js/modules/character-paper-resource-ui.js",
+        "js/modules/character-item-resources.js",
+        "js/modules/character-item-resource-ui.js"
+      ]
+    },
+    {
+      "id": "ammunition",
+      "title": "Ammunition and Reload",
+      "status": "partial",
+      "remaining": [
+        "Finish source-branch review; inventory and tracker quantities remain explicit separate controls."
+      ],
+      "tests": [
+        "tests/adobe-combat-feats-equipment-browser.cjs"
+      ],
+      "implementation": [
+        "js/modules/character-paper-combat.js",
+        "js/modules/character-paper-combat-ui.js"
+      ]
+    },
+    {
+      "id": "feats",
+      "title": "Feat selection and copied sheet text",
+      "status": "partial",
+      "remaining": [
+        "Remaining original feat-row/menu variants and conditional effects.",
+        "Re-evaluating ability prerequisites after custom or magical score changes remains a rule-automation review; use the existing feat prerequisite controls for table-agreed exceptions."
+      ],
+      "tests": [
+        "tests/adobe-native-feats-browser.cjs",
+        "tests/adobe-player-feats-browser.cjs",
+        "tests/adobe-personal-feats-browser.cjs"
+      ],
+      "implementation": [
+        "js/modules/character-adobe-feat-ui.js",
+        "js/modules/character-feat-rules.js"
+      ]
+    },
+    {
+      "id": "inventory",
+      "title": "Equipment, packs, gear, tools and row menus",
+      "status": "partial",
+      "remaining": [
+        "Metric/imperial settings, further free-text/synonym/nonnumeric recognition and remaining companion row/footer commands.",
+        "Full volume/compartment allocation and remaining item/base-gear variants."
+      ],
+      "tests": [
+        "tests/adobe-gear-catalog-browser.cjs",
+        "tests/adobe-gear-page-transfers-browser.cjs",
+        "tests/adobe-gear-combining-browser.cjs",
+        "tests/adobe-companion-equipment-browser.cjs"
+      ],
+      "implementation": [
+        "js/modules/character-paper-gear-ui.js",
+        "js/modules/character-paper-inventory.js",
+        "js/modules/character-item-containers-ui.js",
+        "js/modules/character-companion-equipment-ui.js"
+      ]
+    },
+    {
+      "id": "weight",
+      "title": "Carried weight and section switches",
+      "status": "partial",
+      "remaining": [
+        "Remaining original unit options and class/form-specific carrying inheritance."
+      ],
+      "tests": [
+        "tests/adobe-weight-settings-browser.cjs",
+        "tests/adobe-weight-subtotals-browser.cjs"
+      ],
+      "implementation": [
+        "js/modules/character-carrying.js",
+        "js/modules/character-paper-weight.js"
+      ]
+    },
+    {
+      "id": "magic-items",
+      "title": "Magic items, variants and attunement",
+      "status": "partial",
+      "remaining": [
+        "Optional per-item attunement-checkbox visibility, remaining base-gear variants and conditional powers."
+      ],
+      "tests": [
+        "tests/adobe-magic-menu-browser.cjs",
+        "tests/adobe-magic-variant-browser.cjs",
+        "tests/adobe-magic-footer-browser.cjs",
+        "tests/adobe-attunement-inventory-browser.cjs"
+      ],
+      "implementation": [
+        "js/modules/character-paper-magic-ui.js",
+        "js/modules/character-magic-items.js",
+        "js/modules/character-magic-item-choices.js"
+      ]
+    },
+    {
+      "id": "notes-pages",
+      "title": "Notes and page lifecycle",
+      "status": "partial",
+      "remaining": [
+        "Remaining original layout/reset variants; deleting a page deliberately preserves character data as requested."
+      ],
+      "tests": [
+        "tests/adobe-page-deletion-browser.cjs",
+        "tests/adobe-page-layout-browser.cjs",
+        "tests/adobe-notes-options-browser.cjs"
+      ],
+      "implementation": [
+        "js/modules/character-adobe-pages.js",
+        "js/modules/character-adobe-stack-ui.js",
+        "js/modules/character-adobe-view.js"
+      ]
+    },
+    {
+      "id": "spells",
+      "title": "Spell generation, row presentation and preparation",
+      "status": "partial",
+      "remaining": [
+        "Remaining source-specific race/feat picker layouts, slot/icon menus and original row variants."
+      ],
+      "tests": [
+        "tests/adobe-native-spells-browser.cjs",
+        "tests/adobe-spell-sources-browser.cjs",
+        "tests/adobe-additional-spells-browser.cjs",
+        "tests/adobe-spell-list-browser.cjs"
+      ],
+      "implementation": [
+        "js/modules/character-adobe-spell-ui.js",
+        "js/modules/character-spellcasting.js",
+        "js/modules/character-adobe-fields.js"
+      ]
+    },
+    {
+      "id": "spell-glossary",
+      "title": "Spell glossary menus",
+      "status": "needs-review",
+      "remaining": [
+        "Original interactive glossary menu branches need individual review."
+      ],
+      "tests": [
+        "tests/adobe-spell-pages-browser.cjs"
+      ],
+      "implementation": [
+        "js/modules/character-adobe-view.js"
+      ]
+    },
+    {
+      "id": "companions",
+      "title": "Companions and creature menus",
+      "status": "partial",
+      "remaining": [
+        "Class/level-specific companion scaling and item bonuses; remaining original copy/layout/menu branches."
+      ],
+      "tests": [
+        "tests/adobe-companions-browser.cjs",
+        "tests/adobe-companion-attacks-browser.cjs",
+        "tests/adobe-companion-images-browser.cjs",
+        "tests/adobe-companion-equipment-browser.cjs"
+      ],
+      "implementation": [
+        "js/modules/character-adobe-pages.js",
+        "js/modules/character-creature-ui.js",
+        "js/modules/character-companion-equipment-ui.js"
+      ]
+    },
+    {
+      "id": "wild-shape",
+      "title": "Wild Shape",
+      "status": "partial",
+      "remaining": [
+        "Remaining original hit-die metadata and further conditional source menus."
+      ],
+      "tests": [
+        "tests/adobe-wild-shape-browser.cjs"
+      ],
+      "implementation": [
+        "js/modules/character-adobe-pages.js",
+        "js/modules/character-wild-shape.js"
+      ]
+    },
+    {
+      "id": "adventure-log",
+      "title": "Adventure Log pages and entries",
+      "status": "partial",
+      "remaining": [
+        "Controlled character XP/coin/item transfer and original date/page options."
+      ],
+      "tests": [
+        "tests/adobe-adventure-log-browser.cjs",
+        "tests/adobe-log-operations-browser.cjs",
+        "tests/adobe-log-menus-browser.cjs"
+      ],
+      "implementation": [
+        "js/modules/character-adventure-log.js",
+        "js/modules/character-paper-log-ui.js"
+      ]
+    },
+    {
+      "id": "icons",
+      "title": "Header, faction and Adventure League icons",
+      "status": "partial",
+      "remaining": [
+        "PDF import/conversion and remaining source reset variants."
+      ],
+      "tests": [
+        "tests/adobe-paper-icons-browser.cjs"
+      ],
+      "implementation": [
+        "js/modules/character-paper-icons-ui.js"
+      ]
+    },
+    {
+      "id": "global-settings",
+      "title": "Global toolbar, source/automation/reset settings",
+      "status": "needs-review",
+      "remaining": [
+        "Enumerate remaining global toolbar and dynamic source/automation/layout/reset branches individually.",
+        "A routed button alone does not demonstrate parity with all its source-menu options."
+      ],
+      "tests": [
+        "tests/adobe-page-choices-browser.cjs",
+        "tests/adobe-multipage-print-browser.cjs"
+      ],
+      "implementation": [
+        "js/modules/character-adobe-view.js",
+        "js/modules/character-adobe-stack-ui.js"
+      ]
+    }
+  ],
+  "runtime": [
+    {
+      "edition": "2014",
+      "classId": "sorcerer",
+      "level": 4,
+      "pages": 17,
+      "fields": 3048,
+      "states": {
+        "computed": 2539,
+        "editable": 508,
+        "pending": 1
+      },
+      "checkboxStates": {
+        "computed": 205,
+        "editable": 237
+      },
+      "renderErrors": [],
+      "pending": [
+        {
+          "page": "page-1",
+          "field": "Speed encumbered",
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "edition": "2024",
+      "classId": "sorcerer",
+      "level": 4,
+      "pages": 17,
+      "fields": 3048,
+      "states": {
+        "computed": 2540,
+        "editable": 507,
+        "pending": 1
+      },
+      "checkboxStates": {
+        "computed": 207,
+        "editable": 235
+      },
+      "renderErrors": [],
+      "pending": [
+        {
+          "page": "page-1",
+          "field": "Speed encumbered",
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "edition": "2024",
+      "classId": "druid",
+      "level": 8,
+      "pages": 17,
+      "fields": 3048,
+      "states": {
+        "computed": 2549,
+        "editable": 498,
+        "pending": 1
+      },
+      "checkboxStates": {
+        "computed": 207,
+        "editable": 235
+      },
+      "renderErrors": [],
+      "pending": [
+        {
+          "page": "page-1",
+          "field": "Speed encumbered",
+          "hidden": false
+        }
+      ]
+    }
+  ],
+  "fieldVerdicts": [
+    {
+      "source": "MPMB 13.0.4 Printer Friendly",
+      "counts": {
+        "exported-not-runtime-observed": 4,
+        "internal-persistence": 86,
+        "pending-field": 1,
+        "rendered-not-branch-certified": 3451,
+        "source-hidden-not-exported": 868,
+        "static-artwork-or-label": 103,
+        "visible-not-exported-needs-review": 35
+      }
+    },
+    {
+      "source": "MPMB 12.999 Printer Friendly",
+      "counts": {
+        "exported-not-runtime-observed": 4,
+        "internal-persistence": 96,
+        "pending-field": 1,
+        "rendered-not-branch-certified": 4074,
+        "source-hidden-not-exported": 1090,
+        "static-artwork-or-label": 105,
+        "visible-not-exported-needs-review": 58
+      }
+    }
+  ],
+  "staticMenuReview": {
+    "parsedModules": 21,
+    "parseFailures": 0,
+    "namedFunctions": 427,
+    "menuExpressions": 100,
+    "menuStatuses": {
+      "dynamic-unexpanded": 52,
+      "separator-or-placeholder": 13,
+      "static-operation-not-behavior-certified": 35
+    },
+    "dialogControlExpressions": 676
+  },
+  "numericChecks": {
+    "format": 1,
+    "scope": "Generic numeric checks only: scores 1–30, levels 1–20, both editions, four training ranks, fixed/dice proficiency. Conditional class/race/feat/spell/item effects require their separate regressions; no Acrobat runtime is executed.",
+    "cases": 9600,
+    "assertions": 336000,
+    "passed": true
+  },
+  "liveAssets": [
+    {
+      "path": "index.html",
+      "status": 200,
+      "sha256": "28ed3cac6d5c899ad3871b77e6676ce18b0a1f65a79f12677229aa8ad54874d9",
+      "matchesReviewedCheckout": true
+    },
+    {
+      "path": "js/app.js",
+      "status": 200,
+      "sha256": "770b615f51f0a5c8847f8f7be789c68307e58d93797b1e027fe3c08fb480db56",
+      "matchesReviewedCheckout": true
+    },
+    {
+      "path": "js/modules/character-sheet-model.js",
+      "status": 200,
+      "sha256": "2fa38beb87d17a0ef3eebe6e820bad98cd13039773b1633b268421dea45957ad",
+      "matchesReviewedCheckout": true
+    },
+    {
+      "path": "js/modules/character-adobe-fields.js",
+      "status": 200,
+      "sha256": "68c0db199edc0215105b1ce035cd7925b09feeb34148dab2b481e73deb469733",
+      "matchesReviewedCheckout": true
+    },
+    {
+      "path": "js/modules/character-adobe-view.js",
+      "status": 200,
+      "sha256": "8e9396e69ebedf847b6e592e4af41c19148aeb443c3ec3cd6601d389a5e95c4e",
+      "matchesReviewedCheckout": true
+    },
+    {
+      "path": "js/modules/character-play-rules.js",
+      "status": 200,
+      "sha256": "30a974c64748e03b726bde19558ebdd0f2df480d377425fcafca3a59f0f8d4d6",
+      "matchesReviewedCheckout": true
+    },
+    {
+      "path": "css/character-adobe-integration.css",
+      "status": 200,
+      "sha256": "39b07eb40d0ef61140797a5f7145c5b1576595049f23007073b1f8a063318f51",
+      "matchesReviewedCheckout": true
+    }
+  ],
+  "collectedOn": "2026-12-16",
+  "testRuns": {
+    "core": {
+      "appTests": 1472,
+      "domChecks": 372,
+      "exitCode": 0
+    },
+    "browser": {
+      "expected": 117,
+      "executed": 117,
+      "passed": 117,
+      "complete": true,
+      "shards": [
+        {
+          "shard": "1/3",
+          "complete": true,
+          "durationMs": 1235991,
+          "suites": [
+            {
+              "suite": "adobe-size-guidance-browser.cjs",
+              "durationMs": 15907,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-player-feats-browser.cjs",
+              "durationMs": 21393,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-hp-flyout-browser.cjs",
+              "durationMs": 32118,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-paper-controls-browser.cjs",
+              "durationMs": 32888,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-background-feature-weight-browser.cjs",
+              "durationMs": 29819,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-background-clear-browser.cjs",
+              "durationMs": 29605,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-native-classes-browser.cjs",
+              "durationMs": 26554,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-native-abilities-browser.cjs",
+              "durationMs": 18401,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-ability-components-browser.cjs",
+              "durationMs": 24033,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-optional-abilities-browser.cjs",
+              "durationMs": 39013,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-native-feats-browser.cjs",
+              "durationMs": 35392,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-edition-options-browser.cjs",
+              "durationMs": 14311,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-front-edition-browser.cjs",
+              "durationMs": 26210,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-front-experience-browser.cjs",
+              "durationMs": 40093,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-page-choices-browser.cjs",
+              "durationMs": 39839,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-page-layout-browser.cjs",
+              "durationMs": 33834,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-spell-pages-browser.cjs",
+              "durationMs": 48382,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-magic-menu-browser.cjs",
+              "durationMs": 30642,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-adventure-log-browser.cjs",
+              "durationMs": 17539,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-multipage-print-browser.cjs",
+              "durationMs": 25100,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-text-overflow-browser.cjs",
+              "durationMs": 20631,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-notes-options-browser.cjs",
+              "durationMs": 13607,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-paper-combat-browser.cjs",
+              "durationMs": 25586,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-feature-counters-browser.cjs",
+              "durationMs": 16276,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-resource-menus-browser.cjs",
+              "durationMs": 20807,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-lifestyles-browser.cjs",
+              "durationMs": 16895,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-hp-options-browser.cjs",
+              "durationMs": 27808,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-modifiers-browser.cjs",
+              "durationMs": 11415,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-spell-modifiers-browser.cjs",
+              "durationMs": 14328,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-pinned-legacy-browser.cjs",
+              "durationMs": 12825,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-species-descriptions-browser.cjs",
+              "durationMs": 33147,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-ai-lookup-browser.cjs",
+              "durationMs": 43614,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "feat-ritual-rune-browser.cjs",
+              "durationMs": 25589,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "feat-misty-escape-browser.cjs",
+              "durationMs": 21807,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "item-scoped-passives-browser.cjs",
+              "durationMs": 55577,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "spell-effect-choices-browser.cjs",
+              "durationMs": 178814,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "species-forms-browser.cjs",
+              "durationMs": 64135,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "spell-movement-hazards-browser.cjs",
+              "durationMs": 27410,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "spell-reactive-effects-browser.cjs",
+              "durationMs": 24636,
+              "status": "passed",
+              "exitCode": 0
+            }
+          ]
+        },
+        {
+          "shard": "2/3",
+          "complete": true,
+          "durationMs": 1182167,
+          "suites": [
+            {
+              "suite": "adobe-only-browser.cjs",
+              "durationMs": 14582,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-personal-feats-browser.cjs",
+              "durationMs": 23760,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-dc-ability-controls-browser.cjs",
+              "durationMs": 34056,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-skill-hover-browser.cjs",
+              "durationMs": 9947,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-inline-character-choices-browser.cjs",
+              "durationMs": 34133,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-ability-reference-browser.cjs",
+              "durationMs": 21178,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-optional-ability-compat-browser.cjs",
+              "durationMs": 12199,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-load-movement-browser.cjs",
+              "durationMs": 43103,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-gear-rows-browser.cjs",
+              "durationMs": 26302,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-gear-page-transfers-browser.cjs",
+              "durationMs": 23204,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-gear-combining-browser.cjs",
+              "durationMs": 21328,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-magic-variant-browser.cjs",
+              "durationMs": 32880,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-equipment-layout-browser.cjs",
+              "durationMs": 26605,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-wild-shape-browser.cjs",
+              "durationMs": 25425,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-companion-images-browser.cjs",
+              "durationMs": 20138,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-companion-attacks-browser.cjs",
+              "durationMs": 19346,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-defenses-dc-browser.cjs",
+              "durationMs": 16497,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-item-resources-browser.cjs",
+              "durationMs": 40997,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-paper-icons-browser.cjs",
+              "durationMs": 22293,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-inline-xp-browser.cjs",
+              "durationMs": 21122,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-slot-labels-browser.cjs",
+              "durationMs": 26387,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-hp-methods-browser.cjs",
+              "durationMs": 27890,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-rest-recovery-browser.cjs",
+              "durationMs": 24905,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-carrying-browser.cjs",
+              "durationMs": 27217,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-feat-reactions-browser.cjs",
+              "durationMs": 35283,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-satyr-movement-browser.cjs",
+              "durationMs": 25659,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-spell-list-browser.cjs",
+              "durationMs": 28341,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-source-generator-browser.cjs",
+              "durationMs": 43303,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-companion-equipment-browser.cjs",
+              "durationMs": 77200,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-pinned-items-browser.cjs",
+              "durationMs": 31405,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-container-locations-browser.cjs",
+              "durationMs": 28360,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-additional-spells-browser.cjs",
+              "durationMs": 57419,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "rule-automation-browser.cjs",
+              "durationMs": 34568,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "feat-source-spells-browser.cjs",
+              "durationMs": 20731,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "feat-school-spells-browser.cjs",
+              "durationMs": 18383,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "feat-special-spells-browser.cjs",
+              "durationMs": 26337,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "item-conditional-automation-browser.cjs",
+              "durationMs": 70364,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "species-resources-browser.cjs",
+              "durationMs": 29898,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "spell-aura-riders-browser.cjs",
+              "durationMs": 59410,
+              "status": "passed",
+              "exitCode": 0
+            }
+          ]
+        },
+        {
+          "shard": "3/3",
+          "complete": true,
+          "durationMs": 1210096,
+          "suites": [
+            {
+              "suite": "adobe-dm-notes-browser.cjs",
+              "durationMs": 38304,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-mithral-reference-browser.cjs",
+              "durationMs": 26603,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-attack-access-browser.cjs",
+              "durationMs": 22944,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-attack-choice-flyout-browser.cjs",
+              "durationMs": 21789,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-background-flyout-browser.cjs",
+              "durationMs": 18315,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-equipment-feature-menus-browser.cjs",
+              "durationMs": 28174,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-ability-overrides-browser.cjs",
+              "durationMs": 34489,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-origin-ability-bonuses-browser.cjs",
+              "durationMs": 43004,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-native-spells-browser.cjs",
+              "durationMs": 79687,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-direct-preparation-browser.cjs",
+              "durationMs": 31501,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-editor-dialogs-browser.cjs",
+              "durationMs": 30513,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-armor-choices-browser.cjs",
+              "durationMs": 15124,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-weight-settings-browser.cjs",
+              "durationMs": 26192,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-continuous-browser.cjs",
+              "durationMs": 54194,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-connected-sheet-browser.cjs",
+              "durationMs": 50580,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-items-browser.cjs",
+              "durationMs": 34192,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-gear-catalog-browser.cjs",
+              "durationMs": 22616,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-magic-footer-browser.cjs",
+              "durationMs": 22881,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-companions-browser.cjs",
+              "durationMs": 26006,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-xp-browser.cjs",
+              "durationMs": 14298,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-log-operations-browser.cjs",
+              "durationMs": 16738,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-hit-dice-browser.cjs",
+              "durationMs": 21336,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-named-equipment-browser.cjs",
+              "durationMs": 25340,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-attack-menus-browser.cjs",
+              "durationMs": 22718,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-log-menus-browser.cjs",
+              "durationMs": 18280,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-weight-subtotals-browser.cjs",
+              "durationMs": 16402,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-tool-check-browser.cjs",
+              "durationMs": 24598,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-background-detail-browser.cjs",
+              "durationMs": 20075,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-companion-hp-browser.cjs",
+              "durationMs": 26039,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-combat-feats-equipment-browser.cjs",
+              "durationMs": 33207,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-attunement-inventory-browser.cjs",
+              "durationMs": 39646,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-pinned-origins-browser.cjs",
+              "durationMs": 17416,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-page-deletion-browser.cjs",
+              "durationMs": 46589,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "adobe-player-guide-browser.cjs",
+              "durationMs": 15824,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "species-healing-browser.cjs",
+              "durationMs": 37179,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "magic-throwing-weapons-browser.cjs",
+              "durationMs": 66220,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "spell-hazards-browser.cjs",
+              "durationMs": 52978,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "spell-grant-choices-browser.cjs",
+              "durationMs": 32409,
+              "status": "passed",
+              "exitCode": 0
+            },
+            {
+              "suite": "spell-smite-riders-browser.cjs",
+              "durationMs": 35687,
+              "status": "passed",
+              "exitCode": 0
+            }
+          ]
+        }
+      ]
+    },
+    "permissions": {
+      "exitCode": 0,
+      "suites": [
+        "character-sheet-rules-current.cjs",
+        "firestore-adobe-access.cjs",
+        "character-journal-permissions.cjs",
+        "character-dm-notes-rules.cjs"
+      ],
+      "countedChecks": {
+        "currentSheet": 25,
+        "journalAndAdvancement": 6,
+        "dmNotes": 10
+      }
+    },
+    "palette": {
+      "exitCode": 0,
+      "suites": [
+        "site-palette-browser.cjs",
+        "campaign-appearance-browser.cjs"
+      ]
+    },
+    "auditTools": {
+      "nodeTests": 3,
+      "scannerTests": 5,
+      "exitCode": 0
+    }
+  },
+  "verdict": "Partial functional parity; documented gaps remain. Passing tests do not certify every Adobe branch.",
+  "findings": [
+    {
+      "id": "F001",
+      "priority": "P1",
+      "status": "confirmed-ui-gap",
+      "title": "Visible Speed encumbered field is pending, with no editor route",
+      "evidence": [
+        "runtime: all three profiles, page-1",
+        "js/modules/character-adobe-fields.js"
+      ]
+    },
+    {
+      "id": "F002",
+      "priority": "P2",
+      "status": "confirmed-configuration-gap",
+      "title": "Imperial/metric and decimal separator options have no corresponding web setting",
+      "evidence": [
+        "source 12.999: Functions1.CalcEncumbrance",
+        "js/modules/character-adobe-fields.js: Display.Weighttxt.LbKg"
+      ]
+    },
+    {
+      "id": "F003",
+      "priority": "P3",
+      "status": "confirmed-optional-variant-gap",
+      "title": "General spell points option is absent; Sorcery Points is a separate supported pool",
+      "evidence": [
+        "source 12.999: FunctionsSpells.MakeSpellMenu, ssheet#spellpoints"
+      ]
+    },
+    {
+      "id": "F004",
+      "priority": "P3",
+      "status": "confirmed-optional-variant-gap",
+      "title": "Players Make All Rolls setting has no web counterpart",
+      "evidence": [
+        "source 13.0.4: BlueText.Players Make All Rolls / setPlayersMakeAllRolls"
+      ]
+    },
+    {
+      "id": "F005",
+      "priority": "P2",
+      "status": "confirmed-source-menu-gap",
+      "title": "Individual glossary/preparation-header removal menus are not exported",
+      "evidence": [
+        "source 12.999: MakeGlossMenu_GlossOptions / MakePreparedMenu_PreparedOptions",
+        "source 13.0.4: spellshead.Image.prepare.0",
+        "web source-widget coverage"
+      ]
+    },
+    {
+      "id": "F006",
+      "priority": "P2",
+      "status": "confirmed-workflow-gap",
+      "title": "Adventure Log generate-from-current-character is missing; the web ledger is independent",
+      "evidence": [
+        "source 12.999: Functions2.addALlogEntry",
+        "js/modules/character-adventure-log-ui.js"
+      ]
+    },
+    {
+      "id": "F007",
+      "priority": "P1",
+      "status": "manual-effect-needs-parity-review",
+      "title": "Exhaustion movement is automatic, D20 consequences are manual; compare each condition flow before declaring a regression",
+      "evidence": [
+        "js/modules/character-carrying.js",
+        "tests/character-condition-movement.cjs"
+      ]
+    },
+    {
+      "id": "F008",
+      "priority": "P1",
+      "status": "incomplete-source-branch-evidence",
+      "title": "52 constructed menu return expressions remain dynamic; 13.0.4 scripts were not available for a new AST review",
+      "evidence": [
+        "source-menus.json",
+        "docs/adobe-inventory/inventory.json"
+      ]
+    },
+    {
+      "id": "F009",
+      "priority": "P1",
+      "status": "needs-individual-case-review",
+      "title": "Conditional feat/spell/item/companion effects remain partial; adapter/catalogue counts are not completion",
+      "evidence": [
+        "docs/rule-automation-audit.json",
+        "docs/subclass-mechanics-audit.json"
+      ]
+    }
+  ],
+  "editionExamples": [
+    {
+      "2014": 9,
+      "2024": 7,
+      "case": "Wizard 4, INT 20 prepared count",
+      "status": "expected-and-checked"
+    },
+    {
+      "2014": 0,
+      "2024": 2,
+      "case": "Ranger 1 level-1 slots",
+      "status": "expected-and-checked"
+    },
+    {
+      "2014": "known",
+      "2024": "fixed-prepared",
+      "case": "Sorcerer spell preparation model",
+      "status": "expected-and-checked"
+    }
+  ],
+  "evidenceFiles": [
+    {
+      "file": "browser-1.json",
+      "sha256": "a7605d47fef8338f109af555d1061497eccc27e0ab51a622d8b98babdcd7973a"
+    },
+    {
+      "file": "browser-1.log",
+      "sha256": "c1387e201fea79d7075bb745de9fcb8bc5f336a24aa3b342703ade3554dbd761"
+    },
+    {
+      "file": "browser-2.json",
+      "sha256": "85cb2c9383ab54d5ac016e5382d02ed985e94a3f63fb55f152d0681d63d915ef"
+    },
+    {
+      "file": "browser-2.log",
+      "sha256": "fba65902fc1bd35ec5824ad96c5d6dece087782bfda1f4cd663c52757ba81ef5"
+    },
+    {
+      "file": "browser-3.json",
+      "sha256": "d50953437f513069eaac01fce68e80429dec98f638fbd0331f99e2ec4c462e2e"
+    },
+    {
+      "file": "browser-3.log",
+      "sha256": "0f686a43f5812eab4c751fb396c453eb7c51f6643a46a33133e15f86dc679969"
+    },
+    {
+      "file": "core.log",
+      "sha256": "10754ae8627f9ec47396ccfc9b71e353d592b6c6e697b8786fd78753d184ea9a"
+    },
+    {
+      "file": "field-coverage.csv",
+      "sha256": "0da83e35f4f60ee1527fe19fe5ec3e947041eee1b70bf92425a5cc888f3f8a22"
+    },
+    {
+      "file": "live-assets.json",
+      "sha256": "11cecce3e2e4198ca062810074eb3eef724b63c41324fdd18ee53fb901591aad"
+    },
+    {
+      "file": "menu-operations.csv",
+      "sha256": "9c5556d04e3245e6bffae230f29f9217974db034aadee54629b7c4232b65ab59"
+    },
+    {
+      "file": "numeric-checks.json",
+      "sha256": "866fb7ef8a4b3e4ca7da029e712bdf11443fee2b3c887153c361759104f5dd15"
+    },
+    {
+      "file": "numeric-checks.log",
+      "sha256": "7b3f4479e59e807dc3a0eba65634bc4e4d605bdacda22649708b8455424f2bc7"
+    },
+    {
+      "file": "palette.log",
+      "sha256": "2f7f98d612b884114a4f9bc8ae3d723ee276f9046e22d99a64db36b1986a719b"
+    },
+    {
+      "file": "permissions.log",
+      "sha256": "799f495c3fb02bedb7dd140b1dc7d88c2cff5c4018bfa99aa2ddf6327839da6f"
+    },
+    {
+      "file": "runtime.json",
+      "sha256": "7fdcd26d1c8e7129489838c84b81e009f75e8a545f6432916e6eae15d2149542"
+    },
+    {
+      "file": "runtime.log",
+      "sha256": "f2d32acb72839a84332d5da2a8897600e9478229832c7b861b6d3876fa2e37af"
+    },
+    {
+      "file": "source-functions.csv",
+      "sha256": "b0af04880cfc9e831b9424b0cd2d2705f13ea5557ee5537e85ad33a950d7a5dd"
+    },
+    {
+      "file": "source-menus-reproduced.json",
+      "sha256": "6fc1d31cdf7ddcf638a49ab919f34ebdb22d1c2f98f52b853da021b6f021a671"
+    },
+    {
+      "file": "source-menus.json",
+      "sha256": "6fc1d31cdf7ddcf638a49ab919f34ebdb22d1c2f98f52b853da021b6f021a671"
+    },
+    {
+      "file": "source-scan.log",
+      "sha256": "238fbe4720f9304da3814bdc02812f062b47fc07484307f48e41bdfc6d48fcf2"
+    }
+  ],
+  "browserVerification": {
+    "complete": true,
+    "expected": 117,
+    "executed": 117,
+    "passed": 117,
+    "problems": []
+  },
+  "familyStatusCounts": {
+    "partial": 21,
+    "needsReview": 2
+  },
+  "limitations": [
+    "No Acrobat runtime/PDF JavaScript execution; original behavior inspected statically.",
+    "The 13.0.4 reference is available as metadata/artwork; its full scripts were not re-expanded.",
+    "Synthetic authenticated fixtures and Firestore emulator roles; no manual production-account acceptance.",
+    "Chromium and mobile emulation; physical devices, Safari and Firefox not verified.",
+    "Paper Fit-width readability/touch targets are not certified by popup/axe passes.",
+    "A mapped/rendered control or passing scenario does not certify every dynamic source branch."
+  ]
+}
