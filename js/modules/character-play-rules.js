@@ -80,7 +80,9 @@ var CharacterPlayRules = (()=>{
   const b=budget(data,level,catalog),modern=data.build?.edition==='2024',CFC=typeof CharacterClassFeatureChoices!=='undefined'?CharacterClassFeatureChoices:require('./character-class-feature-choices'),artificer=CFC.artificerSource(data),source=id=>id==='artificer'?artificer.source:modern?'XPHB':'PHB';
   const milestones=b.classBudgets.map(row=>({...row,source:source(row.classId),eligible:row.classId!=='artificer'||artificer.eligible,milestones:row.levels.map(at=>({level:at,unlocked:at<=row.level,kind:modern&&at===19&&(row.classId!=='artificer'||artificer.id==='efa')?'boon':'asi'}))}));
   const selected=new Set(milestones.map(row=>row.classId)),multiclass=Object.entries(multiclassAbilities).filter(([id])=>id!=='artificer'||artificer.eligible).map(([classId,alternatives])=>({classId,source:source(classId),selected:selected.has(classId),alternatives:alternatives.map(keys=>keys.map(ability=>({ability,minimum:13,score:Number.isFinite(scores[ability])?scores[ability]:null}))),meets:alternatives.some(keys=>keys.every(key=>Number.isFinite(scores[key])&&scores[key]>=13))}));
-  return{edition:modern?'2024':'2014',budget:b,milestones,multiclass};
+  // Primary abilities are advice, independent of the multiclass 13-score check.
+  const primary=milestones.filter(row=>row.eligible).map(row=>({classId:row.classId,level:row.level,source:row.source,alternatives:multiclassAbilities[row.classId].map(keys=>[...keys])}));
+  return{edition:modern?'2024':'2014',budget:b,milestones,multiclass,primary};
  }
  // Advancement/prerequisite rules advise player choices; campaign catalogue policy is checked by callers.
  function featSelection(data,level,feat,catalog,scores){

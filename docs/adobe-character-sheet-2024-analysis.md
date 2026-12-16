@@ -2,7 +2,7 @@
 
 Analyse: 16. december 2026. Undersøgt app-kode: `4b50f1beea391a7e14b1c217589f1a1ab7965391` (PR #300, v158). Hjemmesidens syv kontrollerede offentlige HTML/JS/CSS-filer matcher denne checkout byte for byte.
 
-Opfølgning på implementeringen: v159 tilslutter encumbered-speed-referencen, vægtenheder/separatorer og Adventure Log-generering; v160 tilslutter de repræsenterede 2024 Exhaustion-roll totals. Se [den aktuelle funktionsaudit](adobe-inventory/function-parity.md). Fund og testtal nedenfor beskriver fortsat den oprindeligt undersøgte v158-baseline.
+Opfølgning på implementeringen: v159 tilslutter encumbered-speed-referencen, vægtenheder/separatorer og Adventure Log-generering; v160 tilslutter de repræsenterede 2024 Exhaustion-roll totals. Se [den aktuelle funktionsaudit](adobe-inventory/function-parity.md). v161 tilføjer [videobaseret opfølgning](adobe-video-review-2026-12-16.md) på primary abilities, feat-adgang og Healer-handlinger. Fund og testtal nedenfor beskriver fortsat den oprindeligt undersøgte v158-baseline.
 
 **Hjemmesiden kan endnu ikke godkendes som funktionelt 1:1 med Adobe-arket.** Kerneberegninger og mange arbejdsforløb fungerer, men der findes konkrete manglende indstillinger, et ikke tilsluttet felt og menugrene, som ikke har en dokumenteret webækvivalent. 2024-data forklarer nogle resultatforskelle; de forklarer ikke disse funktionshuller.
 

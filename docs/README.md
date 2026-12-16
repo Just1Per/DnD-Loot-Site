@@ -1,6 +1,6 @@
 # Dokumentation — aktuelle indgange
 
-Opdateret 13. december 2026. Start her frem for at følge en gammel PR-instruktion
+Opdateret 16. december 2026. Start her frem for at følge en gammel PR-instruktion
 eller et historisk release-checkpoint. Historik, beslutninger, kildebevis og
 recovery-vejledninger bevares i deres oprindelige filer.
 
@@ -8,6 +8,9 @@ recovery-vejledninger bevares i deres oprindelige filer.
 
 - [Adobe kontra web med 2024-regler: samlet analyse](adobe-character-sheet-2024-analysis.md).
   Dokumenterede funktionshuller, alle 23 områder, editionsforskelle og reproducerbare tests.
+
+- [Videogennemgang af Adobe-arbejdsgange](adobe-video-review-2026-12-16.md).
+  Tidsstemplede observationer, 2024-forskelle, tre konkrete rettelser og åbne demonstrationspunkter.
 
 - [Adobe character sheet: backlog og leverancer](adobe-sheet-backlog.md).
   Adobe er den offentlige visning. Bevar de fælles formularer og komponenter,

@@ -34,6 +34,7 @@
         "adobe-ability-reference-browser.cjs",
         "adobe-connected-sheet-browser.cjs",
         "adobe-dc-ability-controls-browser.cjs",
+        "adobe-healer-actions-browser.cjs",
         "adobe-native-abilities-browser.cjs",
         "adobe-only-browser.cjs",
         "adobe-optional-abilities-browser.cjs",
@@ -188,6 +189,7 @@
         "adobe-ai-lookup-browser.cjs",
         "adobe-connected-sheet-browser.cjs",
         "adobe-edition-options-browser.cjs",
+        "adobe-healer-actions-browser.cjs",
         "adobe-native-feats-browser.cjs",
         "adobe-personal-feats-browser.cjs",
         "adobe-player-feats-browser.cjs",
@@ -396,7 +398,7 @@
     {
       "id": "sheetFeatInformation",
       "file": "js/modules/character-catalog-ui.js",
-      "line": 99,
+      "line": 101,
       "kind": "dialog",
       "category": "shared-dialog",
       "entry": "Feat information fra native featvalg",
@@ -601,6 +603,7 @@
       "notes": "Egen row-menu; edit kan åbne paperCombat-bridge.",
       "testReferences": [
         "adobe-feat-reactions-browser.cjs",
+        "adobe-healer-actions-browser.cjs",
         "adobe-paper-combat-browser.cjs"
       ]
     },
