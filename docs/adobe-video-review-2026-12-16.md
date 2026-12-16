@@ -4,6 +4,8 @@
 
 De fem uploadede videoer giver konkrete eksempler på spillerens arbejdsgang. Denne gennemgang bruger synlige menuer, felter og resultater som acceptgrundlag; den erstatter ikke [den samlede funktionsanalyse](adobe-character-sheet-2024-analysis.md) eller en kørende Acrobat-test af alle menugrene. Ingen funktionsgruppe er hermed erklæret fuldt 1:1.
 
+**Anden gennemgang:** [Den tættere genkontrol af alle fem filer](adobe-video-rereview-2026-12-16.md) undersøger de synlige afsnit hvert femte sekund og startens korte menuer hvert sekund. Den finder fem konkrete forskelle, herunder den tidligere oversete Source Material-dialog ved 0:16–0:18. Metode og tidsstempler i den nye rapport supplerer de historiske stikprøver nedenfor; de fem forskelle er endnu ikke implementeret.
+
 ## Materiale og afgrænsning
 
 - **første del.mp4:** 8:27,47, 1280 × 720, 30 fps. Synlige karakter- og oprettelsesforløb.
