@@ -584,6 +584,8 @@ var CharacterWildShape = (() => {
         order;
     }
     const passive = 10 + skills.perception + (d.passiveBonus || 0) + (feats.passiveBonus || 0);
+    const conditionPenalty = Number(bare.conditionRolls?.d20Penalty) || 0;
+    if (conditionPenalty) {for (const key of Object.keys(saves)) saves[key] += conditionPenalty;for (const key of Object.keys(skills)) skills[key] += conditionPenalty;}
     const actor = ctx.derived || model.derive(d, level, loot),
       notes = [
         "Equipment: " +
@@ -591,6 +593,7 @@ var CharacterWildShape = (() => {
           ". Worn equipment requires the DM to confirm that the form can wear it.",
         "Printed beast actions retain their source DCs; conditional class and item damage is resolved at the table.",
       ];
+    if (conditionPenalty) notes.push('Exhaustion '+conditionPenalty+' is included in this form’s displayed attack rolls, saving throws, skills and initiative.');
     if (s.moonOld && s.level >= 6)
       notes.push(
         "Primal Strike: form attacks count as magical for overcoming nonmagical resistance/immunity.",
@@ -693,7 +696,7 @@ var CharacterWildShape = (() => {
         .filter(Boolean)
         .join(" · "),
       initiative:
-        mods.dex +
+        mods.dex + conditionPenalty +
         (d.initiativeBonus || 0) +
         (effects.initiativeBonus || 0) +
         (effects.halfInitiativeProficiency && !effects.initiativeProficiency
@@ -704,7 +707,7 @@ var CharacterWildShape = (() => {
       normalHP: int(d.hpCurrent),
       normalHPMax: actor.hpMax,
       tempHP: Math.max(0, int(d.hpTemp)),
-      actions,
+      actions: conditionPenalty ? actions.replace(/((?:Melee|Ranged)(?: Weapon)? Attack(?: Roll)?:\s*)([+−-]\d+)/gi,(_,label,number)=>{const total=Number(number.replace('−','-'))+conditionPenalty;return label+(total>=0?'+':'')+total;}) : actions,
       traits: b.traits,
       notes,
       spellNote: (globalThis.CharacterDruidSpellcasting || (typeof require === 'function' ? require('./character-druid-spellcasting') : null))?.summary(d,{level:ctx.level}) || 'Check Beast Spells and Material component rules before casting in Wild Shape.',

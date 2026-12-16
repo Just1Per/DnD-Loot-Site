@@ -1,6 +1,7 @@
 'use strict';
 /* Private paper log accounting. This never awards character XP, coins or items. */
 var CharacterAdventureLog=(()=>{
+ const dateFormats=['yy-mm-dd','yyyy-mm-dd','dd-mm-yyyy','mm-dd-yyyy','dd/mm/yyyy','mm/dd/yyyy'];
  const keys=['xp','gold','downtime','renown','magicItems'],MAX_ROWS=120,MAX_VALUE=1e9;
  // A small arithmetic grammar; user input never becomes JavaScript code.
  const MAX_EXPRESSION=200,MAX_TOKENS=100,MAX_DEPTH=16,MAX_BITS=128;
@@ -57,7 +58,7 @@ var CharacterAdventureLog=(()=>{
   const safe=(v,key)=>{try{return amount(v,key)}catch{return ''}},start=Object.fromEntries(keys.map(k=>[k,safe(raw.start?.[k],k)]));let remaining=100000;
   const rows=(Array.isArray(raw.rows)?raw.rows:[]).slice(0,MAX_ROWS).map(r=>{const notes=String(r?.notes||'').slice(0,Math.min(4000,remaining));remaining-=notes.length;return {...Object.fromEntries(['adventure','session','dm','date'].map(k=>[k,String(r?.[k]||'').slice(0,k==='session'?40:200)])),notes,gain:Object.fromEntries(keys.map(k=>[k,safe(r?.gain?.[k],k)]))};});
   for(let i=0;i<rows.length;i++){const saved=expressions(raw.rows[i]?.expressions,rows[i].gain);if(saved)rows[i].expressions=saved;}const startExpressions=expressions(raw.startExpressions,start);
-  return {...(startExpressions?{startExpressions}:{}),faction:String(raw.faction||'').slice(0,160),playerId:String(raw.playerId||'').slice(0,100),start,rows};
+  return {dateFormat:dateFormats.includes(raw.dateFormat)?raw.dateFormat:'yy-mm-dd',...(startExpressions?{startExpressions}:{}),faction:String(raw.faction||'').slice(0,160),playerId:String(raw.playerId||'').slice(0,100),start,rows};
  }
  function project(raw={}){
   const log=normalize(raw),balance=Object.fromEntries(keys.map(k=>[k,Math.round((log.start[k]||0)*100)]));
@@ -73,6 +74,24 @@ var CharacterAdventureLog=(()=>{
   else {if(!['adventure','session','dm','date','notes'].includes(key))throw Error('Unknown log field.');value=String(value);if(value.length>(key==='notes'?4000:key==='session'?40:200))throw Error('This text is too long.');row[key]=value;}
   if(log.rows.reduce((sum,entry)=>sum+entry.notes.length,0)>100000)throw Error('The adventure log has reached its remaining note space.');
   return log;
+ }
+ function dateText(date,format='yy-mm-dd'){
+  if(!(date instanceof Date)||!Number.isFinite(date.getTime()))throw Error('Choose a valid date.');
+  if(!dateFormats.includes(format))throw Error('Choose a supported log date format.');
+  const yyyy=String(date.getFullYear()).padStart(4,'0'),parts={yyyy,yy:yyyy.slice(-2),mm:String(date.getMonth()+1).padStart(2,'0'),dd:String(date.getDate()).padStart(2,'0')};
+  return format.replace(/yyyy|yy|mm|dd/g,token=>parts[token]);
+ }
+ function generate(raw,current={},date=new Date()){
+  const log=normalize(raw),index=Array.from({length:MAX_ROWS},(_,i)=>i).find(i=>!log.rows[i]||keys.every(k=>log.rows[i].gain[k]===''));
+  if(index===undefined)throw Error('The log has reached its 120-entry limit. Remove or clear an entry before generating another.');
+  const start=project(log)[index].start,previous=index?log.rows[index-1]:null,coins=current.coins||{},wallet=(Number(coins.cp)||0)+(Number(coins.sp)||0)*10+(Number(coins.ep)||0)*50+(Number(coins.gp)||0)*100+(Number(coins.pp)||0)*1000;
+  const xp=current.experience||0;if(!/^[+-]?\d+$/.test(String(xp)))throw Error('The character XP must be a whole numeric total.');
+  const totals={xp:amount(xp,'xp',false),gold:amount(Math.round(wallet)/100,'gold',false),renown:amount(current.renown??0,'renown',false),magicItems:amount(current.magicItems??0,'magicItems',false)};
+  while(log.rows.length<=index)log.rows.push(normalize({rows:[{}]}).rows[0]);
+  const row=log.rows[index];for(const k of keys)row.gain[k]=k==='downtime'?0:amount(k==='gold'?Math.round((totals[k]-start[k])*100)/100:totals[k]-start[k],k,false);
+  delete row.expressions;row.date=dateText(date,log.dateFormat);
+  if(previous){row.adventure=previous.adventure;row.dm=previous.dm;row.session=previous.session.replace(/\d+/,n=>String(Number(n)+1));}
+  return {log,index,row:project(log)[index]};
  }
  function operation(raw,index,command){
   if(!Number.isInteger(index)||index<0||index>=MAX_ROWS)throw Error('Choose an existing log entry.');
@@ -92,6 +111,6 @@ var CharacterAdventureLog=(()=>{
   if(rows.reduce((sum,row)=>sum+row.notes.length,0)>100000)throw Error('Duplicating this entry exceeds the adventure log’s note space.');
   return {log,index};
  }
- return {keys,MAX_ROWS,amount,normalize,project,edit,operation};
+ return {keys,MAX_ROWS,dateFormats,dateText,amount,normalize,project,edit,operation,generate};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=CharacterAdventureLog;

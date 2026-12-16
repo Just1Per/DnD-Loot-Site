@@ -69,3 +69,20 @@ test('moving a final recorded entry into the next empty row keeps the whole reco
  const original=L.edit(L.edit({},5,'adventure','Last record','text'),5,'gold','12 / 2','gain'),snapshot=JSON.stringify(original),next=L.operation(original,5,'later');assert.equal(next.index,6);assert.equal(next.log.rows.length,7);assert.equal(next.log.rows[5].adventure,'');assert.equal(next.log.rows[6].adventure,'Last record');assert.equal(next.log.rows[6].expressions.gold,'12 / 2');assert.equal(L.project(next.log)[6].total.gold,6);assert.equal(JSON.stringify(original),snapshot);
  const full=L.edit({},119,'adventure','Final allowed record','text');assert.throws(()=>L.operation(full,119,'later'));assert.equal(full.rows.length,120);
 });
+
+test('generate captures source character deltas, all coin denominations, date and prior session metadata without awarding anything',()=>{
+ let log=L.edit({},0,'xp',100,'start');log=L.edit(log,0,'gold',10,'start');log=L.edit(log,0,'xp',50,'gain');log=L.edit(log,0,'gold',5,'gain');log=L.edit(log,0,'magicItems',1,'gain');log=L.edit(log,0,'renown',2,'gain');log=L.edit(log,0,'adventure','Journey','text');log=L.edit(log,0,'session','Session 7','text');log=L.edit(log,0,'dm','DM','text');
+ const current={experience:200,coins:{pp:1,gp:4,ep:1,sp:2,cp:5},renown:3,magicItems:2},before=JSON.stringify({log,current}),result=L.generate(log,current,new Date(2026,11,16,12));
+ assert.equal(result.index,1);assert.deepEqual(result.row.gain,{xp:50,gold:-.25,downtime:0,renown:1,magicItems:1});assert.equal(result.row.date,'26-12-16');assert.equal(result.row.adventure,'Journey');assert.equal(result.row.dm,'DM');assert.equal(result.row.session,'Session 8');assert.equal(result.row.total.xp,200);assert.equal(result.row.total.gold,14.75);assert.equal(JSON.stringify({log,current}),before);
+ const again=L.generate(result.log,current,new Date(2026,11,17));assert.equal(again.index,2);assert.deepEqual(again.row.gain,{xp:0,gold:0,downtime:0,renown:0,magicItems:0});assert.deepEqual(L.normalize(JSON.parse(JSON.stringify(result.log))),result.log);
+});
+test('generation handles blank character XP, six-row page boundaries and full or invalid snapshots without overwriting posted gains',()=>{
+ assert.equal(L.generate({},{}).row.gain.xp,0);assert.equal(L.generate({},{experience:''}).row.gain.xp,0);
+ const log=L.normalize({rows:Array.from({length:6},()=>({gain:{xp:0,gold:0,downtime:0,renown:0,magicItems:0}}))});assert.equal(L.generate(log,{experience:100}).index,6);
+ const full=L.normalize({rows:Array.from({length:120},()=>({gain:{xp:0}}))}),before=JSON.stringify(full);assert.throws(()=>L.generate(full,{}));assert.equal(JSON.stringify(full),before);
+ const raw={rows:[{notes:'Keep my notes'}]},snapshot=JSON.stringify(raw);assert.equal(L.generate(raw,{experience:10}).log.rows[0].notes,'Keep my notes');for(const experience of [Infinity,'2+2',1000000001])assert.throws(()=>L.generate(raw,{experience}));assert.equal(JSON.stringify(raw),snapshot);
+});
+test('date format choices apply only to new generated records and use local calendar components',()=>{
+ const date=new Date(2026,11,16,12);for(const [format,expected]of [['yy-mm-dd','26-12-16'],['yyyy-mm-dd','2026-12-16'],['dd-mm-yyyy','16-12-2026'],['mm-dd-yyyy','12-16-2026'],['dd/mm/yyyy','16/12/2026'],['mm/dd/yyyy','12/16/2026']])assert.equal(L.generate({dateFormat:format},{},date).row.date,expected);
+ assert.throws(()=>L.dateText(new Date(NaN)));assert.throws(()=>L.dateText(date,'arbitrary'));assert.equal(L.normalize({dateFormat:'invalid'}).dateFormat,'yy-mm-dd');
+});

@@ -351,6 +351,7 @@
         "adobe-editor-dialogs-browser.cjs",
         "adobe-equipment-feature-menus-browser.cjs",
         "adobe-equipment-layout-browser.cjs",
+        "adobe-exhaustion-rolls-browser.cjs",
         "adobe-feature-counters-browser.cjs",
         "adobe-gear-page-transfers-browser.cjs",
         "adobe-inline-xp-browser.cjs",
@@ -364,6 +365,7 @@
         "adobe-page-choices-browser.cjs",
         "adobe-paper-combat-browser.cjs",
         "adobe-paper-controls-browser.cjs",
+        "adobe-parity-fixes-browser.cjs",
         "adobe-pinned-items-browser.cjs",
         "adobe-satyr-movement-browser.cjs",
         "adobe-slot-labels-browser.cjs",
@@ -659,7 +661,8 @@
       "testReferences": [
         "adobe-adventure-log-browser.cjs",
         "adobe-log-menus-browser.cjs",
-        "adobe-log-operations-browser.cjs"
+        "adobe-log-operations-browser.cjs",
+        "adobe-parity-fixes-browser.cjs"
       ]
     },
     {
@@ -707,6 +710,7 @@
       "testReferences": [
         "adobe-background-feature-weight-browser.cjs",
         "adobe-equipment-layout-browser.cjs",
+        "adobe-parity-fixes-browser.cjs",
         "adobe-weight-settings-browser.cjs"
       ]
     },
@@ -1154,7 +1158,7 @@
     },
     {
       "file": "js/modules/character-paper-log-ui.js",
-      "line": 14,
+      "line": 15,
       "command": "notes",
       "expression": "'notes'"
     },

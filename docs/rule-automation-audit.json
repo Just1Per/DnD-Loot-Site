@@ -1,6 +1,35 @@
 {
   "format": 1,
   "revision": "b9061583536101068b3a59d27e886d1fa664e366",
+  "conditionAutomation": {
+    "condition": "Exhaustion",
+    "edition": "2024",
+    "d20PenaltyPerLevel": -2,
+    "covered": [
+      "Character saves and skills",
+      "Initiative and death-save bonus",
+      "Weapon, unarmed and spell attack totals, including native previews",
+      "Class, race and feat spellcasting attack profiles",
+      "Custom tool checks",
+      "Active and reference Wild Shape saves, skills, initiative and printed attack rolls"
+    ],
+    "unchanged": [
+      "Ability modifiers",
+      "Spell and feature save DCs",
+      "Damage and healing",
+      "Passive scores",
+      "Proficiency die",
+      "Owned resources and stored bonuses"
+    ],
+    "manual": [
+      "Other condition effects and 2014 non-movement exhaustion effects",
+      "D20 Tests not represented by a displayed roll total"
+    ],
+    "tests": [
+      "tests/character-condition-rolls.cjs",
+      "tests/adobe-exhaustion-rolls-browser.cjs"
+    ]
+  },
   "scope": "Facts and explicit sheet adapters, not a combat simulator or a certification that every source feature is automatic.",
   "summary": {
     "species": 105,

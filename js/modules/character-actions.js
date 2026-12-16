@@ -11,7 +11,7 @@ var CharacterActions = (()=>{
   const at=parts.findIndex(part=>term.exec(part)?.[2]===inc[2]);if(at>=0){const old=term.exec(parts[at]);parts[at]=`${Number(old[1])+Number(inc[1])*times}d${inc[2]}`;}else parts.push(`${Number(inc[1])*times}d${inc[2]}`);return parts.join(' + ');
  }
  function spellReference(ref){const value=text(ref),match=/^(.*)::([a-z0-9-]{1,60})$/.exec(value);return{spellId:match?match[1]:value,classId:match?match[2]:''};}
- function resolve(raw,data,level,stats,loot=[],spells=[],context={}){
+ function resolveRaw(raw,data,level,stats,loot=[],spells=[],context={}){
   const a=normalize([raw])[0],row={name:a.name||a.ref||a.kind,hit:'—',damage:'—',range:'—',notes:[],available:true,ability:''};
   const unavailable=reason=>({...row,available:false,notes:[reason]});
   const Forms=globalThis.CharacterFeatForms||(typeof require==='function'?require('./character-feat-forms'):null);if(Forms?.state(data,{level,reports:stats.feats?.reports}).active)return unavailable('Misty Escape: attacks and spellcasting are unavailable while in Gaseous Form.');
@@ -159,6 +159,10 @@ var CharacterActions = (()=>{
   if(unarmed&&stats.fighterCombat?.criticalUnarmed&&stats.fighterCombat.critical<20)notes.push('Unarmed critical on '+stats.fighterCombat.critical+'–20.');
   const unarmedType=unarmed?(stats.monkCombat?.astral?'force':stats.monkCombat?.damageType||'bludgeoning'):'bludgeoning';
   return {...row,name:a.name||(unarmed?'Unarmed strike':'Improvised weapon'),ability,hit:sign(mod+(proficient?stats.pb:0)),damage:damageDie==='1'?Math.max(0,1+mod)+' bludgeoning':add(damageDie,mod)+(unarmed?' '+unarmedType:' (DM chooses type)'),range:!unarmed&&a.mode==='thrown'?'20/60 ft':(5+(stats.fighterCombat?.reachBonus||0)+(unarmed?stats.monkCombat?.reach||0:0))+' ft',notes};
+ }
+ function resolve(raw,data,level,stats,loot=[],spells=[],context={}){
+  const penalty=Number(stats.conditionRolls?.d20Penalty)||0,base=penalty?{...stats,conditionRolls:{...stats.conditionRolls,d20Penalty:0},spellAttack:stats.spellAttack-penalty}:stats,row=resolveRaw(raw,data,level,base,loot,spells,context);
+  const Carry=globalThis.CharacterCarrying||(typeof require==='function'?require('./character-carrying'):null);return penalty&&Carry?Carry.adjustAttack(row,penalty):row;
  }
  function derive(data,level,stats,loot,spells){const context={},form=stats.speciesForm;return normalize(data.actions).map(a=>{const row=resolve(a,data,level,stats,loot,spells,context);if(form?.active&&form.effect==='revelation'&&row.available&&!['grapple','shove'].includes(a.kind)&&/\d/.test(row.damage||''))row.notes.push('Celestial Revelation · '+form.formName+': optionally add '+form.rider.amount+' '+form.rider.type+' to one target already damaged by an attack or spell, once on each of your own turns. '+(form.rider.used?'Extra damage already recorded for this turn.':'Record the qualifying extra damage in Celestial Revelation controls.')+' This is not added to every hit.');return row;});}
  return {spellReference,normalize,resolve,derive};
