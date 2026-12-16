@@ -43,6 +43,19 @@ Del 1, ca. 0:40–1:00 viser desuden modifier-felternes synlighed; ca. 1:20 er d
 
 Henvisningerne i tabellen er eksisterende testindgange for funktionerne, ikke et udsagn om at videoen viser alle deres grene. De tre rettelser har derudover de målrettede kontroller nedenfor.
 
+## Den allerede uploadede færdige PDF-side
+
+Det oprindelige udfyldte MPMB 12.999-eksempel er genkontrolleret direkte, ikke kun via videobilleder. PDF'en har seks sider; **side 5 er et færdigt spellsheet**. Den statiske side viser:
+
+- Separat Sorcerer- og High Elf-afsnit med hver sin spellcasting ability, attack modifier og save DC.
+- Spell slots og opdeling i cantrips, 1st level og 2nd level.
+- Navn, kort beskrivelse, save, school, casting time, range, components, duration samt bog/sidetal.
+- Metric afstandsvisning i det udfyldte eksempel. Det er en visningsindstilling, ikke en forskel mellem 2014- og 2024-regler.
+
+Dette er et tilgængeligt statisk acceptgrundlag; der mangler **ikke** en ny upload af en færdig spellsheet-side. De eksisterende `adobe-mithral-reference-browser.cjs`, `adobe-spell-sources-browser.cjs`, `adobe-spell-list-browser.cjs` og `adobe-spell-pages-browser.cjs` dækker de relevante caster-/race-adskillelser, statistik, felter og gruppering på web. Egne korte spellbeskrivelser og 2024-tallene bevares. Kildens fulde beskrivelser, udfyldte personoplysninger, PDF og renderede source-billeder tilføjes ikke til repoet.
+
+De sidste videobilleder dokumenterer stadig ikke afslutningen af **det interaktive genereringsforløb**. Det skal skelnes fra den færdige statiske reference, der allerede er leveret. Source-menuernes konkrete valg og reaktioner er heller ikke fuldt dokumenteret af en statisk side. Den samlede audit har fortsat globale afstands-/height-units og resterende Spell Sheet Options-/glossary-menuer som åbne punkter; den leverede metric-vægtindstilling og manuelle måltekst afslutter ikke de områder.
+
 ## Regeludgaver skal give forskellige data
 
 Optagelsen bruger bl.a. Life Domain ved Cleric level 1, ældre Aasimar-bonusser/spells og den gamle Healer-healing. Det er 2014-adfærd og må ikke overføres som 2024-resultater.
@@ -71,6 +84,10 @@ Den eksisterende overflow-noteside bruges, hvis alle 12 Action-rækker indeholde
 
 ## Forløb som stadig ikke er demonstreret
 
-Alle fem filer er nu visuelt samplet, og de konkrete viste arbejdsgange er sammenholdt med kode og tests. Metamagic, faktisk magic-item-attunement, companions/Wild Shape, Adventure Log, rest/recovery, alle side-/print-/reset-indstillinger og alle avancerede kontekstmenuer bliver ikke gennemført i de undersøgte billeder. Spell-valg er vist, men det færdige Adobe-spelloutput mangler efter busy-forløbet. Det er ikke en påstand om, at disse webfunktioner mangler; deres eksisterende kode/tests og åbne source-auditpunkter skal vurderes hver for sig.
+Alle fem filer er nu visuelt samplet, og de konkrete viste arbejdsgange er sammenholdt med kode og tests. Metamagic, faktisk magic-item-attunement, companions/Wild Shape, Adventure Log, rest/recovery, alle side-/print-/reset-indstillinger og alle avancerede kontekstmenuer bliver ikke gennemført i de undersøgte billeder. Spell-valg er vist, og den færdige statiske spellsheet-side findes i den oprindelige PDF; videoens genereringsforløb afsluttes ikke synligt efter busy-indikatoren. Det er ikke en påstand om, at disse webfunktioner mangler; deres eksisterende kode/tests og åbne source-auditpunkter skal vurderes hver for sig.
 
-For at godkende samme synlige reaktion i de manglende områder er der stadig brug for deres konkrete source-forløb, især den færdige spellsheet-side og Metamagic-valgene. Mundtlige krav uden en synlig handling er ikke vurderet, da lyden ikke er transskriberet. Den samlede audit bevarer derfor sine delvise statusser og åbne menugrene. Der efterspørges ikke længere en generel rest af den første optagelse; alle fem uploadede dele er modtaget.
+For at godkende samme synlige reaktion i de manglende områder er der stadig brug for deres konkrete source-forløb, fx de konkrete Spell Sheet Options-, Units- og Metamagic-menuvalg og deres efterfølgende reaktioner. Den færdige statiske spellsheet-side er allerede tilgængelig. Mundtlige krav uden en synlig handling er ikke vurderet, da lyden ikke er transskriberet. Den samlede audit bevarer derfor sine delvise statusser og åbne menugrene. Der efterspørges ikke længere en generel rest af den første optagelse; alle fem uploadede dele er modtaget.
+
+## Udgivet og verificeret
+
+PR #303 leverede v161; PR #304 leverede v162. De respektive Hosting-deployments er gennemført, og 11 henholdsvis 10 ændrede offentlige HTML/JS-filer er verificeret byte for byte mod de testede commits. For v162 bestod 1.493 core-tests, 372 DOM-checks og alle 121 Adobe-browserforløb samt de øvrige GitHub-checks. Det er testbevis for webadfærden og regressionerne; det ophæver ikke de åbne source-menu- og 1:1-acceptpunkter.
