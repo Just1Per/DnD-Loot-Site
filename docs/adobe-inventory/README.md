@@ -1,5 +1,7 @@
 # Adobe PDF function inventory
 
+See the [16 December 2024-edition parity analysis](../adobe-character-sheet-2024-analysis.md) for verified gaps, edition differences, runtime/template observations and test evidence. Inventory discovery is not a 1:1 certification.
+
 The web popup dependency map is in [Adobe-popups og afhængigheder](popups-da.md), with [machine-readable routes and test references](popups.json). This is the removal checklist for preserving popups when retiring Standard.
 
 Static scan of the supplied Adobe reference. No filled values or executable PDF code are included.
