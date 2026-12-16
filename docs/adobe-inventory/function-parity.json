@@ -2,7 +2,7 @@
   "format": 1,
   "scope": "Current function-family review, not a completion percentage or a full dynamic-menu branch audit.",
   "evidenceNote": "Implementation and regression paths are traceable evidence, not proof that tests were run by this generator. No source script is executed.",
-  "reviewedAgainst": "885a634671d717dacca3eedd04fe025a0f7bb5e6 + feat/adobe-ability-advancement-reference",
+  "reviewedAgainst": "d6d1c30134cd0d326b7bc9e6dba799c5a26f28aa + feat/adobe-video-parity",
   "sources": [
     {
       "format": 1,
@@ -45,10 +45,11 @@
         "Applied origin, feat, class and equipment contributions; explicit level increase, magic adjustment and minimum, with transactional Apply/Cancel.",
         "Automatic/Custom origin and feat score rows, bounded direct bonus entry, source-matched persistence and Restore automatic; other feat effects and protected ASI state are retained.",
         "Optional Honor/Sanity score components, save/check totals, shared 27-point budget, HoS formulas, class-wide save training and proficiency dice; original seventh-ability frame with alternate senses/passive fields in paper and print.",
-        "Source-style class improvement and multiclass reference inside the ability draft: capped assigned levels, Fighter/Rogue extras, revised level-19 Boons versus legacy Artificer ASIs, existing spent/DM choice budgets and live 13-score comparisons with Fighter alternatives. Reference-only; no advancement is consumed."
+        "Source-style class improvement and multiclass reference inside the ability draft: capped assigned levels, Fighter/Rogue extras, revised level-19 Boons versus legacy Artificer ASIs, existing spent/DM choice budgets and live 13-score comparisons with Fighter alternatives. Reference-only; no advancement is consumed.",
+        "Visible primary-ability guidance for each eligible assigned class, with Fighter alternatives, paired Monk/Paladin/Ranger abilities and standard array. Advice only; actual capped levels and Artificer source eligibility are retained. Confirmed in the supplied video ability dialog."
       ],
       "remaining": [
-        "Primary-ability recommendations and unexpanded 13.0.4 dynamic ability/training menus need further review. Conditional optional-stat use for custom class/creature/spell automation remains manual."
+        "Unexpanded 13.0.4 dynamic ability/training menus need further review. Conditional optional-stat use for custom class/creature/spell automation remains manual."
       ],
       "implementation": [
         "js/modules/character-adobe-ability-ui.js",
@@ -81,8 +82,8 @@
           "ASCalcPointBuy",
           "ShowHonorSanity"
         ],
-        "reviewed": "Six-ability component arithmetic, direct racial/feat entries, optional seventh-ability components/shared point-buy, ShowHonorSanity field/artwork visibility and alternate senses/passive coordinates. Static source inspection only. The supplied AbilityScores_Button class-improvement and multiclass reference sections are now represented by read-only class-level milestone and threshold guidance. Twenty-seven edition/source minimum-score fact sets were checked against pinned PHB/XPHB/TCE/EFA metadata; only numeric facts and authored guidance are used.",
-        "remaining": "Primary-ability recommendation text and unexpanded 13.0.4 dynamic branches remain open. The supplied 12.999 generic DC selectors list the six ordinary abilities; this review does not add automatic Honor/Sanity spellcasting."
+        "reviewed": "Six-ability component arithmetic, direct racial/feat entries, optional seventh-ability components/shared point-buy, ShowHonorSanity field/artwork visibility and alternate senses/passive coordinates. Static source inspection only. The supplied AbilityScores_Button class-improvement and multiclass reference sections are now represented by read-only class-level milestone and threshold guidance. Twenty-seven edition/source minimum-score fact sets were checked against pinned PHB/XPHB/TCE/EFA metadata; only numeric facts and authored guidance are used. The supplied video shows primary-ability guidance; the web now represents it with source-checked XPHB/EFA ability groups and the standard array.",
+        "remaining": "Unexpanded 13.0.4 dynamic branches remain open. The supplied 12.999 generic DC selectors list the six ordinary abilities; this review does not add automatic Honor/Sanity spellcasting."
       },
       "sourceOccurrences": [
         {
@@ -524,7 +525,8 @@
         "FeatOptions"
       ],
       "supported": [
-        "Native source/edition choices, prerequisites, editable player-owned text copies and granted spell choices."
+        "Native source/edition choices, prerequisites, editable player-owned text copies and granted spell choices.",
+        "Single-click and keyboard entry from empty feat names, retaining editable selected text. Selected PHB/XPHB Healer supplies a an authored short description and source-specific Action/Utilize reminder, including 2024 background grants; manual notes, hide/restore, continuation/overflow, private persistence and print are retained without spending kit uses, dice or HP."
       ],
       "remaining": [
         "Remaining original feat-row/menu variants and conditional effects.",
@@ -532,12 +534,17 @@
       ],
       "implementation": [
         "js/modules/character-adobe-feat-ui.js",
-        "js/modules/character-feat-rules.js"
+        "js/modules/character-feat-rules.js",
+        "js/modules/character-paper-combat.js",
+        "js/modules/character-paper-combat-ui.js",
+        "js/modules/character-catalog-ui.js"
       ],
       "tests": [
         "tests/adobe-native-feats-browser.cjs",
         "tests/adobe-player-feats-browser.cjs",
-        "tests/adobe-personal-feats-browser.cjs"
+        "tests/adobe-personal-feats-browser.cjs",
+        "tests/character-paper-combat.cjs",
+        "tests/adobe-healer-actions-browser.cjs"
       ],
       "sourceOccurrences": [
         {

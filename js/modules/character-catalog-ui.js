@@ -41,6 +41,8 @@ function featOverviewDescription(id,data=sheetSession?.data){
   if(!feat&&!def)return '';
   const text=String(feat?.description||'').trim();
   if(text&&!/consult the source|source reference only|complete rules/i.test(text))return text;
+  const healer=CharacterFeatRules.healerReminder?.(def||feat);
+  if(healer)return healer.text+' — '+healer.detail;
   const ref=featReference(feat||def);
   return [...new Set([ref?.summary,...(ref?.facts||[])].filter(Boolean))].join('\n')||(feat?featPreviewText(feat):'');
 }

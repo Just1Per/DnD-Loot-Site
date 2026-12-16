@@ -41,3 +41,13 @@ test('manual half proficiency rounds down, never stacks with automatic training,
   d.adobe={proficiencyDice:true};assert.equal(M.derive(d,level).skills.arcana,3);assert.equal(M.derive(d,level).skills.athletics,0);
  }
 });
+test('primary guidance lists assigned classes without starting-class score gates or phantom multiclass levels',()=>{
+ const facts={artificer:[['int']],barbarian:[['str']],bard:[['cha']],cleric:[['wis']],druid:[['wis']],fighter:[['str'],['dex']],monk:[['dex','wis']],paladin:[['str','cha']],ranger:[['dex','wis']],rogue:[['dex']],sorcerer:[['cha']],warlock:[['cha']],wizard:[['int']]};
+ for(const edition of ['2014','2024'])for(const [classId,alternatives]of Object.entries(facts)){
+  const d=make(classId,edition);Object.assign(d.abilities,{str:8,dex:8,int:8,wis:8,cha:8});const before=JSON.stringify(d),r=view(d,1);
+  assert.deepEqual(r.primary,[{classId,level:1,source:classId==='artificer'?'TCE':edition==='2024'?'XPHB':'PHB',alternatives}]);assert.equal(r.multiclass.find(row=>row.classId===classId).meets,false);assert.equal(JSON.stringify(d),before);
+ }
+ const d=make();d.adobe={classLevels:[{classId:'fighter',level:2},{classId:'wizard',level:4},{classId:'cleric',level:2}]};assert.deepEqual(view(d,4).primary.map(row=>[row.classId,row.level]),[['fighter',2],['wizard',2]]);
+ d.adobe.classLevels=[{classId:'fighter',level:1},{classId:'fighter',level:5},{classId:'unknown',level:1}];assert.deepEqual(view(d,7).primary.map(row=>row.classId),['fighter']);
+ const a=make('artificer','2024');C.setArtificerSource(a,'efa');assert.equal(view(a,4).primary[0].source,'EFOTA');a.build.edition='2014';assert.deepEqual(view(a,4).primary,[]);
+});

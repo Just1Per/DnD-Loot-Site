@@ -15,7 +15,7 @@ The populated original is version 12.999. The web paper geometry uses 13.0.4. Th
 
 | Order | Function family | Status | Confirmed remaining work |
 |---|---|---|---|
-| 1 | [Ability scores and component editor](#abilities) | partial | Primary-ability recommendations and unexpanded 13.0.4 dynamic ability/training menus need further review. Conditional optional-stat use for custom class/creature/spell automation remains manual. |
+| 1 | [Ability scores and component editor](#abilities) | partial | Unexpanded 13.0.4 dynamic ability/training menus need further review. Conditional optional-stat use for custom class/creature/spell automation remains manual. |
 | 1 | [Experience and level advancement](#experience) | partial | Review all original XP dialog branches against both PDF versions. |
 | 1 | [Classes and progression](#classes) | partial | Remaining class-menu training/progression branches. 186 subclass adapters are partial mechanics support, not proof of Adobe source parity. |
 | 1 | [Race/species and background choices](#origins) | partial | Remaining source-specific background extra-choice menus and original race-menu branches. |
@@ -50,9 +50,10 @@ The populated original is version 12.999. The web paper geometry uses 13.0.4. Th
 - Delivered: Automatic/Custom origin and feat score rows, bounded direct bonus entry, source-matched persistence and Restore automatic; other feat effects and protected ASI state are retained.
 - Delivered: Optional Honor/Sanity score components, save/check totals, shared 27-point budget, HoS formulas, class-wide save training and proficiency dice; original seventh-ability frame with alternate senses/passive fields in paper and print.
 - Delivered: Source-style class improvement and multiclass reference inside the ability draft: capped assigned levels, Fighter/Rogue extras, revised level-19 Boons versus legacy Artificer ASIs, existing spent/DM choice budgets and live 13-score comparisons with Fighter alternatives. Reference-only; no advancement is consumed.
-- Open: Primary-ability recommendations and unexpanded 13.0.4 dynamic ability/training menus need further review. Conditional optional-stat use for custom class/creature/spell automation remains manual.
+- Delivered: Visible primary-ability guidance for each eligible assigned class, with Fighter alternatives, paired Monk/Paladin/Ranger abilities and standard array. Advice only; actual capped levels and Artificer source eligibility are retained. Confirmed in the supplied video ability dialog.
+- Open: Unexpanded 13.0.4 dynamic ability/training menus need further review. Conditional optional-stat use for custom class/creature/spell automation remains manual.
 
-Source review: `12.999` · `AbilityScores` · `AbilityScores_Button`, `ASCalcTotal`, `ASCalcPointBuy`, `ShowHonorSanity`. Six-ability component arithmetic, direct racial/feat entries, optional seventh-ability components/shared point-buy, ShowHonorSanity field/artwork visibility and alternate senses/passive coordinates. Static source inspection only. The supplied AbilityScores_Button class-improvement and multiclass reference sections are now represented by read-only class-level milestone and threshold guidance. Twenty-seven edition/source minimum-score fact sets were checked against pinned PHB/XPHB/TCE/EFA metadata; only numeric facts and authored guidance are used.
+Source review: `12.999` · `AbilityScores` · `AbilityScores_Button`, `ASCalcTotal`, `ASCalcPointBuy`, `ShowHonorSanity`. Six-ability component arithmetic, direct racial/feat entries, optional seventh-ability components/shared point-buy, ShowHonorSanity field/artwork visibility and alternate senses/passive coordinates. Static source inspection only. The supplied AbilityScores_Button class-improvement and multiclass reference sections are now represented by read-only class-level milestone and threshold guidance. Twenty-seven edition/source minimum-score fact sets were checked against pinned PHB/XPHB/TCE/EFA metadata; only numeric facts and authored guidance are used. The supplied video shows primary-ability guidance; the web now represents it with source-checked XPHB/EFA ability groups and the standard array.
 
 Original button callbacks: field/dialog workflow, not a pushbutton callback.
 
@@ -221,14 +222,15 @@ Regressions: [adobe-combat-feats-equipment-browser.cjs](../../tests/adobe-combat
 **Status:** partial.
 
 - Delivered: Native source/edition choices, prerequisites, editable player-owned text copies and granted spell choices.
+- Delivered: Single-click and keyboard entry from empty feat names, retaining editable selected text. Selected PHB/XPHB Healer supplies a an authored short description and source-specific Action/Utilize reminder, including 2024 background grants; manual notes, hide/restore, continuation/overflow, private persistence and print are retained without spending kit uses, dice or HP.
 - Open: Remaining original feat-row/menu variants and conditional effects.
 - Open: Re-evaluating ability prerequisites after custom or magical score changes remains a rule-automation review; use the existing feat prerequisite controls for table-agreed exceptions.
 
 Original button callbacks: `MakeFeatMenu_FeatOptions`, `MakeFeatMenu`, `FeatOptions`.
 
-Implementation: [character-adobe-feat-ui.js](../../js/modules/character-adobe-feat-ui.js), [character-feat-rules.js](../../js/modules/character-feat-rules.js).
+Implementation: [character-adobe-feat-ui.js](../../js/modules/character-adobe-feat-ui.js), [character-feat-rules.js](../../js/modules/character-feat-rules.js), [character-paper-combat.js](../../js/modules/character-paper-combat.js), [character-paper-combat-ui.js](../../js/modules/character-paper-combat-ui.js), [character-catalog-ui.js](../../js/modules/character-catalog-ui.js).
 
-Regressions: [adobe-native-feats-browser.cjs](../../tests/adobe-native-feats-browser.cjs), [adobe-player-feats-browser.cjs](../../tests/adobe-player-feats-browser.cjs), [adobe-personal-feats-browser.cjs](../../tests/adobe-personal-feats-browser.cjs).
+Regressions: [adobe-native-feats-browser.cjs](../../tests/adobe-native-feats-browser.cjs), [adobe-player-feats-browser.cjs](../../tests/adobe-player-feats-browser.cjs), [adobe-personal-feats-browser.cjs](../../tests/adobe-personal-feats-browser.cjs), [character-paper-combat.cjs](../../tests/character-paper-combat.cjs), [adobe-healer-actions-browser.cjs](../../tests/adobe-healer-actions-browser.cjs).
 
 <a id="inventory"></a>
 

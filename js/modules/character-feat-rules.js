@@ -37,6 +37,11 @@ var CharacterFeatRules = (() => {
     for(const style of CFC?.styles(data,level)||[])if(style.featId&&!result.some(r=>r.id===style.featId))result.push({id:style.featId,key:'class-style-'+style.id,origin:true,classFeature:true,originLabel:'Class Fighting Style'});
     return result;
   }
+  // Authored source-specific healing cues; these never spend or heal resources.
+  function healerReminder(def,pb){
+    if(def?.personal||def?.name!=='Healer'||!['PHB','XPHB'].includes(def?.source))return null;
+    return {text:def.source==='XPHB'?'Healer · Battle Medic (Utilize)':'Healer · heal with kit (Action)',detail:def.source==='XPHB'?'Within 5 ft: spend one Healer’s Kit use; the target spends one Hit Die. Roll that die and heal its result + your Proficiency Bonus'+(Number.isFinite(pb)?' ('+pb+')':'')+'. Healing Rerolls: reroll a 1 on a healing die from this benefit or your spell; keep the new result. Resolve kit uses, the target’s die and HP at the table.':'Spend one Healer’s Kit use as an Action: heal 1d6 + 4 + the target’s maximum Hit Dice. That target must finish a Short or Long Rest before this healing can benefit it again. Stabilizing with the kit also restores 1 HP. Track kit uses, target recovery and HP at the table.'};
+  }
   function trainingOptions(def,rules) {
     if(def.name==='Crafter')return rules.tools.filter(t=>(def.toolChoices||[]).includes(t.toLowerCase().replaceAll('’',"'"))).map(t=>'tool:'+t);
     if(def.name==='Musician')return rules.instruments.map(t=>'tool:'+t);
@@ -335,6 +340,6 @@ var CharacterFeatRules = (() => {
     else {if(data.rulesChoices.feats.length>=30)throw Error('Maximum 30 additional feats.');data.rulesChoices.feats.push(feat.id);const count=data.rulesChoices.feats.filter(id=>id===feat.id).length;if(count>1)key+='--'+count;}
     data.rulesChoices.effects[key]=choice({...data.rulesChoices.effects[key],ignorePrerequisites:true});return key;
   }
-  return {reports:featureReports,definitions,definition,choice,entries,trainingOptions,resistanceChoices,mechanicFacts,spellPackage,spellChoices,spellSlotReach,mascotForm,bookOptions,expandedSpells,spellGrants,spellResources,apply,applyAbilityOverride,resource,setUsed,reset,remove,addManual};
+  return {healerReminder,reports:featureReports,definitions,definition,choice,entries,trainingOptions,resistanceChoices,mechanicFacts,spellPackage,spellChoices,spellSlotReach,mascotForm,bookOptions,expandedSpells,spellGrants,spellResources,apply,applyAbilityOverride,resource,setUsed,reset,remove,addManual};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=CharacterFeatRules;

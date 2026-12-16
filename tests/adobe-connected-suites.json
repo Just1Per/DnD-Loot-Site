@@ -27,6 +27,7 @@
     "adobe-optional-ability-compat-browser.cjs",
     "adobe-origin-ability-bonuses-browser.cjs",
     "adobe-native-feats-browser.cjs",
+    "adobe-healer-actions-browser.cjs",
     "adobe-native-spells-browser.cjs",
     "adobe-direct-preparation-browser.cjs",
     "adobe-editor-dialogs-browser.cjs",
