@@ -118,6 +118,7 @@
     "spell-grant-choices-browser.cjs",
     "spell-smite-riders-browser.cjs",
     "spell-reactive-effects-browser.cjs",
-    "adobe-parity-fixes-browser.cjs"
+    "adobe-parity-fixes-browser.cjs",
+    "adobe-exhaustion-rolls-browser.cjs"
   ]
 }

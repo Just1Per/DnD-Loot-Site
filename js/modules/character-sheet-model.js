@@ -482,6 +482,7 @@ var CharacterSheetModel = (() => {
     if(effects.featDarkvisionBonus)effects.darkvision=(effects.darkvision||0)+effects.featDarkvisionBonus;
     (globalThis.CharacterFeatForms||(typeof require==='function'?require('./character-feat-forms'):null))?.apply(data,result,{level});
     if(optional.enabled){optional.save=result.saves.hos;optional.saveDice=result.proficiencyDice&&optional.saveProficient?result.proficiencyDisplay:'';optional.check=optional.modifier+skillAll+(effects.itemAbilityCheckBonus||0)+(result.proficiencyDice?0:Check.untrained(pb,effects,'hos'));}
+    Carry.applyRolls(data,result);
     return result;
   }
   function damage(data, amount) {

@@ -351,6 +351,7 @@
         "adobe-editor-dialogs-browser.cjs",
         "adobe-equipment-feature-menus-browser.cjs",
         "adobe-equipment-layout-browser.cjs",
+        "adobe-exhaustion-rolls-browser.cjs",
         "adobe-feature-counters-browser.cjs",
         "adobe-gear-page-transfers-browser.cjs",
         "adobe-inline-xp-browser.cjs",

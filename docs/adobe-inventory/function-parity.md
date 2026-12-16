@@ -114,13 +114,14 @@ Regressions: [adobe-pinned-origins-browser.cjs](../../tests/adobe-pinned-origins
 
 - Delivered: Native training, protected inherited expertise, ordering, bounded formulas and shared proficiency modifiers.
 - Delivered: Native skill training now exposes the existing manual half-proficiency rank, with rounded-down PB, protected higher grants, proficiency-dice behavior and private persistence.
+- Delivered: 2024 Exhaustion contributes once to represented D20 totals, per-caster attacks, custom tool checks and Wild Shape readouts; clear restores bonuses without changing stored scores, DCs, damage, passive scores, dice or resources.
 - Open: Check remaining original menu branches; arbitrary source code expressions are intentionally unsupported.
 
 Original button callbacks: `MakeSkillsMenu_SkillsOptions`.
 
 Implementation: [character-modifier-ui.js](../../js/modules/character-modifier-ui.js), [character-modifiers.js](../../js/modules/character-modifiers.js), [character-adobe-ability-ui.js](../../js/modules/character-adobe-ability-ui.js).
 
-Regressions: [adobe-native-abilities-browser.cjs](../../tests/adobe-native-abilities-browser.cjs), [adobe-skill-hover-browser.cjs](../../tests/adobe-skill-hover-browser.cjs), [ability-advancement-reference.cjs](../../tests/ability-advancement-reference.cjs), [adobe-ability-reference-browser.cjs](../../tests/adobe-ability-reference-browser.cjs).
+Regressions: [adobe-native-abilities-browser.cjs](../../tests/adobe-native-abilities-browser.cjs), [adobe-skill-hover-browser.cjs](../../tests/adobe-skill-hover-browser.cjs), [ability-advancement-reference.cjs](../../tests/ability-advancement-reference.cjs), [adobe-ability-reference-browser.cjs](../../tests/adobe-ability-reference-browser.cjs), [character-condition-rolls.cjs](../../tests/character-condition-rolls.cjs), [adobe-exhaustion-rolls-browser.cjs](../../tests/adobe-exhaustion-rolls-browser.cjs).
 
 <a id="hit-points"></a>
 
@@ -159,13 +160,14 @@ Regressions: [adobe-defenses-dc-browser.cjs](../../tests/adobe-defenses-dc-brows
 **Status:** partial.
 
 - Delivered: Recognized weapons/enhancements, shared attack/damage, five stable rows, move/insert/clear/delete and inventory reference copy.
+- Delivered: 2024 Exhaustion contributes once to represented D20 totals, per-caster attacks, custom tool checks and Wild Shape readouts; clear restores bonuses without changing stored scores, DCs, damage, passive scores, dice or resources.
 - Open: Conditional spell/item damage and further original recognition/menu branches.
 
 Original button callbacks: `MakeWeaponMenu`, `WeaponOptions`.
 
 Implementation: [character-named-equipment-ui.js](../../js/modules/character-named-equipment-ui.js), [character-actions.js](../../js/modules/character-actions.js).
 
-Regressions: [adobe-attack-menus-browser.cjs](../../tests/adobe-attack-menus-browser.cjs), [adobe-attack-access-browser.cjs](../../tests/adobe-attack-access-browser.cjs), [adobe-attack-choice-flyout-browser.cjs](../../tests/adobe-attack-choice-flyout-browser.cjs).
+Regressions: [adobe-attack-menus-browser.cjs](../../tests/adobe-attack-menus-browser.cjs), [adobe-attack-access-browser.cjs](../../tests/adobe-attack-access-browser.cjs), [adobe-attack-choice-flyout-browser.cjs](../../tests/adobe-attack-choice-flyout-browser.cjs), [character-condition-rolls.cjs](../../tests/character-condition-rolls.cjs), [adobe-exhaustion-rolls-browser.cjs](../../tests/adobe-exhaustion-rolls-browser.cjs).
 
 <a id="actions"></a>
 
@@ -344,13 +346,14 @@ Regressions: [adobe-companions-browser.cjs](../../tests/adobe-companions-browser
 **Status:** partial.
 
 - Delivered: Edition-aware form choices, shared use/return commands, 2014 separate HP and revised form rules.
+- Delivered: 2024 Exhaustion contributes once to represented D20 totals, per-caster attacks, custom tool checks and Wild Shape readouts; clear restores bonuses without changing stored scores, DCs, damage, passive scores, dice or resources.
 - Open: Remaining original hit-die metadata and further conditional source menus.
 
 Original button callbacks: `MakeWildshapeMenu`, `WildshapeOptions`.
 
 Implementation: [character-adobe-pages.js](../../js/modules/character-adobe-pages.js), [character-wild-shape.js](../../js/modules/character-wild-shape.js).
 
-Regressions: [adobe-wild-shape-browser.cjs](../../tests/adobe-wild-shape-browser.cjs).
+Regressions: [adobe-wild-shape-browser.cjs](../../tests/adobe-wild-shape-browser.cjs), [character-condition-rolls.cjs](../../tests/character-condition-rolls.cjs), [adobe-exhaustion-rolls-browser.cjs](../../tests/adobe-exhaustion-rolls-browser.cjs).
 
 <a id="adventure-log"></a>
 

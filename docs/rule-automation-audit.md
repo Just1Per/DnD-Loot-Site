@@ -38,6 +38,10 @@ Source revision: `b9061583536101068b3a59d27e886d1fa664e366`. This inventory dist
 | Item save/check bonus records with reviewed scope adapters | 18 |
 | Item immunity records with reviewed passive adapters | 5 |
 
+## Supported condition rolls
+
+2024 Exhaustion applies −2 per level to represented D20 totals: saves, skills, initiative/death saves, weapon/unarmed/spell attacks, class/race/feat caster profiles, custom tool checks and Wild Shape roll readouts. Native attack previews use the same penalty once. Ability modifiers, save DCs, damage/healing, passive scores, proficiency dice and stored resources stay unchanged. Clear the condition to restore totals. Other conditions, 2014 non-movement effects and D20 Tests outside these displayed totals remain explicit table decisions.
+
 ## Subclass status
 
 All 186 subclasses have an adapter. `partial-mechanics` still denotes table-resolved targets, timing, recipients and duration controls; it does not mean 186 missing implementations. The subclass audit retains this compatibility status and now separately records implementation and its reason.

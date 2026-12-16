@@ -50,13 +50,27 @@ var CharacterCarrying=(()=>{
   }
   const stopped=[...recognized].find(name=>zero.includes(name))||((edition==='2014'&&exhaustion>=5)||exhaustion===6?'exhaustion':''),penalty=edition==='2024'?5*exhaustion:0,multiplier=edition==='2014'&&exhaustion>=2?.5:1,notes=[];
   if(stopped)notes.push(stopped[0].toUpperCase()+stopped.slice(1)+': movement is stopped.');
-  if(exhaustion)notes.push(edition==='2024'?'Exhaustion '+exhaustion+': Speed −'+penalty+' ft. D20 tests also take −'+(2*exhaustion)+'; resolve that separate effect with your roll.':'Exhaustion '+exhaustion+': '+(exhaustion>=5?'Speed 0.':exhaustion>=2?'Speed halved.':'Speed unchanged.')+' Ability checks have Disadvantage.'+(exhaustion>=3?' Attacks and saves also have Disadvantage.':'')+(exhaustion>=4?' Maximum HP is also halved; resolve that separately.':''));
+  if(exhaustion)notes.push(edition==='2024'?'Exhaustion '+exhaustion+': Speed −'+penalty+' ft. D20 Test penalty −'+(2*exhaustion)+' is included in displayed attacks, saves, skills, custom tool checks, initiative and death saves. Apply it to other D20 Tests at the table; do not subtract it again from these totals.':'Exhaustion '+exhaustion+': '+(exhaustion>=5?'Speed 0.':exhaustion>=2?'Speed halved.':'Speed unchanged.')+' Ability checks have Disadvantage.'+(exhaustion>=3?' Attacks and saves also have Disadvantage.':'')+(exhaustion>=4?' Maximum HP is also halved; resolve that separately.':''));
   if(exhaustion===6)notes.push('Exhaustion level 6 means death.');
   if(recognized.has('prone'))notes.push('Prone: crawl with extra movement cost, or spend half your Speed to stand. Speed 0 prevents standing.');
   if(recognized.has('frightened'))notes.push('Frightened: you cannot willingly move closer to the source of your fear.');
   if(edition==='2024'&&recognized.has('stunned'))notes.push('Stunned (2024): Speed is unchanged. Apply its other condition effects when resolving actions and rolls.');
   if(missingLevel&&!exhaustion)notes.push('Enter an explicit Exhaustion level, for example Exhaustion 2, to calculate its movement effect.');
   return{edition,recognized:[...recognized],exhaustion,missingLevel,stopped,penalty,multiplier,notes};
+ }
+ // Apply only to D20 Tests. Ability modifiers, save DCs, damage and passive scores remain their own values.
+ function adjustAttack(row,penalty){if(!penalty||row.dc)return row;const n=typeof row.attack==='number'?row.attack:/^[+−-]?\d+$/.test(String(row.hit))?Number(String(row.hit).replace('−','-')):null;if(n===null||!Number.isFinite(n))return row;const total=n+penalty;return {...row,attack:total,hit:(total>=0?'+':'')+total};}
+ function applyRolls(data,result){
+  const condition=conditions(data),penalty=condition.edition==='2024'&&condition.exhaustion?-2*condition.exhaustion:0;
+  result.conditionRolls={d20Penalty:penalty,exhaustion:condition.exhaustion,edition:condition.edition};
+  if(!penalty)return result;
+  for(const key of Object.keys(result.saves))result.saves[key]+=penalty;
+  for(const key of Object.keys(result.skills))result.skills[key]+=penalty;
+  result.initiative+=penalty;result.spellAttack+=penalty;result.deathSaveBonus+=penalty;
+  const attack=row=>adjustAttack(row,penalty);
+  result.gear.attacks=result.gear.attacks.map(attack);result.manualAttacks=(result.manualAttacks||[]).map(attack);result.attacks=result.attacks.map(n=>n+penalty);result.actions=result.actions.map(attack);
+  if(result.optionalAbility?.enabled){result.optionalAbility.save+=penalty;result.optionalAbility.check+=penalty;}
+  return result;
  }
  function movement(data,{limits:capacity,weight:load={total:0,unknown:0},scores={},effects={},gear={},magicItems={},encumberedReference=false}={}){
   const armor=(gear.entries||[]).find(row=>row.active&&row.mechanics.kind==='armor'),boots=(magicItems.active||[]).find(row=>row.magicActive&&row.meta.rule?.speed?.ignoreArmorAndEncumbrance),dwarf=effects.race?.ignoreHeavyArmorSpeed===true,baseSpeed=Math.max(0,Number(effects.speed)||0);
@@ -66,7 +80,7 @@ var CharacterCarrying=(()=>{
   notes.push(...condition.notes);const summary='Walking speed '+speed+' ft · before armor/load/conditions '+baseSpeed+' ft.';
   return{speed,speeds,baseSpeed,armorPenalty,loadPenalty,physicalDisadvantage:heavy,unknownWeights:load.unknown,overCapacity,conditions:condition,notes,summary,detail:summary+' '+notes.join(' ')};
  }
- return{normalize,stored,limits,status,edit,unitWeight,rowsWeight,weight,movement,conditions,range:(a,b)=>Math.floor(a+1)+' – '+Math.floor(b)+' lb'};
+ return{normalize,stored,limits,status,edit,unitWeight,rowsWeight,weight,movement,conditions,applyRolls,adjustAttack,range:(a,b)=>Math.floor(a+1)+' – '+Math.floor(b)+' lb'};
 })();
 if(typeof globalThis!=='undefined')globalThis.CharacterCarrying=CharacterCarrying;
 if(typeof module!=='undefined'&&module.exports)module.exports=CharacterCarrying;
