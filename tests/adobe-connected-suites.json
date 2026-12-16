@@ -5,6 +5,7 @@
     "adobe-dm-notes-browser.cjs",
     "adobe-mithral-reference-browser.cjs",
     "adobe-size-guidance-browser.cjs",
+    "adobe-personal-measurements-browser.cjs",
     "adobe-personal-feats-browser.cjs",
     "adobe-player-feats-browser.cjs",
     "adobe-dc-ability-controls-browser.cjs",

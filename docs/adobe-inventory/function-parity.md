@@ -288,13 +288,14 @@ Regressions: [adobe-magic-menu-browser.cjs](../../tests/adobe-magic-menu-browser
 **Status:** partial.
 
 - Delivered: Writing-line settings, journal/continuations, add/hide/remove pages, retained content and restoration.
+- Delivered: Video-checked personal-information workflow: bounded descriptive height/body-weight text with units and deliberate blanks, retained legacy numeric cm/kg values, independent portrait/symbol, long narrative fields and complete printed overflow. No mechanical size or carrying changes.
 - Open: Remaining original layout/reset variants; deleting a page deliberately preserves character data as requested.
 
 Original button callbacks: `MakeNotesMenu_NotesOptions`.
 
-Implementation: [character-adobe-pages.js](../../js/modules/character-adobe-pages.js), [character-adobe-stack-ui.js](../../js/modules/character-adobe-stack-ui.js), [character-adobe-view.js](../../js/modules/character-adobe-view.js).
+Implementation: [character-adobe-pages.js](../../js/modules/character-adobe-pages.js), [character-adobe-stack-ui.js](../../js/modules/character-adobe-stack-ui.js), [character-adobe-view.js](../../js/modules/character-adobe-view.js), [character-play-rules.js](../../js/modules/character-play-rules.js), [character-play-ui.js](../../js/modules/character-play-ui.js), [character-adobe-fields.js](../../js/modules/character-adobe-fields.js), [character-sheet-print.js](../../js/modules/character-sheet-print.js).
 
-Regressions: [adobe-page-deletion-browser.cjs](../../tests/adobe-page-deletion-browser.cjs), [adobe-page-layout-browser.cjs](../../tests/adobe-page-layout-browser.cjs), [adobe-notes-options-browser.cjs](../../tests/adobe-notes-options-browser.cjs).
+Regressions: [adobe-page-deletion-browser.cjs](../../tests/adobe-page-deletion-browser.cjs), [adobe-page-layout-browser.cjs](../../tests/adobe-page-layout-browser.cjs), [adobe-notes-options-browser.cjs](../../tests/adobe-notes-options-browser.cjs), [character-play-rules.cjs](../../tests/character-play-rules.cjs), [adobe-field-adapter.cjs](../../tests/adobe-field-adapter.cjs), [adobe-personal-measurements-browser.cjs](../../tests/adobe-personal-measurements-browser.cjs).
 
 <a id="spells"></a>
 
@@ -309,7 +310,7 @@ Original button callbacks: `MakePreparedMenu_PreparedOptions`, `MakeSpellMenu_Sp
 
 Implementation: [character-adobe-spell-ui.js](../../js/modules/character-adobe-spell-ui.js), [character-spellcasting.js](../../js/modules/character-spellcasting.js), [character-adobe-fields.js](../../js/modules/character-adobe-fields.js).
 
-Regressions: [adobe-native-spells-browser.cjs](../../tests/adobe-native-spells-browser.cjs), [adobe-spell-sources-browser.cjs](../../tests/adobe-spell-sources-browser.cjs), [adobe-additional-spells-browser.cjs](../../tests/adobe-additional-spells-browser.cjs), [adobe-spell-list-browser.cjs](../../tests/adobe-spell-list-browser.cjs).
+Regressions: [adobe-native-spells-browser.cjs](../../tests/adobe-native-spells-browser.cjs), [adobe-spell-sources-browser.cjs](../../tests/adobe-spell-sources-browser.cjs), [adobe-additional-spells-browser.cjs](../../tests/adobe-additional-spells-browser.cjs), [adobe-spell-list-browser.cjs](../../tests/adobe-spell-list-browser.cjs), [adobe-personal-measurements-browser.cjs](../../tests/adobe-personal-measurements-browser.cjs).
 
 <a id="spell-glossary"></a>
 

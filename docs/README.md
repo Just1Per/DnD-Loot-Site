@@ -10,7 +10,7 @@ recovery-vejledninger bevares i deres oprindelige filer.
   Dokumenterede funktionshuller, alle 23 områder, editionsforskelle og reproducerbare tests.
 
 - [Videogennemgang af Adobe-arbejdsgange](adobe-video-review-2026-12-16.md).
-  Tidsstemplede observationer, 2024-forskelle, tre konkrete rettelser og åbne demonstrationspunkter.
+  Tidsstemplede observationer, 2024-forskelle, fire konkrete rettelser og åbne demonstrationspunkter.
 
 - [Adobe character sheet: backlog og leverancer](adobe-sheet-backlog.md).
   Adobe er den offentlige visning. Bevar de fælles formularer og komponenter,

@@ -1,15 +1,18 @@
 # Videogennemgang af Adobe-arket
 
-16. december 2026 · web-baseline `d6d1c30134cd0d326b7bc9e6dba799c5a26f28aa` · opfølgning v161.
+16. december 2026 · web-baseline `d6d1c30134cd0d326b7bc9e6dba799c5a26f28aa` · opfølgninger v161 og v162.
 
-De to uploadede videoer giver konkrete eksempler på spillerens arbejdsgang. Denne gennemgang bruger synlige menuer, felter og resultater som acceptgrundlag; den erstatter ikke [den samlede funktionsanalyse](adobe-character-sheet-2024-analysis.md) eller en kørende Acrobat-test af alle menugrene. Ingen funktionsgruppe er hermed erklæret fuldt 1:1.
+De fem uploadede videoer giver konkrete eksempler på spillerens arbejdsgang. Denne gennemgang bruger synlige menuer, felter og resultater som acceptgrundlag; den erstatter ikke [den samlede funktionsanalyse](adobe-character-sheet-2024-analysis.md) eller en kørende Acrobat-test af alle menugrene. Ingen funktionsgruppe er hermed erklæret fuldt 1:1.
 
 ## Materiale og afgrænsning
 
 - **første del.mp4:** 8:27,47, 1280 × 720, 30 fps. Synlige karakter- og oprettelsesforløb.
 - **anden del.mp4:** 17:55,47, samme format. Samplede billeder frem til 8:25 er sorte; første undersøgte synlige billede er 8:30. Den præcise overgang mellem disse tidspunkter er ikke fastlagt.
-- Der er således omtrent 18 minutters synligt materiale tilsammen, ikke 26 minutters demonstrerede funktioner. Den sorte begyndelse kan være et mellemrum fra klipningen; det er ikke bekræftet. Materialet dokumenterer ikke hele den tidligere nævnte 40-minutters optagelse.
-- Oversigter er samplet sparsomt; de konkrete dialog-/menuvinduer er undersøgt med 5–20 sekunders mellemrum. Observationerne er visuelle stikprøver, ikke en påstand om at hvert billede eller klik er set. Lydsporet er ikke transskriberet eller vurderet.
+- **tredje del.mp4:** 27:52,30 på eksporttidslinjen. Sort sample ved 17:30, synlig fortsættelse ved 19:10 og detaljer ved 23:20–24:20.
+- **fjerde del.mp4:** 37:46,27 på eksporttidslinjen. Sort sample ved 27:30, synlig fortsættelse ved 29:10 og frem.
+- **femte del.mp4:** 47:51,87 på eksporttidslinjen. Sort sample ved 37:30, synlig fortsættelse ved 39:10 og frem.
+- De første to filer gav kun omtrent 18 minutters synligt materiale. De tre efterfølgende filer er siden modtaget og gennemgået i deres synlige afsnit. Filerne ser ud til at beholde den oprindelige tidslinje med sort plads foran senere dele. Filernes varigheder må derfor ikke lægges sammen som forskellige optagelser. De nøjagtige grænser for alle sorte intervaller er ikke fastlagt.
+- Oversigter er samplet sparsomt; de konkrete dialog-/menuvinduer er undersøgt med 5–40 sekunders mellemrum. De lange narrative udfyldninger er også stikprøvet med 100 sekunders mellemrum. Observationerne er visuelle stikprøver, ikke en påstand om at hvert billede eller klik er set. Lydsporet er ikke transskriberet eller vurderet.
 - Tiderne nedenfor er relative til den angivne fil. Udfyldte personoplysninger, kildeprosa, screenshots og selve optagelserne kopieres ikke til repoet. Browserfixtures bruger syntetiske karakterer.
 
 ## Observerede arbejdsgange
@@ -26,6 +29,18 @@ De to uploadede videoer giver konkrete eksempler på spillerens arbejdsgang. Den
 | Del 2, ca. 16:35–16:45 | Healer vælges i feat-feltet og beskrivelsen udfyldes | **Fundet og rettet:** tomme feat-navne krævede dobbeltklik/Enter/rækkeknap. Et almindeligt klik åbner nu også chooser. Healer får desuden en egen kort regelbeskrivelse med den valgte versions konkrete healing i feat-feltet. Udfyldte navne/tekster er fortsat spillerens redigerbare kopi; en omdøbning giver ikke et nyt feat |
 | Del 2, ca. 17:15 | Healer tilføjer en påmindelse under Actions | **Fundet og rettet:** kildeafgrænset Healer-påmindelse tilføjes automatisk i ledige Action-rækker, også ved 2024-background-grant. Detaljer åbnes med klik/Enter. Skjul/gendan ændrer kun visningen; kit uses, målpersonens Hit Die og healing afgøres ved bordet |
 
+Del 1, ca. 0:40–1:00 viser desuden modifier-felternes synlighed; ca. 1:20 er den gamle Adventurers League-menu åben. Der demonstreres ikke et resultat af dens enkelte indstillinger. De menugrene er derfor ikke godkendt af denne optagelse.
+
+## De sidste tre dele
+
+| Fil og tidspunkt | Synlig funktion eller resultat | Webvurdering og kontrol |
+| --- | --- | --- |
+| Del 3, ca. 19:10–24:20 | Personlige oplysninger, faith/hair/eyes/skin, alignment og organisationsnavn. Højde/vægt indeholder enheder | **Fundet og rettet i v162:** Height og Weight krævede før hele tal. De accepterer nu fx `200cm`, `60kg`, `1,75 m`, `5 ft 11 in`, `Varies` og tom tekst. Ældre rene tal bevares som numeric cm/kg. De ændrer ikke mekanisk size eller carried weight |
+| Del 3, ca. 25:50; del 4, ca. 29:10–37:30 | Portræt, backstory, allies/organization, appearance og enemies udfyldes med længere tekster | Eksisterende private billeder og narrative felter genbruges. Ny syntetisk browserregression kontrollerer, at billedvalg/andre popups ikke sletter mål med enheder, og at hele historien stadig findes efter save/reopen og i PDF'ens læsbare overflow-noter |
+| Del 5, ca. 39:10–41:00 | Notes-side samt ekstern billedkonvertering og forberedelse af et symbol | Noter, symbol-upload og PNG/JPEG/WebP-billedbehandling findes allerede. Den eksterne Paint-filgemning er ikke en character-sheet-funktion. Kildens endelige placering af det nye symbol er ikke vist i de undersøgte billeder; web-upload/render/persistens/print afprøves selvstændigt |
+| Del 5, ca. 41:10–44:30 | Separate Sorcerer-, High Elf- og Cleric-dialoger; cantrips/spells ændres, next/previous og listefiltre er synlige | Eksisterende Class/Race/Feat-guide og kildeafgrænsede valg genbruges. Det er ikke fastslået, om alle dialogbilleder tilhører samme karakter. En kontrolleret webfixture med Sorcerer 3/Cleric 1 tester særskilte 2024-allowances; eksisterende High Elf-regression tester racevalget separat |
+| Del 5, ca. 44:40–47:40 | Efter Continue ses Acrobat lysnet med busy-indikator; ingen færdig spellsheet-side vises | Det er ikke et dokumenteret færdigt output. Den præcise årsag kan ikke udledes visuelt. Webtests af valgte spells, private save/reopen og print genbruges; source-menuer og færdigt Adobe-spelloutput kan ikke godkendes ud fra disse slutbilleder |
+
 Henvisningerne i tabellen er eksisterende testindgange for funktionerne, ikke et udsagn om at videoen viser alle deres grene. De tre rettelser har derudover de målrettede kontroller nedenfor.
 
 ## Regeludgaver skal give forskellige data
@@ -36,6 +51,7 @@ Optagelsen bruger bl.a. Life Domain ved Cleric level 1, ældre Aasimar-bonusser/
 - **Starting abilities:** 2014 racebonusser og 2024 background-bonusser forbliver adskilte. 2024 Aasimar får ikke den gamle races faste ability-/spellpakke fra videoen.
 - **Hermit:** 2024-backgroundets tilladte ability-valg og Healer Origin feat erstatter ikke 2014-versionens egne narrative/træningsvalg.
 - **Healer:** valgt PHB-version viser Action, `1d6 + 4 + målets maksimale Hit Dice`, per-target restbegrænsning og stabilisering til 1 HP. Valgt XPHB-version viser Battle Medic/Utilize, en kit use, målets Hit Die, brugerens PB og Healing Rerolls. Ingen af beskrivelserne udfører healing automatisk.
+- **Sorcerer/Cleric spells:** 2014 Sorcerer 3 viser fire kendte spells i optagelsen; 2024 bruger seks prepared spells ved det class level. En 2024 Cleric 1 har fire forberedte class-spells og endnu ingen domæne-grants. Testens samlede level 4 må ikke bruges som hver klasses level. High Elf-cantrip følger sit eget species/source-valg.
 - **Primary abilities:** de pinnede XPHB-klasser og EFA Artificer angiver egenskabsgrupperne; Fighter har alternativer, mens Monk/Paladin/Ranger har par. Anbefalingen er separat fra multiclass-minimum 13 og forhindrer ikke en startklasse med en lav score.
 
 Kun navne, niveauer, tal og egne korte instruktioner bruges i ændringerne. Healer-fakta er kontrolleret mod den lokale pinnede `feats.json`; primære egenskaber mod klassernes metadata i `scripts/.source-cache/5etools-v1/class`.
@@ -49,10 +65,12 @@ Kun navne, niveauer, tal og egne korte instruktioner bruges i ændringerne. Heal
 - `adobe-healer-actions-browser.cjs`: synlig Cleric/Wisdom-guide, klik/Enter, draft/Cancel, featets navn/beskrivelse/Action, private save/reopen, uændrede ressourcer, skjul/gendan, mobil/axe, faktisk PDF og afvist kontrol fra en gammel session.
 - `adobe-feat-reactions-browser.cjs`: de eksisterende Reaction-påmindelser, deres skjul/gendan, print og separate feat-ressourcer skal fortsat fungere efter den delte Action-menuændring.
 
+`character-play-rules.cjs`, `adobe-field-adapter.cjs` og `adobe-personal-measurements-browser.cjs` dækker desuden tekstlige kropsmål, numerisk bagudkompatibilitet, tomme værdier, lange historier, privat portræt/symbol, Standard-roundtrip, mobil/axe, faktiske PDF-billeder og uændrede ressourcer samt særskilte 2024 multiclass-allowances.
+
 Den eksisterende overflow-noteside bruges, hvis alle 12 Action-rækker indeholder spillertekst. Lange påmindelser følger den eksisterende PDF-notehenvisning frem for at blive mast ned i én papirrække. Ingen Firebase-regelændring eller datamigration er nødvendig; en ny privat liste husker skjulte feat-actions.
 
-## Reference som stadig mangler
+## Forløb som stadig ikke er demonstreret
 
-De synlige stikprøver demonstrerer ikke spellsheet-opsætning og dens fulde menuer, Metamagic, faktisk magic-item-attunement, companions/Wild Shape, Adventure Log, rest/recovery, alle side-/print-/reset-indstillinger eller alle avancerede kontekstmenuer. De funktioner har eksisterende kode/tests og åbne auditpunkter, men videoerne godkender dem ikke som samme reaktion i Acrobat.
+Alle fem filer er nu visuelt samplet, og de konkrete viste arbejdsgange er sammenholdt med kode og tests. Metamagic, faktisk magic-item-attunement, companions/Wild Shape, Adventure Log, rest/recovery, alle side-/print-/reset-indstillinger og alle avancerede kontekstmenuer bliver ikke gennemført i de undersøgte billeder. Spell-valg er vist, men det færdige Adobe-spelloutput mangler efter busy-forløbet. Det er ikke en påstand om, at disse webfunktioner mangler; deres eksisterende kode/tests og åbne source-auditpunkter skal vurderes hver for sig.
 
-For at afslutte den videobaserede sammenligning kræves resten af den nævnte optagelse eller nye demonstrationer af disse områder. Hvis der blev forklaret krav mundtligt uden en synlig handling, skal de leveres som tekst eller undertekster. Den samlede audit bevarer derfor sine delvise statusser og åbne menugrene.
+For at godkende samme synlige reaktion i de manglende områder er der stadig brug for deres konkrete source-forløb, især den færdige spellsheet-side og Metamagic-valgene. Mundtlige krav uden en synlig handling er ikke vurderet, da lyden ikke er transskriberet. Den samlede audit bevarer derfor sine delvise statusser og åbne menugrene. Der efterspørges ikke længere en generel rest af den første optagelse; alle fem uploadede dele er modtaget.

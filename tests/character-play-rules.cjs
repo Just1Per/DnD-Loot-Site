@@ -62,3 +62,11 @@ test('daily lifestyle guidance matches the original table without guessing custo
  for(const custom of ['',null,undefined,'Modest custom cost','Guild lodging','__proto__'])assert.equal(P.lifestyle(custom),null);
  const data=M.normalize({profile:{lifestyle:'  Modest  '},coins:{gp:42}}),before=JSON.stringify(data);assert.equal(P.lifestyle(data.profile.lifestyle).cost,'1 gp');assert.equal(JSON.stringify(data),before);assert.ok(Object.isFrozen(P.lifestyles));
 });
+
+test('body measurement text preserves Adobe units, fractions, custom notes and blank values through normalized persistence',()=>{
+ for(const edition of ['2014','2024'])for(const [height,weight]of [['200cm','60kg'],['1,75 m','130 lb'],['5 ft 11 in','Varies'],['Unknown',''],['',''],['<b>180cm</b>','~60 kg']]){
+  const d=M.normalize({build:{edition,classId:'cleric'},profile:{height,weight},hpCurrent:7,coins:{gp:42}}),before=JSON.stringify(d),r=M.normalize(JSON.parse(JSON.stringify(d)));assert.equal(r.profile.height,height);assert.equal(r.profile.weight,weight);assert.equal(JSON.stringify(d),before);assert.equal(r.hpCurrent,7);assert.equal(r.coins.gp,42);
+ }
+ for(const [input,expected]of [[181,181],['181',181],[' 181.5 ',181.5],[-5,0],[100001,100000],[null,0]]){assert.equal(P.normalizeProfile({height:input}).height,expected);assert.equal(P.normalizeProfile({weight:input}).weight,expected);}
+ assert.equal(P.normalizeProfile({height:'x'.repeat(121)}).height.length,120);
+});

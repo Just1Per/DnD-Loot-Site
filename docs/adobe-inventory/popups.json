@@ -244,6 +244,7 @@
         "adobe-ai-lookup-browser.cjs",
         "adobe-direct-preparation-browser.cjs",
         "adobe-native-spells-browser.cjs",
+        "adobe-personal-measurements-browser.cjs",
         "adobe-source-generator-browser.cjs",
         "rule-automation-browser.cjs",
         "site-palette-browser.cjs",
@@ -637,7 +638,8 @@
       "notes": "Egen billedvælger/upload; fælles image-budget og private data.",
       "testReferences": [
         "adobe-connected-sheet-browser.cjs",
-        "adobe-paper-icons-browser.cjs"
+        "adobe-paper-icons-browser.cjs",
+        "adobe-personal-measurements-browser.cjs"
       ]
     },
     {

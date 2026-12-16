@@ -117,3 +117,7 @@ test('metric paper weights convert at edit boundaries, including companions, and
  assert.equal(A.describe('Adventuring Gear Weight 1',c).value,'2,5');assert.equal(A.planEdit('Adventuring Gear Weight 1','3,5',c).value,'7');assert.equal(A.describe('Display.Weighttxt.LbKg1',c).value,'kg');assert.equal(c.inventory[0].weight,5);
  c.companion={equipment:{visible:true}};c.companionEquipment=[{id:'one',name:'Supplies',quantity:1,weight:5}];assert.equal(A.describe('Comp.eqp.Gear Weight 1',c).value,'2,5');assert.equal(A.planEdit('Comp.eqp.Gear Weight 1','3,5',c).value,'7');assert.throws(()=>A.planEdit('Comp.eqp.Gear Weight 1','not a weight',c));
 });
+
+test('body height and weight permit bounded unit-bearing text while age and derived carrying totals remain numeric',()=>{
+ const c=context();for(const [field,path,value]of [['Height','profile.height','1.75 m'],['Weight','profile.weight','60kg']]){assert.equal(A.describe(field,c).kind,'text');assert.equal(A.planEdit(field,value,c).path,path);assert.equal(A.planEdit(field,value,c).value,value);assert.equal(A.planEdit(field,'',c).value,'');assert.throws(()=>A.planEdit(field,'x'.repeat(121),c));}assert.equal(A.describe('Age',c).kind,'number');assert.throws(()=>A.planEdit('Weight Carried','60kg',c));
+});

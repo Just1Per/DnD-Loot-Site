@@ -2,7 +2,7 @@
   "format": 1,
   "scope": "Current function-family review, not a completion percentage or a full dynamic-menu branch audit.",
   "evidenceNote": "Implementation and regression paths are traceable evidence, not proof that tests were run by this generator. No source script is executed.",
-  "reviewedAgainst": "d6d1c30134cd0d326b7bc9e6dba799c5a26f28aa + feat/adobe-video-parity",
+  "reviewedAgainst": "628ed7ae1c7fa1c9575ab44e6fee0f63fafde176 + feat/adobe-video-details",
   "sources": [
     {
       "format": 1,
@@ -707,7 +707,8 @@
         "MakeNotesMenu_NotesOptions"
       ],
       "supported": [
-        "Writing-line settings, journal/continuations, add/hide/remove pages, retained content and restoration."
+        "Writing-line settings, journal/continuations, add/hide/remove pages, retained content and restoration.",
+        "Video-checked personal-information workflow: bounded descriptive height/body-weight text with units and deliberate blanks, retained legacy numeric cm/kg values, independent portrait/symbol, long narrative fields and complete printed overflow. No mechanical size or carrying changes."
       ],
       "remaining": [
         "Remaining original layout/reset variants; deleting a page deliberately preserves character data as requested."
@@ -715,12 +716,19 @@
       "implementation": [
         "js/modules/character-adobe-pages.js",
         "js/modules/character-adobe-stack-ui.js",
-        "js/modules/character-adobe-view.js"
+        "js/modules/character-adobe-view.js",
+        "js/modules/character-play-rules.js",
+        "js/modules/character-play-ui.js",
+        "js/modules/character-adobe-fields.js",
+        "js/modules/character-sheet-print.js"
       ],
       "tests": [
         "tests/adobe-page-deletion-browser.cjs",
         "tests/adobe-page-layout-browser.cjs",
-        "tests/adobe-notes-options-browser.cjs"
+        "tests/adobe-notes-options-browser.cjs",
+        "tests/character-play-rules.cjs",
+        "tests/adobe-field-adapter.cjs",
+        "tests/adobe-personal-measurements-browser.cjs"
       ],
       "sourceOccurrences": [
         {
@@ -762,7 +770,8 @@
         "tests/adobe-native-spells-browser.cjs",
         "tests/adobe-spell-sources-browser.cjs",
         "tests/adobe-additional-spells-browser.cjs",
-        "tests/adobe-spell-list-browser.cjs"
+        "tests/adobe-spell-list-browser.cjs",
+        "tests/adobe-personal-measurements-browser.cjs"
       ],
       "sourceOccurrences": [
         {
