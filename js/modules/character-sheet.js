@@ -157,7 +157,7 @@ function sheetField(label, path, type = 'text', options = {}) {
     const record=v=>path==='build.edition'?{edition:v}:path==='build.race'?{edition:CharacterRules.races[v]?.edition||'2014'}:path==='build.background'?{edition:CharacterRules.modern.backgrounds[v]?'2024':'2014'}:null;
     options={...options,values:options.values.filter(([v])=>!v||CampaignRules.allowed(record(v)))};
   }
-  const name = sheetEscape(path), attrs = `name="${ name }" ${ options.min !== undefined ? `min="${ options.min }"` : '' } ${ options.max !== undefined ? `max="${ options.max }"` : '' }`;
+  const name = sheetEscape(path), attrs = `name="${ name }" ${ options.min !== undefined ? `min="${ options.min }"` : '' } ${ options.max !== undefined ? `max="${ options.max }"` : '' } ${ options.maxLength !== undefined ? `maxlength="${ options.maxLength }"` : '' }`;
   const input = type === 'textarea' ? `<textarea ${ attrs } rows="${ options.rows || 3 }"></textarea>` : type === 'select' ? `<select ${ attrs }>${ options.values.map(([v, l]) => `<option value="${ sheetEscape(v) }">${ sheetEscape(l) }</option>`).join('') }</select>` : `<input ${ attrs } type="${ type }" ${ type === 'number' ? 'step="1"' : '' }>`;
   return `<label class="sheet-field ${ type === 'checkbox' ? 'sheet-check' : '' }"><span>${ sheetEscape(label) }</span>${ input }</label>`;
 }

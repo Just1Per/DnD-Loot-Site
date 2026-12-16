@@ -45,8 +45,8 @@ var SiteHelpData=(()=>{
   'profile.gender':'Records how your character identifies. It is a personal Story detail and does not change calculated abilities.',
   'profile.age':'Records your character’s age in years. It is included in the Story profile.',
   'profile.size':'Records your Story profile size. Check your selected species and creature rules when size affects play.',
-  'profile.height':'Records height in centimetres for the Story profile.',
-  'profile.weight':'Records body weight in kilograms for the Story profile; inventory weight is tracked separately.',
+  'profile.height':'Records descriptive height. A plain number means centimetres; you can also enter units or custom text, such as 1.8 m or 6 ft. This does not change mechanical creature size.',
+  'profile.weight':'Records descriptive body weight. A plain number means kilograms; you can also enter units or custom text, such as 165 lb or Varies. Inventory weight is tracked separately.',
   'profile.hair':'Describe hair colour, style or distinguishing details.',
   'profile.eyes':'Describe eye colour or distinguishing details.',
   'profile.skin':'Describe skin colour or distinguishing details.'
