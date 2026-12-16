@@ -474,7 +474,9 @@
         {
           "page": "page-1",
           "field": "Speed encumbered",
-          "hidden": false
+          "hidden": false,
+          "readOnly": true,
+          "disabled": false
         }
       ]
     },
@@ -498,7 +500,9 @@
         {
           "page": "page-1",
           "field": "Speed encumbered",
-          "hidden": false
+          "hidden": false,
+          "readOnly": true,
+          "disabled": false
         }
       ]
     },
@@ -522,7 +526,9 @@
         {
           "page": "page-1",
           "field": "Speed encumbered",
-          "hidden": false
+          "hidden": false,
+          "readOnly": true,
+          "disabled": false
         }
       ]
     }
@@ -1593,5 +1599,14 @@
     "Chromium and mobile emulation; physical devices, Safari and Firefox not verified.",
     "Paper Fit-width readability/touch targets are not certified by popup/axe passes.",
     "A mapped/rendered control or passing scenario does not certify every dynamic source branch."
-  ]
+  ],
+  "publicSpeedField": {
+    "presentation": "public-default-all-sheets",
+    "field": "Speed encumbered",
+    "visible": true,
+    "disabled": false,
+    "state": "pending",
+    "title": "Speed encumbered — This PDF field is still being connected.",
+    "errors": []
+  }
 }
