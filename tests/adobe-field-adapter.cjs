@@ -107,3 +107,13 @@ test('Speed is a bounded sheet-text override; blank and the automatic value rest
  assert.equal(A.planEdit('Speed','',c).value,'');assert.equal(A.planEdit('Speed','20 ft',c).value,'');
  assert.throws(()=>A.planEdit('Speed','x'.repeat(81),c));delete c.data.adobe.movementText;c.derived.effects.speed=30;assert.equal(JSON.stringify(c.data),before);
 });
+
+test('encumbered speed is an automatic reference with a bounded override, independent of actual movement',()=>{
+ const c=context(),before=JSON.stringify(c.data);const edit=A.planEdit('Speed encumbered','20 ft / climb 10 ft',c);
+ assert.equal(edit.path,'adobe.encumberedMovementText');assert.equal(edit.value,'20 ft / climb 10 ft');assert.equal(A.describe('Speed encumbered',c).state,'editable');assert.equal(JSON.stringify(c.data),before);assert.throws(()=>A.planEdit('Speed encumbered','x'.repeat(81),c));assert.equal(A.planEdit('Speed encumbered','',c).value,'');assert.equal(A.describe('Speed encumbered',c).value,'20 ft');assert.equal(A.planEdit('Speed encumbered','20 ft',c).value,'');
+});
+test('metric paper weights convert at edit boundaries, including companions, and retain canonical engine weights',()=>{
+ const c=context();c.data.adobe.paperWeight={unit:'metric',decimal:'comma'};c.inventory=[{key:'g:one',id:'one',name:'Supplies',quantity:1,weight:5}];
+ assert.equal(A.describe('Adventuring Gear Weight 1',c).value,'2,5');assert.equal(A.planEdit('Adventuring Gear Weight 1','3,5',c).value,'7');assert.equal(A.describe('Display.Weighttxt.LbKg1',c).value,'kg');assert.equal(c.inventory[0].weight,5);
+ c.companion={equipment:{visible:true}};c.companionEquipment=[{id:'one',name:'Supplies',quantity:1,weight:5}];assert.equal(A.describe('Comp.eqp.Gear Weight 1',c).value,'2,5');assert.equal(A.planEdit('Comp.eqp.Gear Weight 1','3,5',c).value,'7');assert.throws(()=>A.planEdit('Comp.eqp.Gear Weight 1','not a weight',c));
+});

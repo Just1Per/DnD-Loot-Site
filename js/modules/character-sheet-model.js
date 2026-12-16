@@ -475,6 +475,7 @@ var CharacterSheetModel = (() => {
       result.paperWeight=PaperWeight.calculate(data.adobe?.paperWeight||data.rulesChoices?.grants?.__adobe?.data?.paperWeight,Fields.collect(data,result));result.weight=result.paperWeight.weight;
     }
     if(invocationEffects.swimEqualWalk)effects.swim=Math.max(effects.swim||0,effects.speed||0);
+    result.encumberedMovement=Carry.movement(data,{limits:{...result.carrying,mode:'basic'},weight:{total:0,unknown:0},scores,effects,gear:result.gear,magicItems,encumberedReference:true});
     result.movement=Carry.movement(data,{limits:result.carrying,weight:result.weight,scores,effects,gear:result.gear,magicItems});
     Object.assign(effects,result.movement.speeds);
     if(Override)Override.dice({...d,adobe:data.adobe||data.rulesChoices?.grants?.__adobe?.data||{}},result);

@@ -38,3 +38,20 @@ test('CalcWeightSubtotal blank/zero/decimal amounts agree across all source colu
 test('automatically mirrored attuned rows do not add a second contribution to equipment column weight',()=>{
  const W=require('../js/modules/character-paper-weight');assert.deepEqual(W.columnWeight([{name:'Physical',quantity:1,weight:2},{name:'Attuned reference',quantity:'',weight:2,automaticAttunement:true}]),{gear:2,unknown:0});
 });
+
+test('original D&D metric and decimal preferences convert display and input without changing stored load',()=>{
+ const raw={unit:'metric',decimal:'comma',mode:'adobe',sections:['cArm'],overrides:{armor:65}},before=JSON.stringify(raw);
+ assert.equal(W.format(raw,65),'32,5');assert.equal(W.input(raw,'32,5'),'65');assert.equal(W.unit(raw),'kg');assert.equal(W.range(raw,50,100),'26 – 50 kg');
+ assert.equal(W.calculate(raw,{groups:{cArm:[{key:'armor',quantity:1,weight:10}]}}).weight.total,65);
+ assert.equal(JSON.stringify(raw),before);assert.equal(W.format({...raw,unit:'imperial'},65),'65');assert.equal(W.edit(raw,'unit','', 'imperial').overrides.armor,65);
+ assert.equal(W.input(raw,''),'');for(const value of ['2+2','-1','Infinity','NaN','500001'])assert.throws(()=>W.input(raw,value));
+ assert.throws(()=>W.edit(raw,'unit','','invalid'));assert.throws(()=>W.edit(raw,'decimal','','invalid'));assert.equal(W.normalize({unit:'invalid',decimal:'invalid'}).unit,'imperial');
+ for(const value of [0,.02,.1,1,65,1234.125,1000000])assert.equal(Number(W.input(raw,W.format(raw,value))),value);
+});
+
+test('original source coin rounding follows the selected display unit while physical Inventory weight stays exact',()=>{
+ for(const coins of [5,15,53,99,100]){
+  const physical={gear:0,coins:coins/50,total:coins/50,unknown:0};
+  for(const unit of ['imperial','metric']){const raw={mode:'adobe',unit,sections:['cCoi']},r=W.calculate(raw,{coins:{gp:coins},inventoryWeight:physical}),f=unit==='metric'?.5:1;assert.equal(Number(W.format(raw,r.weight.total)),Math.floor(coins/50*f*10+1e-9)/10);assert.equal(r.inventory,physical);assert.equal(W.calculate({...raw,mode:'inventory'},{coins:{gp:coins},inventoryWeight:physical}).weight,physical);}
+ }
+});

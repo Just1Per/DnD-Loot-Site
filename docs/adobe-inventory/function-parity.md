@@ -27,15 +27,15 @@ The populated original is version 12.999. The web paper geometry uses 13.0.4. Th
 | 1 | [Limited features and rest recovery](#resources) | partial | Computed/custom item resource pools and remaining source recovery/menu branches. |
 | 1 | [Ammunition and Reload](#ammunition) | partial | Finish source-branch review; inventory and tracker quantities remain explicit separate controls. |
 | 2 | [Feat selection and copied sheet text](#feats) | partial | Remaining original feat-row/menu variants and conditional effects. Re-evaluating ability prerequisites after custom or magical score changes remains a rule-automation review; use the existing feat prerequisite controls for table-agreed exceptions. |
-| 2 | [Equipment, packs, gear, tools and row menus](#inventory) | partial | Metric/imperial settings, further free-text/synonym/nonnumeric recognition and remaining companion row/footer commands. Full volume/compartment allocation and remaining item/base-gear variants. |
-| 2 | [Carried weight and section switches](#weight) | partial | Remaining original unit options and class/form-specific carrying inheritance. |
+| 2 | [Equipment, packs, gear, tools and row menus](#inventory) | partial | Further free-text/synonym/nonnumeric recognition and remaining companion row/footer commands. Full volume/compartment allocation and remaining item/base-gear variants. |
+| 2 | [Carried weight and section switches](#weight) | partial | Global distance/height unit controls, remaining class/form-specific carrying inheritance and dynamic source branches. |
 | 2 | [Magic items, variants and attunement](#magic-items) | partial | Optional per-item attunement-checkbox visibility, remaining base-gear variants and conditional powers. |
 | 3 | [Notes and page lifecycle](#notes-pages) | partial | Remaining original layout/reset variants; deleting a page deliberately preserves character data as requested. |
 | 4 | [Spell generation, row presentation and preparation](#spells) | partial | Remaining source-specific race/feat picker layouts, slot/icon menus and original row variants. |
 | 4 | [Spell glossary menus](#spell-glossary) | needs-review | Original interactive glossary menu branches need individual review. |
 | 5 | [Companions and creature menus](#companions) | partial | Class/level-specific companion scaling and item bonuses; remaining original copy/layout/menu branches. |
 | 5 | [Wild Shape](#wild-shape) | partial | Remaining original hit-die metadata and further conditional source menus. |
-| 6 | [Adventure Log pages and entries](#adventure-log) | partial | Controlled character XP/coin/item transfer and original date/page options. |
+| 6 | [Adventure Log pages and entries](#adventure-log) | partial | Remaining source page/reset/date variants and dynamic menu branches. Generation is character-to-log; automatic log-to-character awards are not established source behavior. |
 | 6 | [Header, faction and Adventure League icons](#icons) | partial | PDF import/conversion and remaining source reset variants. |
 | 7 | [Global toolbar, source/automation/reset settings](#global-settings) | needs-review | Enumerate remaining global toolbar and dynamic source/automation/layout/reset branches individually. A routed button alone does not demonstrate parity with all its source-menu options. |
 
@@ -236,14 +236,15 @@ Regressions: [adobe-native-feats-browser.cjs](../../tests/adobe-native-feats-bro
 
 - Delivered: Packs, 106 gear and 37 tool catalogue entries; background equipment, row/column/page commands and quantity combining.
 - Delivered: Owned containers show carrier/path and explicit placement previews; companion equipment has its own 17-row table.
-- Open: Metric/imperial settings, further free-text/synonym/nonnumeric recognition and remaining companion row/footer commands.
+- Delivered: Paper weight columns, companion equipment and totals support original D&D metric (0.5 kg/lb) and dot/comma display; edits convert to canonical pounds without changing physical stock.
+- Open: Further free-text/synonym/nonnumeric recognition and remaining companion row/footer commands.
 - Open: Full volume/compartment allocation and remaining item/base-gear variants.
 
 Original button callbacks: `InventoryLineOptions`, `MakeInventoryLineMenu`, `InventoryOptions`, `MakeInventoryMenu`.
 
 Implementation: [character-paper-gear-ui.js](../../js/modules/character-paper-gear-ui.js), [character-paper-inventory.js](../../js/modules/character-paper-inventory.js), [character-item-containers-ui.js](../../js/modules/character-item-containers-ui.js), [character-companion-equipment-ui.js](../../js/modules/character-companion-equipment-ui.js).
 
-Regressions: [adobe-gear-catalog-browser.cjs](../../tests/adobe-gear-catalog-browser.cjs), [adobe-gear-page-transfers-browser.cjs](../../tests/adobe-gear-page-transfers-browser.cjs), [adobe-gear-combining-browser.cjs](../../tests/adobe-gear-combining-browser.cjs), [adobe-companion-equipment-browser.cjs](../../tests/adobe-companion-equipment-browser.cjs).
+Regressions: [adobe-gear-catalog-browser.cjs](../../tests/adobe-gear-catalog-browser.cjs), [adobe-gear-page-transfers-browser.cjs](../../tests/adobe-gear-page-transfers-browser.cjs), [adobe-gear-combining-browser.cjs](../../tests/adobe-gear-combining-browser.cjs), [adobe-companion-equipment-browser.cjs](../../tests/adobe-companion-equipment-browser.cjs), [adobe-parity-fixes-browser.cjs](../../tests/adobe-parity-fixes-browser.cjs).
 
 <a id="weight"></a>
 
@@ -252,13 +253,14 @@ Regressions: [adobe-gear-catalog-browser.cjs](../../tests/adobe-gear-catalog-bro
 **Status:** partial.
 
 - Delivered: Twelve section weight flags, per-column subtotals, coin choice, empty quantity as one, carrying/encumbrance and supported movement consequences.
-- Open: Remaining original unit options and class/form-specific carrying inheritance.
+- Delivered: Original encumbered-speed reference updates through the shared movement engine, including supported armor exceptions and conditions; a bounded text override clears back to automatic. Actual carried-load movement remains separate. Weight settings provide transactional imperial/metric and dot/comma display, preserving canonical load and source overrides.
+- Open: Global distance/height unit controls, remaining class/form-specific carrying inheritance and dynamic source branches.
 
 Original button callbacks: `WeightToCalc_Button`.
 
 Implementation: [character-carrying.js](../../js/modules/character-carrying.js), [character-paper-weight.js](../../js/modules/character-paper-weight.js).
 
-Regressions: [adobe-weight-settings-browser.cjs](../../tests/adobe-weight-settings-browser.cjs), [adobe-weight-subtotals-browser.cjs](../../tests/adobe-weight-subtotals-browser.cjs).
+Regressions: [adobe-weight-settings-browser.cjs](../../tests/adobe-weight-settings-browser.cjs), [adobe-weight-subtotals-browser.cjs](../../tests/adobe-weight-subtotals-browser.cjs), [adobe-parity-fixes-browser.cjs](../../tests/adobe-parity-fixes-browser.cjs).
 
 <a id="magic-items"></a>
 
@@ -357,13 +359,14 @@ Regressions: [adobe-wild-shape-browser.cjs](../../tests/adobe-wild-shape-browser
 **Status:** partial.
 
 - Delivered: Six-entry pages, 120-entry bound, row operations, signed exact-cents balances and carry-forward arithmetic.
-- Open: Controlled character XP/coin/item transfer and original date/page options.
+- Delivered: Generate-from-character previews current XP, all wallet denominations, renown and owned magic-item deltas against opening balances, copies preceding adventure/DM/session and dates the new entry. Cancel/stale guards protect data; no rewards are awarded. Six date formats affect new generated records.
+- Open: Remaining source page/reset/date variants and dynamic menu branches. Generation is character-to-log; automatic log-to-character awards are not established source behavior.
 
 Original button callbacks: `MakeAdvLogLineMenu_AdvLogLineOptions`, `MakeAdvLogMenu_AdvLogOptions`.
 
 Implementation: [character-adventure-log.js](../../js/modules/character-adventure-log.js), [character-paper-log-ui.js](../../js/modules/character-paper-log-ui.js).
 
-Regressions: [adobe-adventure-log-browser.cjs](../../tests/adobe-adventure-log-browser.cjs), [adobe-log-operations-browser.cjs](../../tests/adobe-log-operations-browser.cjs), [adobe-log-menus-browser.cjs](../../tests/adobe-log-menus-browser.cjs).
+Regressions: [adobe-adventure-log-browser.cjs](../../tests/adobe-adventure-log-browser.cjs), [adobe-log-operations-browser.cjs](../../tests/adobe-log-operations-browser.cjs), [adobe-log-menus-browser.cjs](../../tests/adobe-log-menus-browser.cjs), [adobe-parity-fixes-browser.cjs](../../tests/adobe-parity-fixes-browser.cjs).
 
 <a id="icons"></a>
 

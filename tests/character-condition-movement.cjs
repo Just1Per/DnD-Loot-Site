@@ -27,3 +27,9 @@ test('legacy halving rounds down whole feet without rounding unrelated custom sp
 test('changing edition reinterprets the same saved condition without deleting it',()=>{
  const d=make('2014','Exhaustion 2');assert.equal(M.derive(d,5).effects.speed,15);d.build.edition='2024';assert.equal(M.derive(d,5).effects.speed,20);assert.equal(d.conditions,'Exhaustion 2');
 });
+
+test('original encumbered reference tracks source speed, conditions and dwarf/boots exceptions independently of actual carried weight',()=>{
+ const human=make('2014',''),r=M.derive(human,5);assert.equal(r.encumberedMovement.speed,20);assert.equal(r.effects.speed,30);human.conditions='Exhaustion 2';assert.equal(M.derive(human,5).encumberedMovement.speed,10);human.conditions='';human.build.edition='2024';human.build.race='human-2024';assert.equal(M.derive(human,5).encumberedMovement.speed,20);human.conditions='Exhaustion 2';assert.equal(M.derive(human,5).encumberedMovement.speed,10);
+ const dwarf=make('2014','');dwarf.build.race='hill-dwarf';assert.equal(M.derive(dwarf,5).encumberedMovement.speed,M.derive(dwarf,5).movement.baseSpeed);
+ const C=require('../js/modules/character-carrying'),ctx={limits:{mode:'basic',enabled:true,capacity:150},effects:{speed:30,swim:30},magicItems:{active:[{magicActive:true,item:{name:'Boots'},meta:{rule:{speed:{ignoreArmorAndEncumbrance:true}}}}]},encumberedReference:true};assert.equal(C.movement(make('2024',''),ctx).speed,30);assert.equal(C.movement(make('2024','Grappled'),ctx).speed,0);
+});

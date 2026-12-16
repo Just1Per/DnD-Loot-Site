@@ -562,10 +562,11 @@
       ],
       "supported": [
         "Packs, 106 gear and 37 tool catalogue entries; background equipment, row/column/page commands and quantity combining.",
-        "Owned containers show carrier/path and explicit placement previews; companion equipment has its own 17-row table."
+        "Owned containers show carrier/path and explicit placement previews; companion equipment has its own 17-row table.",
+        "Paper weight columns, companion equipment and totals support original D&D metric (0.5 kg/lb) and dot/comma display; edits convert to canonical pounds without changing physical stock."
       ],
       "remaining": [
-        "Metric/imperial settings, further free-text/synonym/nonnumeric recognition and remaining companion row/footer commands.",
+        "Further free-text/synonym/nonnumeric recognition and remaining companion row/footer commands.",
         "Full volume/compartment allocation and remaining item/base-gear variants."
       ],
       "implementation": [
@@ -578,7 +579,8 @@
         "tests/adobe-gear-catalog-browser.cjs",
         "tests/adobe-gear-page-transfers-browser.cjs",
         "tests/adobe-gear-combining-browser.cjs",
-        "tests/adobe-companion-equipment-browser.cjs"
+        "tests/adobe-companion-equipment-browser.cjs",
+        "tests/adobe-parity-fixes-browser.cjs"
       ],
       "sourceOccurrences": [
         {
@@ -610,10 +612,11 @@
         "WeightToCalc_Button"
       ],
       "supported": [
-        "Twelve section weight flags, per-column subtotals, coin choice, empty quantity as one, carrying/encumbrance and supported movement consequences."
+        "Twelve section weight flags, per-column subtotals, coin choice, empty quantity as one, carrying/encumbrance and supported movement consequences.",
+        "Original encumbered-speed reference updates through the shared movement engine, including supported armor exceptions and conditions; a bounded text override clears back to automatic. Actual carried-load movement remains separate. Weight settings provide transactional imperial/metric and dot/comma display, preserving canonical load and source overrides."
       ],
       "remaining": [
-        "Remaining original unit options and class/form-specific carrying inheritance."
+        "Global distance/height unit controls, remaining class/form-specific carrying inheritance and dynamic source branches."
       ],
       "implementation": [
         "js/modules/character-carrying.js",
@@ -621,7 +624,8 @@
       ],
       "tests": [
         "tests/adobe-weight-settings-browser.cjs",
-        "tests/adobe-weight-subtotals-browser.cjs"
+        "tests/adobe-weight-subtotals-browser.cjs",
+        "tests/adobe-parity-fixes-browser.cjs"
       ],
       "sourceOccurrences": [
         {
@@ -893,10 +897,11 @@
         "MakeAdvLogMenu_AdvLogOptions"
       ],
       "supported": [
-        "Six-entry pages, 120-entry bound, row operations, signed exact-cents balances and carry-forward arithmetic."
+        "Six-entry pages, 120-entry bound, row operations, signed exact-cents balances and carry-forward arithmetic.",
+        "Generate-from-character previews current XP, all wallet denominations, renown and owned magic-item deltas against opening balances, copies preceding adventure/DM/session and dates the new entry. Cancel/stale guards protect data; no rewards are awarded. Six date formats affect new generated records."
       ],
       "remaining": [
-        "Controlled character XP/coin/item transfer and original date/page options."
+        "Remaining source page/reset/date variants and dynamic menu branches. Generation is character-to-log; automatic log-to-character awards are not established source behavior."
       ],
       "implementation": [
         "js/modules/character-adventure-log.js",
@@ -905,7 +910,8 @@
       "tests": [
         "tests/adobe-adventure-log-browser.cjs",
         "tests/adobe-log-operations-browser.cjs",
-        "tests/adobe-log-menus-browser.cjs"
+        "tests/adobe-log-menus-browser.cjs",
+        "tests/adobe-parity-fixes-browser.cjs"
       ],
       "sourceOccurrences": [
         {

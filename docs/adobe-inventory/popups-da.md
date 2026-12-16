@@ -137,7 +137,7 @@ sharedCommand klikker stadig på kontroller i #characterSheetForm (bl.a. spell p
 | equipment | [character-paper-gear-ui.js:62](../../js/modules/character-paper-gear-ui.js#L62) |
 | story | [character-paper-icons-ui.js:23](../../js/modules/character-paper-icons-ui.js#L23) |
 | paperInventory | [character-paper-inventory-ui.js:49](../../js/modules/character-paper-inventory-ui.js#L49) |
-| notes | [character-paper-log-ui.js:14](../../js/modules/character-paper-log-ui.js#L14) |
+| notes | [character-paper-log-ui.js:15](../../js/modules/character-paper-log-ui.js#L15) |
 | paperInventory | [character-paper-magic-ui.js:58](../../js/modules/character-paper-magic-ui.js#L58) |
 | equipment | [character-paper-magic-ui.js:60](../../js/modules/character-paper-magic-ui.js#L60) |
 | resources | [character-paper-resource-ui.js:11](../../js/modules/character-paper-resource-ui.js#L11) |
