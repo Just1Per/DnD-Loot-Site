@@ -2,7 +2,7 @@
 
 Genereret med `node scripts/audit-adobe-popups.cjs`. Dette er en statisk kortlægning, ikke et løfte om fuld funktionel paritet. Gentagne IDs er samme popup-familie. Testreferencer betyder, at testen nævner id’et; de er ikke i sig selv et bestået testresultat.
 
-Der er 48 registrerede popup-familier og 30 editor-routes.
+Der er 49 registrerede popup-familier og 30 editor-routes.
 
 ## Popup-familier
 
@@ -27,21 +27,21 @@ Der er 48 registrerede popup-familier og 30 editor-routes.
 | adobePagesDialog | adobe-dialog | Manage pages / Add pages | Valg af spell-, companion-, notes- og andre sider. | [character-adobe-stack-ui.js:109](../../js/modules/character-adobe-stack-ui.js#L109) |
 | adobePaperZoomMenu | adobe-menu | Forstørrelsesglas på arket | Bruger fortsat intern #adobeZoom-selector; den skjulte kontrol skal bevares indtil afkobling. | [character-adobe-stack-ui.js:165](../../js/modules/character-adobe-stack-ui.js#L165) |
 | adobePageActionsMenu | adobe-menu | Page options ved zoom/print → Hide this page / Manage pages | Skjuler en bestemt side uden at slette data; genopretning via Undo eller sideoversigten. | [character-adobe-stack-ui.js:166](../../js/modules/character-adobe-stack-ui.js#L166) |
-| adobeSpecialFeaturesMenu | adobe-menu | Show extra features | Blander native routes og shared bridges; se routetabel. | [character-adobe-view.js:159](../../js/modules/character-adobe-view.js#L159) |
-| adobeSharedEditor | moves-standard-body | Alle aktive bridge-routes i routetabellen | Flytter hele .sheet-body og #sheetSave; skjuler andre sektioner og gendanner dem ved lukning. | [character-adobe-view.js:226](../../js/modules/character-adobe-view.js#L226) |
-| adobeNotesOptions | adobe-dialog | Notes.Options | Linjer/fortsættelse er egne controls; Open journal åbner notes-bridge. | [character-adobe-view.js:335](../../js/modules/character-adobe-view.js#L335) |
-| sheetFeatInformation | shared-dialog | Feat information fra native featvalg | Selvstændig læsning, men modulet indeholder også katalog/resource-renderere. | [character-catalog-ui.js:101](../../js/modules/character-catalog-ui.js#L101) |
+| adobeSpecialFeaturesMenu | adobe-menu | Show extra features | Blander native routes og shared bridges; se routetabel. | [character-adobe-view.js:160](../../js/modules/character-adobe-view.js#L160) |
+| adobeSharedEditor | moves-standard-body | Alle aktive bridge-routes i routetabellen | Flytter hele .sheet-body og #sheetSave; skjuler andre sektioner og gendanner dem ved lukning. | [character-adobe-view.js:232](../../js/modules/character-adobe-view.js#L232) |
+| adobeNotesOptions | adobe-dialog | Notes.Options | Linjer/fortsættelse er egne controls; Open journal åbner notes-bridge. | [character-adobe-view.js:341](../../js/modules/character-adobe-view.js#L341) |
+| sheetFeatInformation | shared-dialog | Feat information fra native featvalg | Selvstændig læsning, men modulet indeholder også katalog/resource-renderere. | [character-catalog-ui.js:102](../../js/modules/character-catalog-ui.js#L102) |
 | adobeCompanionEquipmentDialog | adobe-dialog | Companion equipment arrows, transfer destination og companion-card controls | Native carrier/row editor; delt private inventory og carrying-engine. | [character-companion-equipment-ui.js:15](../../js/modules/character-companion-equipment-ui.js#L15) |
 | sheetCompanionHPOptions | shared-dialog | Companion Set Max HP | Egen dialog; afhænger af companion state, ikke en flyttet popup-body. | [character-companion-hp-ui.js:13](../../js/modules/character-companion-hp-ui.js#L13) |
 | adobeHitPointMenu | adobe-menu | Set Max HP | Native flyout → sheetHitPointOptions og fælles HP-apply. | [character-hit-point-ui.js:25](../../js/modules/character-hit-point-ui.js#L25) |
-| sheetHitPointOptions | shared-dialog | Set Max HP → avanceret/manual og hp-route | To visninger af samme dialog-id; automatisk/manual/one-shot. | [character-hit-point-ui.js:34](../../js/modules/character-hit-point-ui.js#L34) |
+| sheetHitPointOptions | shared-dialog | Set Max HP → avanceret/manual og hp-route | To visninger af samme dialog-id; automatisk/manual/one-shot. | [character-hit-point-ui.js:35](../../js/modules/character-hit-point-ui.js#L35) |
 | sheetPersonalGearEditor | shared-dialog | Owned item information → Edit eller inventory-bridge | Selvstændig editor, men gemning opdaterer de fælles inventory-controls. | [character-inventory-ui.js:35](../../js/modules/character-inventory-ui.js#L35) |
 | sheetInventoryItemInformation | shared-dialog | Magic/gear information og item links | Kan åbne Edit item og ændre backpack/remove via fælles handlers. | [character-inventory-ui.js:67](../../js/modules/character-inventory-ui.js#L67) |
 | adobeItemContainerDialog | adobe-dialog | Containers ved equipment/companion heading, Special features, item information og equipment row | Native overview, carrier/path/capacity og explicit placement preview; bevar fælles stock, private Adobe-envelope, carrying og companion-transfer helpers. | [character-item-containers-ui.js:18](../../js/modules/character-item-containers-ui.js#L18) |
 | sheetItemResourceRecovery | shared-dialog | Dawn/item resource recovery | Åbnes fra resource-bridge; modulet renderer #sheetItemResources. | [character-item-resource-ui.js:53](../../js/modules/character-item-resource-ui.js#L53) |
 | sheetModifierDialog | shared-dialog | Bonusfelter, Ctrl/Meta/Shift-click, Modifiers | Egen form; afhænger af shared modifier-render/update hooks. | [character-modifier-ui.js:26](../../js/modules/character-modifier-ui.js#L26) |
 | sheetSkillOptions | shared-dialog | SkillsClick | Egen popup til rækkefølge/training; åbner native skills-editor. | [character-modifier-ui.js:47](../../js/modules/character-modifier-ui.js#L47) |
-| sheetPaperAttackMenu | shared-dialog | Attack arrows eller attack picker → row options | Rækkefølge/clear/insert; kan åbne Combat-bridge. | [character-named-equipment-ui.js:75](../../js/modules/character-named-equipment-ui.js#L75) |
+| sheetPaperAttackMenu | shared-dialog | Attack arrows eller attack picker → row options | Rækkefølge/clear/insert; kan åbne Combat-bridge. | [character-named-equipment-ui.js:76](../../js/modules/character-named-equipment-ui.js#L76) |
 | sheetSpellInformation | shared-dialog | Spell information fra native spellvalg og ark | Selvstændig læsedialog; må ikke slettes sammen med Overview-modulet. | [character-overview-ui.js:143](../../js/modules/character-overview-ui.js#L143) |
 | sheetHitDiceRecovery | shared-dialog | Hit Dice-controls fra Actions/ammunition | Preview og forbrug af Hit Dice; fælles form/session. | [character-paper-combat-ui.js:38](../../js/modules/character-paper-combat-ui.js#L38) |
 | sheetPaperActionMenu | shared-dialog | Action/Bonus Action/Reaction-arrows | Egen row-menu; edit kan åbne paperCombat-bridge. | [character-paper-combat-ui.js:48](../../js/modules/character-paper-combat-ui.js#L48) |
@@ -54,6 +54,7 @@ Der er 48 registrerede popup-familier og 30 editor-routes.
 | adobeWeightDialog | adobe-dialog | Weight Carried-knappen eller weight-route | Native draft; gammel editorTargets selector er skygget af native route. | [character-paper-weight-ui.js:10](../../js/modules/character-paper-weight-ui.js#L10) |
 | personalFeatDialog | adobe-dialog | Native Feats → Create/Edit personal feat | Egen draft og delete-confirmation; private save/data. | [character-personal-feat-ui.js:8](../../js/modules/character-personal-feat-ui.js#L8) |
 | sheetRestRecovery | shared-dialog | Heal/Comp.Heal og shared rest-controls | Selvstændigt HP/Hit Dice-preview; ikke en komplet reset af alle feature pools. | [character-rest-recovery-ui.js:8](../../js/modules/character-rest-recovery-ui.js#L8) |
+| adobeSettingsDialog | adobe-dialog | Sheet settings eller Special features → Sheet settings | Eget Source Material-/Auto Manual-draft og bekræftet nulstilling; normal privat Save. | [character-sheet-settings-ui.js:23](../../js/modules/character-sheet-settings-ui.js#L23) |
 | sheetPrintDialog | standard-only | Standard print fallback | Adobe print interceptes og bruger printConnected/preparePrint; behold fælles print-hooks under udfasning. | [character-sheet.js:659](../../js/modules/character-sheet.js#L659) |
 | sheetSpellGenerator | nested-standard-dialog | Spell Slots/shared spell-controls → Generate | Legacy generator kan nås inde i spellSlots-bridge; native Choose spells erstatter ikke alle nested controls. | [character-spellcasting-ui.js:61](../../js/modules/character-spellcasting-ui.js#L61) |
 
@@ -115,25 +116,25 @@ sharedCommand klikker stadig på kontroller i #characterSheetForm (bl.a. spell p
 
 | Kald | Kode |
 | --- | --- |
-| row.descriptor.command | [character-adobe-view.js:114](../../js/modules/character-adobe-view.js#L114) |
-| id | [character-adobe-view.js:158](../../js/modules/character-adobe-view.js#L158) |
-| notes | [character-adobe-view.js:188](../../js/modules/character-adobe-view.js#L188) |
-| companion | [character-adobe-view.js:188](../../js/modules/character-adobe-view.js#L188) |
-| companion | [character-adobe-view.js:188](../../js/modules/character-adobe-view.js#L188) |
-| experience | [character-adobe-view.js:188](../../js/modules/character-adobe-view.js#L188) |
-| story | [character-adobe-view.js:188](../../js/modules/character-adobe-view.js#L188) |
-| feats | [character-adobe-view.js:188](../../js/modules/character-adobe-view.js#L188) |
-| cmd | [character-adobe-view.js:188](../../js/modules/character-adobe-view.js#L188) |
-| conditions | [character-adobe-view.js:230](../../js/modules/character-adobe-view.js#L230) |
-| notes | [character-adobe-view.js:340](../../js/modules/character-adobe-view.js#L340) |
-| spells | [character-adobe-view.js:418](../../js/modules/character-adobe-view.js#L418) |
-| companion | [character-adobe-view.js:423](../../js/modules/character-adobe-view.js#L423) |
-| editorChoice.value | [character-adobe-view.js:424](../../js/modules/character-adobe-view.js#L424) |
-| st.editor | [character-adobe-view.js:434](../../js/modules/character-adobe-view.js#L434) |
-| key | [character-adobe-view.js:464](../../js/modules/character-adobe-view.js#L464) |
+| row.descriptor.command | [character-adobe-view.js:115](../../js/modules/character-adobe-view.js#L115) |
+| id | [character-adobe-view.js:159](../../js/modules/character-adobe-view.js#L159) |
+| notes | [character-adobe-view.js:194](../../js/modules/character-adobe-view.js#L194) |
+| companion | [character-adobe-view.js:194](../../js/modules/character-adobe-view.js#L194) |
+| companion | [character-adobe-view.js:194](../../js/modules/character-adobe-view.js#L194) |
+| experience | [character-adobe-view.js:194](../../js/modules/character-adobe-view.js#L194) |
+| story | [character-adobe-view.js:194](../../js/modules/character-adobe-view.js#L194) |
+| feats | [character-adobe-view.js:194](../../js/modules/character-adobe-view.js#L194) |
+| cmd | [character-adobe-view.js:194](../../js/modules/character-adobe-view.js#L194) |
+| conditions | [character-adobe-view.js:236](../../js/modules/character-adobe-view.js#L236) |
+| notes | [character-adobe-view.js:346](../../js/modules/character-adobe-view.js#L346) |
+| spells | [character-adobe-view.js:424](../../js/modules/character-adobe-view.js#L424) |
+| companion | [character-adobe-view.js:429](../../js/modules/character-adobe-view.js#L429) |
+| editorChoice.value | [character-adobe-view.js:430](../../js/modules/character-adobe-view.js#L430) |
+| st.editor | [character-adobe-view.js:440](../../js/modules/character-adobe-view.js#L440) |
+| key | [character-adobe-view.js:470](../../js/modules/character-adobe-view.js#L470) |
 | notes | [character-adventure-log-ui.js:6](../../js/modules/character-adventure-log-ui.js#L6) |
 | itemResources | [character-item-resource-ui.js:49](../../js/modules/character-item-resource-ui.js#L49) |
-| attacks | [character-named-equipment-ui.js:82](../../js/modules/character-named-equipment-ui.js#L82) |
+| attacks | [character-named-equipment-ui.js:83](../../js/modules/character-named-equipment-ui.js#L83) |
 | equipment | [character-paper-gear-ui.js:62](../../js/modules/character-paper-gear-ui.js#L62) |
 | story | [character-paper-icons-ui.js:23](../../js/modules/character-paper-icons-ui.js#L23) |
 | paperInventory | [character-paper-inventory-ui.js:49](../../js/modules/character-paper-inventory-ui.js#L49) |

@@ -161,7 +161,7 @@ var SiteHelp=(()=>{
     ],
     [
       "Choose rules, class and origins",
-      "The character sheet opens in the Adobe layout. On the first page, the 2014 / 2024 rules button is at the far right of the Player Name bar. Choose a campaign-permitted edition, then Class, Subclass, Race and Background. Click Level or choose Multiclass from Class to allocate levels. A planned subclass activates only at its required class level. Artificer has a separate rulebook choice. Review missing choices before Save sheet.",
+      "The character sheet opens in the Adobe layout. On the first page, the 2014 / 2024 rules button is at the far right of the Player Name bar. Choose a campaign-permitted edition, then Class, Subclass, Race and Background. Click Level or choose Multiclass from Class to allocate levels. A planned subclass activates only at its required class level. Artificer has a separate rulebook choice. Class & level also has optional per-class Display name, Combined display text and separator fields; these change labels while class IDs and rules remain the selected ones. Review missing choices before Save sheet.",
       "sheet",
       "Open character sheet"
     ],
@@ -185,7 +185,7 @@ var SiteHelp=(()=>{
     ],
     [
       "Read the rules and source information",
-      "Read a choice’s edition, book and page before using it. A 2014-era supplement is distinct from a 2024 revision. Species reminders include their inherited traits, such as Trance and Fey Ancestry, without requiring you to read another race. The site includes licensed SRD text and original short reminders; a short reminder is not the complete published rule. Follow the named source and your table’s rulings for conditional effects. <a href=\"rules-attribution.html\" target=\"_blank\" rel=\"noopener noreferrer\">Rules Sources &amp; Legal Information</a> explains coverage and attribution.",
+      "Read a choice’s edition, book and page before using it. Sheet settings → Source Material limits new catalogue choices by book or individual category entry. Saved choices and their effects are retained; campaign permissions still apply. A 2014-era supplement is distinct from a 2024 revision. Species reminders include their inherited traits, such as Trance and Fey Ancestry, without requiring you to read another race. The site includes licensed SRD text and original short reminders; a short reminder is not the complete published rule. Follow the named source and your table’s rulings for conditional effects. <a href=\"rules-attribution.html\" target=\"_blank\" rel=\"noopener noreferrer\">Rules Sources &amp; Legal Information</a> explains coverage and attribution.",
       "sheet",
       "Open character sheet"
     ],
@@ -245,7 +245,7 @@ var SiteHelp=(()=>{
     ],
     [
       "Write your background and appearance",
-      "The background feature box follows your selected background: 2014 narrative features and 2024 Origin-feat reminders are different. Use Feature Name or Custom / manual to choose or write its short text. Clearing that box preserves background skills, tools, equipment and feats; choose a feature again to restore the text. Add Features offers editable personality, ideal, bond and flaw suggestions. Racial Traits on page two starts with the generated descriptions and can be edited directly. Your wording is kept separately for each race and rule edition, including a deliberately empty box. Restore racial traits above that page restores the automatic text after confirmation. These edits change wording, not proficiencies, senses, speed, spells or other mechanics. Background & appearance holds your story, portrait and organization symbol. Height and body weight accept units or custom text, such as 200cm, 60kg, 5 ft 11 in or Varies. Plain numbers retain centimetres/kilograms. These are descriptive values; they do not change creature size or inventory load. A lifestyle’s daily cost is a reminder and does not deduct coins.",
+      "The background feature box follows your selected background: 2014 narrative features and 2024 Origin-feat reminders are different. Use Feature Name or Custom / manual to choose or write its short text. Clearing that box preserves background skills, tools, equipment and feats; choose a feature again to restore the text. Add Features offers editable personality, ideal, bond and flaw suggestions. Racial Traits on page two starts with the generated descriptions and can be edited directly. Your wording is kept separately for each race and rule edition, including a deliberately empty box. Restore racial traits above that page restores the automatic text after confirmation. These edits change wording, not proficiencies, senses, speed, spells or other mechanics. Background & appearance holds your story, portrait and organization symbol. The organization field offers five faction suggestions and accepts your own name; the symbol remains a separate choice. Height and body weight accept units or custom text, such as 200cm, 60kg, 5 ft 11 in or Varies. Plain numbers retain centimetres/kilograms. These are descriptive values; they do not change creature size or inventory load. A lifestyle’s daily cost is a reminder and does not deduct coins.",
       "sheet",
       "Open character sheet"
     ],
@@ -549,6 +549,12 @@ var SiteHelp=(()=>{
         [
           "Extra Attack and multiclassing",
           "Combat and the character sheet show attacks per normal Attack action on your turn. The highest class or compatible subclass allowance applies; multiclass sources do not stack. Warlock pact-weapon attacks are labelled separately. Roll each attack separately. Loading, Net and limited actions can impose restrictions; bonus-action attacks, spell effects, Opportunity Attacks and Readied attacks outside your turn are separate. Print uses the same allowance.",
+          "sheet",
+          "Open character sheet"
+        ],
+        [
+          "Sheet settings · sources, Auto / Manual and reset",
+          "Open Sheet settings beside Manage pages, or Show extra features → Sheet settings. Source Material filters new catalogue choices and preserves already selected records. Auto / Manual has separate checkboxes for attacks, background, class, feat and race. Checked means Manual: supported source effects for that area stop being calculated. Review the HP, AC, movement and ability preview before Apply; record agreed manual scores, training and modifiers yourself. Manual attacks accept your own name, to-hit and damage text. Manual Class also gives editable class-feature text, sixteen feature counters and manual maximum HP. Source selections, spent automatic uses and your manual rows remain stored; restore Automatic to rebuild supported effects from the current selections. Manual feature counters are a separate ledger, not automatic resource spending. Reset whole sheet clears the sheet fields, names, levels, notes, pictures, layout and equipped/attuned choices after typing RESET and a second confirmation. Campaign inventory ownership, DM notes, sharing and DM-controlled advancement allowances/spending stay in place. Choose whether source filters also reset. Save sheet is required to persist settings or a reset. Delete page still retains its contents.",
           "sheet",
           "Open character sheet"
         ],

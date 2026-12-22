@@ -96,6 +96,7 @@ var CharacterSpellcasting=(()=>{
   }
 
   function classEntries(data,targetLevel){
+    data=(globalThis.CharacterSheetSettings||(typeof require==='function'?require('./character-sheet-settings'):null)).effective(data);
     const raw=data?.adobe?.classLevels||data?.rulesChoices?.grants?.__adobe?.data?.classLevels||[];
     if(Array.isArray(raw)&&raw.length){
       let remaining=targetLevel===undefined?20:clampLevel(targetLevel);const seen=new Set(),entries=[];
@@ -208,6 +209,7 @@ var CharacterSpellcasting=(()=>{
   const displayModes=p=>[['selected',p?.mode==='spellbook'?'Spellbook':'Selected spells'],...(isPreparedToggleUseful(p)?[['prepared','Prepared spells only']]:[]),...(p?.mode==='prepared'?[['full','Full reachable class list']]:[])];
   function normalizeDisplay(raw={}){return Object.fromEntries(Object.entries(raw&&typeof raw==='object'?raw:{}).filter(([id,mode])=>Object.hasOwn(ability,id)||['fighter','rogue','barbarian'].includes(id)).filter(([,mode])=>['selected','prepared','full'].includes(mode)).slice(0,13));}
   function sourceModel(data,level,derived,{catalogue=globalThis.CharacterCatalog?.rawData?.spells||[],allowed=spell=>typeof CampaignRules==='undefined'||CampaignRules.allowed(spell)}={}){
+    data=(globalThis.CharacterSheetSettings||(typeof require==='function'?require('./character-sheet-settings'):null)).effective(data);
     const Sub=globalThis.CharacterSubclassData||(typeof require==='function'?require('./character-subclass-data'):null),Planning=globalThis.CharacterSubclassPlanning||(typeof require==='function'?require('./character-subclass-planning'):null),adobe=data.adobe||{},edition=data.build.edition==='2024'?'2024':'2014';let remaining=clampLevel(level);const seen=new Set();
     const classes=(derived.progression?.classLevels||adobe.classLevels||[]).flatMap(row=>{const actual=Math.min(remaining,Math.max(0,Math.trunc(Number(row.level)||0)));remaining-=actual;if(!actual||seen.has(row.classId))return[];seen.add(row.classId);const chosen=Planning.selected(row),sub=Sub?.find(chosen),minimum=Math.max(Planning.minimum(row.classId,edition,chosen),Number(sub?(Sub?.effectiveMinimum?.(sub,edition)||sub.minimumLevel||0):0)),active=sub?.classId===row.classId&&actual>=minimum&&(edition==='2024'||sub.edition==='2014')&&allowed(sub);return[{...row,level:actual,subclassId:active?chosen:'',plannedSubclassId:''}];});
     const effective={...data,adobe:{...adobe,classLevels:classes}},base=profiles(effective,level,derived.scores),Access=globalThis.CharacterAttackAccess||(typeof require==='function'?require('./character-attack-access'):null),grants=Access?.spells(effective,level,{...derived,progression:{...derived.progression,classLevels:classes}},{catalogue,allowed}).filter(row=>row.kind==='granted-spell')||[],sources=[...base];

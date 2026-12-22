@@ -18,6 +18,12 @@ var CampaignRules=(()=>{
   const edition=recordEdition(row);
   return !edition||editions(campaign).includes(edition);
  }
+ function selectable(row,category,data=typeof sheetSession==='undefined'?null:sheetSession?.data){return allowed(row)&&(!globalThis.CharacterSheetSettings||CharacterSheetSettings.selectable(data,row,category));}
+ function selectableGear(row,data=typeof sheetSession==='undefined'?null:sheetSession?.data){
+  if(!allowed(row))return false;
+  const name=String(row?.name||'').toLowerCase(),metadata=globalThis.CharacterAdobeData?[...(CharacterAdobeData.gear||[]),...(CharacterAdobeData.baseEquipment||[])].find(value=>String(value.name||'').toLowerCase()===name):null,record=metadata||row,m=globalThis.CharacterEquipment?.infer(record),kind=m?.kind;
+  return selectable(record,kind==='weapon'?'weapons':['armor','shield'].includes(kind)?'armor':kind==='ammunition'||String(record?.category).toLowerCase()==='ammunition'?'ammunition':'gear',data);
+ }
  const records=(campaign=active())=>overrides.get(campaign?.id)||[];
  /** Bound campaign-editable facts; bundled definitions and saved selections stay separate. */
  function normalize(raw){
@@ -63,6 +69,6 @@ var CampaignRules=(()=>{
   unsubscribe.push(sdk.onSnapshot(sdk.doc(sdk.db,'campaigns',campaign.id),snap=>{if(active()?.id===campaign.id&&snap.exists()){activeCampaign={...activeCampaign,allowedEditions:snap.data().allowedEditions};refresh();}},error));
   unsubscribe.push(sdk.onSnapshot(sdk.collection(sdk.db,'campaigns',campaign.id,'featCatalog'),snap=>{if(active()?.id===campaign.id){setOverrides(campaign.id,snap.docs.map(d=>({id:d.id,...d.data()})));refresh();}},error));
  }
- return {policyAvailable:(campaign=active())=>!unavailable.has(campaign?.id),watch,stop,backgroundAllowed,editions,recordEdition,allowed,records,normalize,setOverrides,feat,feats,selectableFeat,definition,load};
+ return {selectableGear,selectable,policyAvailable:(campaign=active())=>!unavailable.has(campaign?.id),watch,stop,backgroundAllowed,editions,recordEdition,allowed,records,normalize,setOverrides,feat,feats,selectableFeat,definition,load};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=CampaignRules;

@@ -86,6 +86,8 @@ var CharacterCatalog = (() => {
     });
   }
   function grants(data) {
+    if((data.adobe||data.rulesChoices?.grants?.__adobe?.data)?.settings?.manual?.feat===true)return [];
+    data=(globalThis.CharacterSheetSettings||(typeof require==='function'?require('./character-sheet-settings'):null)).effective(data);
     const b=data.build||{}, out=[];
     const add=(key,label,edition,feat,fixedClass='')=>{
       if(/^Magic Initiate(?: \(|$)/.test(feat||'')) out.push({key,label,edition,fixedClass:fixedClass || /\((\w+)\)/.exec(feat)?.[1]?.toLowerCase() || ''});

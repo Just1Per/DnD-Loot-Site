@@ -397,6 +397,7 @@ var CharacterRules2024 = (() => {
     }
     if (!e.languages.includes('Common'))
       e.languages.unshift('Common');
+    if((data.adobe||data.rulesChoices?.grants?.__adobe?.data)?.settings?.manual?.feat===true){e.originFeats=[];return;}
     const feats = [];
     const bgFeat = bg?.featChoices?.length ? (bg.featChoices.includes(b.backgroundFeat)?b.backgroundFeat:'') : (bg?.feat || b.backgroundFeat);
     if (bgFeat)

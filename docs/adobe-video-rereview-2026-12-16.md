@@ -4,6 +4,8 @@
 
 Den tættere gennemgang finder **fem konkrete forskelle**, som ikke var beskrevet tilstrækkeligt i [første videorapport](adobe-video-review-2026-12-16.md). Flere hører til allerede åbne punkter i funktionsauditten; de er nu afgrænset med konkrete kildeobservationer og kodehenvisninger. Dette er en analyse, ikke fem implementerede rettelser eller en godkendelse af fuld 1:1-adfærd.
 
+**Opfølgning 22. december:** De fem indstillinger er siden implementeret i v166. Se [den konkrete webadfærd, afgrænsning og tests](adobe-sheet-settings.md). Vurderingerne nedenfor beskriver v162 ved selve gennemgangen; de annullerede kildeforløb er stadig ikke udført i Acrobat.
+
 ## Hvad der faktisk er gennemgået
 
 Alle fem filers synlige afsnit er undersøgt med et billede hvert femte sekund. Hvert udtaget billede er visuelt gennemgået på kontaktark med tidsstempler. Startens korte menubesøg er desuden undersøgt hvert sekund fra 0:00 til 0:39. Udvalgte dialoger er genåbnet som billeder i original opløsning for at læse felter og knapper.

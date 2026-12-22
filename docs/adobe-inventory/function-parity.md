@@ -37,7 +37,7 @@ The populated original is version 12.999. The web paper geometry uses 13.0.4. Th
 | 5 | [Wild Shape](#wild-shape) | partial | Remaining original hit-die metadata and further conditional source menus. |
 | 6 | [Adventure Log pages and entries](#adventure-log) | partial | Remaining source page/reset/date variants and dynamic menu branches. Generation is character-to-log; automatic log-to-character awards are not established source behavior. |
 | 6 | [Header, faction and Adventure League icons](#icons) | partial | PDF import/conversion and remaining source reset variants. |
-| 7 | [Global toolbar, source/automation/reset settings](#global-settings) | needs-review | Enumerate remaining global toolbar and dynamic source/automation/layout/reset branches individually. A routed button alone does not demonstrate parity with all its source-menu options. |
+| 7 | [Global toolbar, source/automation/reset settings](#global-settings) | partial | Original unobserved Apply/regeneration/reset branches and remaining global text/layout menu variants. Source filtering retains existing selections; manual suspension is explicitly previewed. Acrobat-script import is a platform-specific function, not implemented as arbitrary web code execution. |
 
 <a id="abilities"></a>
 
@@ -83,6 +83,7 @@ Regressions: [adobe-native-classes-browser.cjs](../../tests/adobe-native-classes
 **Status:** partial.
 
 - Delivered: Native multiclass and subclass choices, capped actual class levels and shared feature/resource calculations.
+- Delivered: Separate per-class and composed display labels/separator, retained class IDs/levels, private persistence and print.
 - Open: Remaining class-menu training/progression branches.
 - Open: 186 subclass adapters are partial mechanics support, not proof of Adobe source parity.
 
@@ -90,7 +91,7 @@ Original button callbacks: `MakeClassMenu`, `ClassFeatureOptions`.
 
 Implementation: [character-adobe-class-ui.js](../../js/modules/character-adobe-class-ui.js), [character-class-feature-choices.js](../../js/modules/character-class-feature-choices.js).
 
-Regressions: [adobe-native-classes-browser.cjs](../../tests/adobe-native-classes-browser.cjs).
+Regressions: [adobe-native-classes-browser.cjs](../../tests/adobe-native-classes-browser.cjs), [adobe-presentation-settings-browser.cjs](../../tests/adobe-presentation-settings-browser.cjs).
 
 <a id="origins"></a>
 
@@ -381,29 +382,31 @@ Regressions: [adobe-adventure-log-browser.cjs](../../tests/adobe-adventure-log-b
 **Status:** partial.
 
 - Delivered: 13 class icons, 15 faction variants, 10 league seasons, private images, preview/Apply/Cancel and print flags.
+- Delivered: Organization field offers five faction suggestions alongside free text, independently of symbol selection.
 - Open: PDF import/conversion and remaining source reset variants.
 
 Original button callbacks: `MakeIconMenu_IconOptions`.
 
 Implementation: [character-paper-icons-ui.js](../../js/modules/character-paper-icons-ui.js).
 
-Regressions: [adobe-paper-icons-browser.cjs](../../tests/adobe-paper-icons-browser.cjs).
+Regressions: [adobe-paper-icons-browser.cjs](../../tests/adobe-paper-icons-browser.cjs), [adobe-presentation-settings-browser.cjs](../../tests/adobe-presentation-settings-browser.cjs).
 
 <a id="global-settings"></a>
 
 ### Global toolbar, source/automation/reset settings
 
-**Status:** needs-review.
+**Status:** partial.
 
 - Delivered: Web save/export, page management, shared dialogs and native print controls.
-- Open: Enumerate remaining global toolbar and dynamic source/automation/layout/reset branches individually.
-- Open: A routed button alone does not demonstrate parity with all its source-menu options.
+- Delivered: Native Source Material filters, independent Auto/Manual areas with preview and retained selections/uses, and separately confirmed whole-sheet reset preserving campaign ownership, sharing and DM notes.
+- Open: Original unobserved Apply/regeneration/reset branches and remaining global text/layout menu variants. Source filtering retains existing selections; manual suspension is explicitly previewed.
+- Open: Acrobat-script import is a platform-specific function, not implemented as arbitrary web code execution.
 
 Original button callbacks: `MakeButtons`.
 
-Implementation: [character-adobe-view.js](../../js/modules/character-adobe-view.js), [character-adobe-stack-ui.js](../../js/modules/character-adobe-stack-ui.js).
+Implementation: [character-adobe-view.js](../../js/modules/character-adobe-view.js), [character-adobe-stack-ui.js](../../js/modules/character-adobe-stack-ui.js), [character-sheet-settings.js](../../js/modules/character-sheet-settings.js), [character-sheet-settings-ui.js](../../js/modules/character-sheet-settings-ui.js).
 
-Regressions: [adobe-page-choices-browser.cjs](../../tests/adobe-page-choices-browser.cjs), [adobe-multipage-print-browser.cjs](../../tests/adobe-multipage-print-browser.cjs).
+Regressions: [adobe-page-choices-browser.cjs](../../tests/adobe-page-choices-browser.cjs), [adobe-multipage-print-browser.cjs](../../tests/adobe-multipage-print-browser.cjs), [character-sheet-settings.cjs](../../tests/character-sheet-settings.cjs), [adobe-sheet-settings-browser.cjs](../../tests/adobe-sheet-settings-browser.cjs).
 
 ## Unresolved discovery
 

@@ -53,7 +53,8 @@
       "notes": "Eget katalog-/håndskrevet draft; uafhængig additional-kilde bevarer class-grænser og fælles private spell-data.",
       "testReferences": [
         "adobe-additional-spells-browser.cjs",
-        "adobe-ai-lookup-browser.cjs"
+        "adobe-ai-lookup-browser.cjs",
+        "adobe-sheet-settings-browser.cjs"
       ]
     },
     {
@@ -121,6 +122,7 @@
         "adobe-inline-character-choices-browser.cjs",
         "adobe-magic-variant-browser.cjs",
         "adobe-page-choices-browser.cjs",
+        "adobe-presentation-settings-browser.cjs",
         "adobe-species-descriptions-browser.cjs",
         "site-palette-browser.cjs"
       ]
@@ -149,6 +151,7 @@
         "adobe-native-classes-browser.cjs",
         "adobe-page-choices-browser.cjs",
         "adobe-pinned-legacy-browser.cjs",
+        "adobe-presentation-settings-browser.cjs",
         "adobe-xp-browser.cjs",
         "site-palette-browser.cjs"
       ]
@@ -324,7 +327,7 @@
     {
       "id": "adobeSpecialFeaturesMenu",
       "file": "js/modules/character-adobe-view.js",
-      "line": 159,
+      "line": 160,
       "kind": "flyout",
       "category": "adobe-menu",
       "entry": "Show extra features",
@@ -338,7 +341,7 @@
     {
       "id": "adobeSharedEditor",
       "file": "js/modules/character-adobe-view.js",
-      "line": 226,
+      "line": 232,
       "kind": "dialog",
       "category": "moves-standard-body",
       "entry": "Alle aktive bridge-routes i routetabellen",
@@ -386,7 +389,7 @@
     {
       "id": "adobeNotesOptions",
       "file": "js/modules/character-adobe-view.js",
-      "line": 335,
+      "line": 341,
       "kind": "dialog",
       "category": "adobe-dialog",
       "entry": "Notes.Options",
@@ -399,7 +402,7 @@
     {
       "id": "sheetFeatInformation",
       "file": "js/modules/character-catalog-ui.js",
-      "line": 101,
+      "line": 102,
       "kind": "dialog",
       "category": "shared-dialog",
       "entry": "Feat information fra native featvalg",
@@ -453,7 +456,7 @@
     {
       "id": "sheetHitPointOptions",
       "file": "js/modules/character-hit-point-ui.js",
-      "line": 34,
+      "line": 35,
       "kind": "dialog",
       "category": "shared-dialog",
       "entry": "Set Max HP → avanceret/manual og hp-route",
@@ -554,7 +557,7 @@
     {
       "id": "sheetPaperAttackMenu",
       "file": "js/modules/character-named-equipment-ui.js",
-      "line": 75,
+      "line": 76,
       "kind": "dialog",
       "category": "shared-dialog",
       "entry": "Attack arrows eller attack picker → row options",
@@ -741,6 +744,18 @@
       "notes": "Selvstændigt HP/Hit Dice-preview; ikke en komplet reset af alle feature pools.",
       "testReferences": [
         "adobe-rest-recovery-browser.cjs"
+      ]
+    },
+    {
+      "id": "adobeSettingsDialog",
+      "file": "js/modules/character-sheet-settings-ui.js",
+      "line": 23,
+      "kind": "dialog",
+      "category": "adobe-dialog",
+      "entry": "Sheet settings eller Special features → Sheet settings",
+      "notes": "Eget Source Material-/Auto Manual-draft og bekræftet nulstilling; normal privat Save.",
+      "testReferences": [
+        "adobe-sheet-settings-browser.cjs"
       ]
     },
     {
@@ -1031,97 +1046,97 @@
   "editorCalls": [
     {
       "file": "js/modules/character-adobe-view.js",
-      "line": 114,
+      "line": 115,
       "command": "dynamic",
       "expression": "row.descriptor.command"
     },
     {
       "file": "js/modules/character-adobe-view.js",
-      "line": 158,
+      "line": 159,
       "command": "dynamic",
       "expression": "id"
     },
     {
       "file": "js/modules/character-adobe-view.js",
-      "line": 188,
+      "line": 194,
       "command": "notes",
       "expression": "'notes'"
     },
     {
       "file": "js/modules/character-adobe-view.js",
-      "line": 188,
+      "line": 194,
       "command": "companion",
       "expression": "'companion'"
     },
     {
       "file": "js/modules/character-adobe-view.js",
-      "line": 188,
+      "line": 194,
       "command": "companion",
       "expression": "'companion'"
     },
     {
       "file": "js/modules/character-adobe-view.js",
-      "line": 188,
+      "line": 194,
       "command": "experience",
       "expression": "'experience'"
     },
     {
       "file": "js/modules/character-adobe-view.js",
-      "line": 188,
+      "line": 194,
       "command": "story",
       "expression": "'story'"
     },
     {
       "file": "js/modules/character-adobe-view.js",
-      "line": 188,
+      "line": 194,
       "command": "feats",
       "expression": "'feats'"
     },
     {
       "file": "js/modules/character-adobe-view.js",
-      "line": 188,
+      "line": 194,
       "command": "dynamic",
       "expression": "cmd"
     },
     {
       "file": "js/modules/character-adobe-view.js",
-      "line": 230,
+      "line": 236,
       "command": "conditions",
       "expression": "'conditions'"
     },
     {
       "file": "js/modules/character-adobe-view.js",
-      "line": 340,
+      "line": 346,
       "command": "notes",
       "expression": "'notes'"
     },
     {
       "file": "js/modules/character-adobe-view.js",
-      "line": 418,
+      "line": 424,
       "command": "spells",
       "expression": "'spells'"
     },
     {
       "file": "js/modules/character-adobe-view.js",
-      "line": 423,
+      "line": 429,
       "command": "companion",
       "expression": "'companion'"
     },
     {
       "file": "js/modules/character-adobe-view.js",
-      "line": 424,
+      "line": 430,
       "command": "dynamic",
       "expression": "editorChoice.value"
     },
     {
       "file": "js/modules/character-adobe-view.js",
-      "line": 434,
+      "line": 440,
       "command": "dynamic",
       "expression": "st.editor"
     },
     {
       "file": "js/modules/character-adobe-view.js",
-      "line": 464,
+      "line": 470,
       "command": "dynamic",
       "expression": "key"
     },
@@ -1139,7 +1154,7 @@
     },
     {
       "file": "js/modules/character-named-equipment-ui.js",
-      "line": 82,
+      "line": 83,
       "command": "attacks",
       "expression": "'attacks'"
     },
@@ -1195,17 +1210,17 @@
   "sharedCommands": [
     {
       "file": "js/modules/character-adobe-view.js",
-      "line": 188,
+      "line": 194,
       "expression": "'[data-combat-recover=\"'+(source.id==='SR'?'short':'long')+'\"]'"
     },
     {
       "file": "js/modules/character-adobe-view.js",
-      "line": 268,
+      "line": 274,
       "expression": "'[data-generated-prepare=\"'+entry.i+'\"]'"
     },
     {
       "file": "js/modules/character-adobe-view.js",
-      "line": 423,
+      "line": 429,
       "expression": "'[data-wild-end]'"
     }
   ]
