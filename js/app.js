@@ -53,7 +53,7 @@ window.__DND_VAULT_DEPS__ = Object.freeze({
   notificationsAvailable:()=>window.AccountNotifications?.enabled===true,
 });
 
-const ASSET_VERSION = "20261222-sheet-settings-v163";
+const ASSET_VERSION = "20261222-sheet-settings-v164";
 
 // Keep the optional character-engine styles cache-versioned with the scripts.
 if (!document.querySelector('link[data-character-adobe-integration]')) {
@@ -200,6 +200,7 @@ const FEATURE_FILES = [
   "./modules/character-subclass-planning.js",
   "./modules/character-adobe-stack-plan.js",
   "./modules/character-racial-trait-text.js",
+  "./modules/character-sheet-settings.js",
   "./modules/character-adobe-engine.js",
   "./modules/character-additional-spells.js",
   "./modules/character-spellcasting.js",
@@ -338,6 +339,7 @@ window.CampaignOptionalFeatures=createOptionalFeatureLoader({
   "./modules/character-starting-equipment.js",
     "./modules/character-adobe-equipment-ui.js",
     "./modules/character-adobe-druid-forms-ui.js",
+    "./modules/character-sheet-settings-ui.js",
     "./modules/character-adobe-class-ui.js",
     "./modules/character-adobe-ability-ui.js",
     "./modules/character-size-guidance-ui.js",

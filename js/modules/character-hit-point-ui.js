@@ -29,6 +29,7 @@ function openCharacterHitPointMenu(anchor){
 }
 function openCharacterHitPointOptions({maximumOnly=false,opener=document.activeElement?.shadowRoot?.activeElement||document.activeElement}={}){
  const session=sheetSession;if(!characterHPCurrent(session)||!CharacterAdobeView.validate())return;
+ if(globalThis.CharacterSheetSettings?.manual(session.data,'class')){CharacterAdobeView.focusField('HP Max');sheetStatus('Class automation is Manual. Edit the final maximum HP directly on the first page.');return;}
  const invalid=document.querySelector('#sheetHPManual [aria-invalid="true"]');if(invalid){invalid.focus();return;}
  readSheetForm();const derived=CharacterSheetModel.derive(session.data,session.identity.level,sheetEquipmentLoot()),hp=derived.progression.hp,labels={average:'Adobe average',fixed:'Fixed values',max:'Maximum dice',rolled:'Recorded rolls',manual:'Manual maximum HP'};
  document.getElementById('sheetHitPointOptions')?.remove();const dialog=document.createElement('dialog');dialog.id='sheetHitPointOptions';dialog.className='vault-dialog sheet-hp-options';dialog.setAttribute('aria-labelledby','sheetHitPointOptionsTitle');dialog.setAttribute('data-no-context-help','');

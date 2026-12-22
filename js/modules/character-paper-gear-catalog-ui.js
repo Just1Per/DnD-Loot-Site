@@ -10,7 +10,7 @@ var CharacterPaperGearCatalogUI=(()=>{
  function install({dialog,row,session,index,allowed,guard,clean,apply}){
   const section=document.createElement('section');section.className='adobe-gear-catalog-section';section.innerHTML='<details data-gear-catalog><summary>Put Gear / Tool on this line</summary><p class="adobe-gear-help">Add an item from the original 2014 Gear or Tool list and place it here. The previous item stays owned in Inventory. No coins are spent.</p><div data-gear-catalog-host></div></details>';
   dialog.querySelector('.adobe-gear-body').prepend(section);const details=section.querySelector('details'),host=section.querySelector('[data-gear-catalog-host]');let loaded=false;
-  const current=()=>host.isConnected&&characterHPCurrent(session),canApply=()=>current()&&allowed(),eligible=reference=>CharacterPaperGearCatalog.choices(CharacterAdobeData.gear,reference,entry=>CampaignRules.allowed(entry));
+  const current=()=>host.isConnected&&characterHPCurrent(session),canApply=()=>current()&&allowed(),eligible=reference=>CharacterPaperGearCatalog.choices(CharacterAdobeData.gear,reference,entry=>CampaignRules.selectableGear(entry));
   async function load(){
    if(loaded||!current())return;loaded=true;host.innerHTML='<p role="status">Loading original gear and tools…</p>';
    try{

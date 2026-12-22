@@ -1308,3 +1308,17 @@ dialog.adobe-flyout-host{position:fixed!important;inset:0!important;width:100vw!
 .adobe-ability-reference-table caption{text-align:left;padding:10px;font-weight:700}
 .adobe-ability-reference-table th,.adobe-ability-reference-table td{padding:10px;text-align:left;border-bottom:1px solid var(--theme-border,#d8c7ad);vertical-align:top}
 .adobe-ability-reference-table small{display:block;font-weight:400}.adobe-ability-reference-table:focus-visible{outline:2px solid var(--theme-focus);outline-offset:2px}
+
+/* Private sheet source/automation/reset drafts. */
+.adobe-settings-dialog[open]{display:flex;flex-direction:column;overflow:hidden}
+.adobe-settings-dialog>header,.adobe-settings-dialog>nav,.adobe-settings-dialog>footer,.adobe-settings-dialog>[role=status]{padding:12px 20px;flex-shrink:0}
+.adobe-settings-dialog>header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.adobe-settings-dialog h2{margin:0}
+.adobe-settings-body{overflow:auto;min-height:0;padding:8px 20px 20px}
+.adobe-settings-books{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;padding:12px 0}
+.adobe-settings-entries,.adobe-settings-areas{display:grid;gap:8px;margin:12px 0}
+.adobe-settings-books label,.adobe-settings-entries label,.adobe-settings-areas label{display:flex;align-items:center;gap:10px;padding:8px;border:1px solid var(--theme-border);border-radius:8px;min-height:44px}
+.adobe-settings-entries small{display:block;color:var(--theme-muted)}
+.adobe-settings-body input[type=checkbox]{width:20px;height:20px;flex-shrink:0}
+.adobe-settings-body>label{display:block;margin:12px 0}
+.adobe-settings-body input[type=text],.adobe-settings-body input[type=search],.adobe-settings-body select{max-width:100%;box-sizing:border-box}

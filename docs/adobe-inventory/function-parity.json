@@ -141,7 +141,8 @@
         "ClassFeatureOptions"
       ],
       "supported": [
-        "Native multiclass and subclass choices, capped actual class levels and shared feature/resource calculations."
+        "Native multiclass and subclass choices, capped actual class levels and shared feature/resource calculations.",
+        "Separate per-class and composed display labels/separator, retained class IDs/levels, private persistence and print."
       ],
       "remaining": [
         "Remaining class-menu training/progression branches.",
@@ -152,7 +153,8 @@
         "js/modules/character-class-feature-choices.js"
       ],
       "tests": [
-        "tests/adobe-native-classes-browser.cjs"
+        "tests/adobe-native-classes-browser.cjs",
+        "tests/adobe-presentation-settings-browser.cjs"
       ],
       "sourceOccurrences": [
         {
@@ -964,7 +966,8 @@
         "MakeIconMenu_IconOptions"
       ],
       "supported": [
-        "13 class icons, 15 faction variants, 10 league seasons, private images, preview/Apply/Cancel and print flags."
+        "13 class icons, 15 faction variants, 10 league seasons, private images, preview/Apply/Cancel and print flags.",
+        "Organization field offers five faction suggestions alongside free text, independently of symbol selection."
       ],
       "remaining": [
         "PDF import/conversion and remaining source reset variants."
@@ -973,7 +976,8 @@
         "js/modules/character-paper-icons-ui.js"
       ],
       "tests": [
-        "tests/adobe-paper-icons-browser.cjs"
+        "tests/adobe-paper-icons-browser.cjs",
+        "tests/adobe-presentation-settings-browser.cjs"
       ],
       "sourceOccurrences": [
         {
@@ -994,24 +998,29 @@
       "id": "global-settings",
       "page": 7,
       "title": "Global toolbar, source/automation/reset settings",
-      "status": "needs-review",
+      "status": "partial",
       "sourceCalls": [
         "MakeButtons"
       ],
       "supported": [
-        "Web save/export, page management, shared dialogs and native print controls."
+        "Web save/export, page management, shared dialogs and native print controls.",
+        "Native Source Material filters, independent Auto/Manual areas with preview and retained selections/uses, and separately confirmed whole-sheet reset preserving campaign ownership, sharing and DM notes."
       ],
       "remaining": [
-        "Enumerate remaining global toolbar and dynamic source/automation/layout/reset branches individually.",
-        "A routed button alone does not demonstrate parity with all its source-menu options."
+        "Original unobserved Apply/regeneration/reset branches and remaining global text/layout menu variants. Source filtering retains existing selections; manual suspension is explicitly previewed.",
+        "Acrobat-script import is a platform-specific function, not implemented as arbitrary web code execution."
       ],
       "implementation": [
         "js/modules/character-adobe-view.js",
-        "js/modules/character-adobe-stack-ui.js"
+        "js/modules/character-adobe-stack-ui.js",
+        "js/modules/character-sheet-settings.js",
+        "js/modules/character-sheet-settings-ui.js"
       ],
       "tests": [
         "tests/adobe-page-choices-browser.cjs",
-        "tests/adobe-multipage-print-browser.cjs"
+        "tests/adobe-multipage-print-browser.cjs",
+        "tests/character-sheet-settings.cjs",
+        "tests/adobe-sheet-settings-browser.cjs"
       ],
       "sourceOccurrences": [
         {

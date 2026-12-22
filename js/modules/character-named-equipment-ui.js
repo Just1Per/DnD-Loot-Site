@@ -4,7 +4,7 @@ function characterEquipmentNameKey(name){const parsed=CharacterEquipment.parseNa
 function characterPaperAttackCandidates(data,derived){return CharacterPaperAttacks.candidates(data,derived);}
 function characterPaperAttackRows(data,derived){return CharacterPaperAttacks.rows(data.adobe.paperCombat.attackSlots,characterPaperAttackCandidates(data,derived));}
 function characterNamedEquipmentChoices(kind,derived){
- const base=kind==='weapon'?Object.values(CharacterEquipment.weapons).map(row=>row.name):kind==='shield'?['Shield']:Object.values(CharacterEquipment.armor).map(row=>row.name);
+ const base=kind==='weapon'?Object.values(CharacterEquipment.weapons).filter(row=>CampaignRules.selectableGear(row)).map(row=>row.name):kind==='shield'?['Shield']:Object.values(CharacterEquipment.armor).filter(row=>CampaignRules.selectableGear(row)).map(row=>row.name);
  const names=derived.gear.entries.filter(row=>row.mechanics.kind===kind).map(row=>row.item.name);
  return [...new Set([...(kind==='armor'?['Unarmored']:kind==='shield'?['No shield']:[]),...names,...(kind==='weapon'?derived.actions.map(row=>row.name):[]),...base.flatMap(name=>[name,name+' +1',name+' +2',name+' +3'])])];
 }
@@ -66,6 +66,7 @@ function setCharacterEquipmentByName(kind,value,slot=null){
 
 function applyCharacterPaperAttackOperation(index,command){
  const session=sheetSession;if(!characterPaperCombatCurrent(session))throw Error('The character session changed. Reopen the sheet.');readSheetForm();
+ if(CharacterSheetSettings.manual(session.data,'attacks')){const result=CharacterSheetSettings.attackOperation(session.data.adobe.manualAttacks,index,command);session.data.adobe.manualAttacks=result.rows;session.dirty=true;fillSheetForm();updateSheetCalculations();return result.index;}
  // Work on a candidate copy: invalid/full-row operations never replace live data.
  const data=structuredClone(session.data);ensureCharacterAttackIds(data);const derived=CharacterSheetModel.derive(data,session.identity.level,sheetEquipmentLoot()),result=CharacterPaperAttacks.operation(data.adobe.paperCombat.attackSlots,characterPaperAttackCandidates(data,derived),index,command);
  session.data.attacks=data.attacks;session.data.actions=data.actions;session.data.adobe.paperCombat.attackSlots=result.slots;session.dirty=true;refreshCharacterSheetInventory();sheetStatus('Paper attack order updated. Equipment and shared attacks are kept. Save sheet to keep changes.');return result.index;

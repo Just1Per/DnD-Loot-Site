@@ -1,9 +1,9 @@
 'use strict';
 let sheetCatalogSignature='';
 let sheetFeatInformationFocus=null;
-function characterFeatCatalogue(data=sheetSession?.data){return [...CharacterCatalog.data.feats,...CharacterPersonalFeats.catalogue(data)];}
+function characterFeatCatalogue(data=sheetSession?.data){return [...CharacterCatalog.data.feats.filter(row=>CampaignRules.selectable(row,'feats',data)),...CharacterPersonalFeats.catalogue(data)];}
 function characterFindFeat(id,data=sheetSession?.data){return CharacterPersonalFeats.find(data,id)||CharacterCatalog.find(id,'feats');}
-function characterFeatSelectable(id,data=sheetSession?.data){return CharacterPersonalFeats.isId(id)?CharacterPersonalFeats.selectable(data,id):CampaignRules.selectableFeat(id,CharacterCatalog.rawData.feats);}
+function characterFeatSelectable(id,data=sheetSession?.data){return CharacterPersonalFeats.isId(id)?CharacterPersonalFeats.selectable(data,id):CampaignRules.selectableFeat(id,CharacterCatalog.rawData.feats)&&CampaignRules.selectable(CharacterCatalog.find(id,'feats'),'feats',data);}
 const featCategoryLabels={O:'Origin',G:'General',FS:'Fighting Style','FS:P':'Fighting Style · Paladin','FS:R':'Fighting Style · Ranger',EB:'Epic Boon',DG:'Dark Gift',D:'Dragonmark / setting','':'Other / legacy'};
 function featReference(feat){
   return (typeof CharacterFeatReference!=='undefined'&&CharacterFeatReference.records?.[feat?.source+'|'+feat?.name])||null;
@@ -72,6 +72,7 @@ function featInformationRecord(id,data=sheetSession?.data) {
   return {id,name:String(id),edition:'Unknown',source:'Saved feat reference'};
 }
 function selectedFeatCards(data,stats) {
+  if(globalThis.CharacterSheetSettings?.manual(data,'feat'))return CharacterSheetSettings.featRows(data.adobe.manualFeatText).map((row,index)=>({id:'manual-feat-'+index,key:'manual-feat-'+index,name:row.name,summary:row.description,description:row.description,origin:'Manual sheet text',source:row.note,edition:data.build.edition,report:null}));
   const bg=CharacterBackgrounds.get(data.build.background),race=CharacterRules.races?.[data.build.race];
   const sourceLabel=report=>report.key==='origin-background'?'Background · '+(bg?.name||'Custom background'):report.key==='origin-human'?'Race · Human Versatile':report.classFeature?'Class · Fighting Style':report.origin?'Race · '+(race?.name||report.originLabel||'Granted feat'):'Chosen feat';
   const cards=stats.feats.reports.map(report=>{
@@ -414,10 +415,10 @@ function renderFeatEffectControls(report,level,data=sheetSession.data) {
   for(const group of CharacterFeatRules.spellChoices(def,c,level,data))for(let index=0;index<group.count;index++){
     const slot=group.start+index;
     if(group.castingClasses)html+=select('Hidden Ace casting class','spellClass'+slot,[['','Choose casting class'],...group.castingClasses.map(profile=>[profile.classId,profile.name+' · '+CharacterSheetModel.abilities[profile.ability]])],c.spellClasses[slot]);
-    html+=(!group.options.length?'<p class="sheet-help">No spells match this package in the available edition and campaign sources. Choose another package or review campaign availability.</p>':'')+select((group.label||'Feat spell '+(slot+1))+(group.unlock>1?' (character level '+group.unlock+')':''),'spellPick'+slot,[['','Choose spell'],...group.options.map(spell=>[spell.id,spell.name+' · '+spell.school+' · '+spell.source])],c.spellIds[slot]);
+    html+=(!group.options.length?'<p class="sheet-help">No spells match this package in the available edition and campaign sources. Choose another package or review campaign availability.</p>':'')+select((group.label||'Feat spell '+(slot+1))+(group.unlock>1?' (character level '+group.unlock+')':''),'spellPick'+slot,[['','Choose spell'],...group.options.filter(spell=>spell.id===c.spellIds[slot]||CampaignRules.selectable(spell,'spells',data)).map(spell=>[spell.id,spell.name+' · '+spell.school+' · '+spell.source])],c.spellIds[slot]);
     if(group.activation)html+='<label class="sheet-check"><input type="checkbox" data-feat-choice="spellActive'+slot+'" '+(c.spellActive[slot]?'checked':'')+'>'+esc(group.activationLabel||'Rune '+(slot+1)+' is inscribed on an object I am wearing or carrying')+'</label>';
   }
-  if(selectedPackage?.copyBook)html+='<details class="sheet-editor-box" data-feat-book><summary>Copied rituals in my book · '+c.bookSpells.length+'/40</summary><p class="sheet-help">Record rituals copied from a written source after resolving time and cost. This list follows your selected class and current copying level limit; it does not spend coins.</p>'+CharacterFeatRules.bookOptions(def,c,level).map(spell=>'<label class="sheet-check"><input type="checkbox" data-feat-choice="bookSpell" value="'+esc(spell.id)+'" '+(c.bookSpells.includes(spell.id)?'checked':'')+'> '+esc(spell.name)+' · level '+spell.level+' · '+esc(spell.source)+'</label>').join('')+'</details>';
+  if(selectedPackage?.copyBook)html+='<details class="sheet-editor-box" data-feat-book><summary>Copied rituals in my book · '+c.bookSpells.length+'/40</summary><p class="sheet-help">Record rituals copied from a written source after resolving time and cost. This list follows your selected class and current copying level limit; it does not spend coins.</p>'+CharacterFeatRules.bookOptions(def,c,level).filter(spell=>c.bookSpells.includes(spell.id)||CampaignRules.selectable(spell,'spells',data)).map(spell=>'<label class="sheet-check"><input type="checkbox" data-feat-choice="bookSpell" value="'+esc(spell.id)+'" '+(c.bookSpells.includes(spell.id)?'checked':'')+'> '+esc(spell.name)+' · level '+spell.level+' · '+esc(spell.source)+'</label>').join('')+'</details>';
 
   const featCasting=CharacterFeatRules.spellPackage(def,c)?.ability?.choose;if(featCasting)html+=select(selectedPackage?.ability?.label|| (selectedPackage?.ability?.review?'Spellcasting ability · agree with your DM':'Feat spellcasting ability'),'castingAbility',[['','Choose ability'],...featCasting.map(a=>[a,CharacterSheetModel.abilities[a]])],c.castingAbility);
   for(const group of CharacterFeatRules.resistanceChoices(def))for(let index=0;index<group.count;index++)html+=select('Damage resistance '+(index+1),'damageType'+index,[['','Choose resistance'],...group.from.map(type=>[type,type[0].toUpperCase()+type.slice(1)])],c.damageTypes[index]);

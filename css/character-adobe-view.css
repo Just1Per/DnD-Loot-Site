@@ -145,3 +145,5 @@
 @media print{.adobe-mobile-sheet-help{display:none!important}}
 
 .adobe-optional-art{position:absolute;pointer-events:none;object-fit:fill}
+
+.adobe-continuous-mobile [data-stack-settings]{min-width:44px;font-size:20px}

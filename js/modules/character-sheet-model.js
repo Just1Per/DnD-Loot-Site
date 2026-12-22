@@ -253,12 +253,13 @@ var CharacterSheetModel = (() => {
     return {rows,invalid,spent,remaining:27-spent,budget:27,valid:!invalid.length&&spent<=27};
   }
   function derive(data, level, loot = []) {
+    const Settings=globalThis.CharacterSheetSettings||(typeof require==='function'?require('./character-sheet-settings'):null);data=Settings.effective(data);
     const Override=globalThis.CharacterModifiers||(typeof require==='function'?require('./character-modifiers'):null),d=normalize(data),pb=Override?Override.proficiency(data,proficiency(level)):proficiency(level),mods={},saves={},checks={};
     loot=ItemChoices.project(loot,d.equipmentState.loadout);
     const modifierExpressions=(data.adobe||data.rulesChoices?.grants?.__adobe?.data||{}).modifiers,modifierReport=[],bonus=(key,base=0)=>Override?Override.value(modifierExpressions,key,base,{mods,pb},modifierReport):base;
     // Keep class assignments available to core rules before feats/equipment are calculated.
     const assigned=(data.adobe||data.rulesChoices?.grants?.__adobe?.data||{}).classLevels;
-    if(Array.isArray(assigned))d.adobe={classLevels:assigned.filter(entry=>entry&&typeof entry.classId==='string').slice(0,8).map(entry=>({classId:entry.classId,level:number(entry.level,1,1,20),subclassId:String(entry.subclassId||'')})),classFeatureChoices:ClassChoices.normalize((data.adobe||data.rulesChoices?.grants?.__adobe?.data||{}).classFeatureChoices)};
+    if(Array.isArray(assigned))d.adobe={settings:Settings.settings(data),classLevels:assigned.filter(entry=>entry&&typeof entry.classId==='string').slice(0,8).map(entry=>({classId:entry.classId,level:number(entry.level,1,1,20),subclassId:String(entry.subclassId||'')})),classFeatureChoices:ClassChoices.normalize((data.adobe||data.rulesChoices?.grants?.__adobe?.data||{}).classFeatureChoices)};
     else if((data.adobe||data.rulesChoices?.grants?.__adobe?.data||{}).classFeatureChoices)d.adobe={classFeatureChoices:ClassChoices.normalize((data.adobe||data.rulesChoices?.grants?.__adobe?.data||{}).classFeatureChoices)};
     const backgroundFeatures=(data.adobe||data.rulesChoices?.grants?.__adobe?.data||{}).backgroundFeatures;if(backgroundFeatures)d.adobe={...d.adobe,backgroundFeatures};
     // Item effects must follow the physical bearer, including in the standalone engine.
@@ -266,6 +267,7 @@ var CharacterSheetModel = (() => {
     if(Array.isArray(companions)){const Carriers=globalThis.CharacterCompanionEquipment||(typeof require==='function'?require('./character-companion-equipment'):null);d.adobe={...d.adobe,companions:companions.slice(0,12).map(row=>({equipment:Carriers.normalize(row?.equipment)}))};}
     const PersonalFeats=globalThis.CharacterPersonalFeats||(typeof require==='function'?require('./character-personal-feats'):null),personalFeats=PersonalFeats?.records(data)||{};if(Object.keys(personalFeats).length)d.adobe={...d.adobe,personalFeats};
     const effects = Rules.evaluate(d, level, Object.keys(skills));
+    effects.proficiencies=[...new Set([...effects.proficiencies,...Settings.training(data)])];
     const languageTraining=(globalThis.CharacterLanguages||(typeof require==='function'?require('./character-languages'):null))?.apply(effects,d,{level});
     const classOrders=ClassChoices.orders(d,{level});
     effects.proficiencies=[...new Set([...effects.proficiencies,...classOrders.proficiencies])];
@@ -430,7 +432,7 @@ var CharacterSheetModel = (() => {
       abilityComponents,
       optionalAbility:optional,
       abilityOverrideInfo:{origin:originOverride,feats:featOverride},
-      hpMax: Math.max(0,d.hpMax + (d.build.scoreMode === 'base' ? effects.hpBonus : 0)),
+      hpMax: Settings.manual(data,'class')?d.hpMax:Math.max(0,d.hpMax + (d.build.scoreMode === 'base' ? effects.hpBonus : 0)),
       pb,
       mods,
       saves,
