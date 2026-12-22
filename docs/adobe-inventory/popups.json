@@ -749,7 +749,7 @@
     {
       "id": "adobeSettingsDialog",
       "file": "js/modules/character-sheet-settings-ui.js",
-      "line": 21,
+      "line": 23,
       "kind": "dialog",
       "category": "adobe-dialog",
       "entry": "Sheet settings eller Special features → Sheet settings",

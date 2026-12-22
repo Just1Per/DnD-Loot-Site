@@ -2,7 +2,7 @@
 
 The [16 December functional analysis](adobe-character-sheet-2024-analysis.md) checks both PDF versions against v158, separates 2024 rule changes from missing features, and records the remaining acceptance gates. The audit retains 22 partial families and one needing review; none is certified complete.
 
-Second video review (16 December, v162): [580 five-second samples across all five visible sections, plus one-second inspection of the opening menus](adobe-video-rereview-2026-12-16.md), identify five concrete open differences. All five settings are implemented in v165; see [behavior, scope and regression coverage](adobe-sheet-settings.md). The cancelled source dialogs still leave their unseen Apply branches unverified. Several refine the existing global-settings/display-text backlog:
+Second video review (16 December, v162): [580 five-second samples across all five visible sections, plus one-second inspection of the opening menus](adobe-video-rereview-2026-12-16.md), identify five concrete open differences. All five settings are implemented in v166; see [behavior, scope and regression coverage](adobe-sheet-settings.md). The cancelled source dialogs still leave their unseen Apply branches unverified. Several refine the existing global-settings/display-text backlog:
 
 - [x] Separate class display aliases/composed display text from mechanical class IDs and levels (part 1, 0:24–0:26).
 - [x] Offer faction suggestions alongside free organization text; preserve the existing separate private symbol selection (part 3, 23:50–24:10, plus PDF choice metadata).

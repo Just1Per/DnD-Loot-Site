@@ -1,4 +1,4 @@
-# Adobe sheet settings · v165
+# Adobe sheet settings · v166
 
 22 December 2026. Implements the five concrete differences recorded in the [second video review](adobe-video-rereview-2026-12-16.md). The original videos demonstrate the presence and options of the cancelled dialogs; their unseen Apply branches remain outside strict source certification.
 
@@ -47,3 +47,5 @@ Save sheet persists the reset. Cancel before the second confirmation leaves the 
 - The new browser flows are registered in the shared Adobe suite manifest. Existing core/DOM, class/gear/spell/companion/page/print regressions and GitHub checks remain required.
 
 The function audit remains partial. Unseen original menu branches, global distance/height conversion, further Spell Sheet Options/glossary and other previously open parity work are not completed by these settings.
+
+Source Material waits for the catalogue to finish loading before listing choices. Closing the sheet or cancelling a pending opening prevents a late response from reopening the dialog. Failed loads can be retried.
