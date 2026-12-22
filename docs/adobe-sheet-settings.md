@@ -1,4 +1,4 @@
-# Adobe sheet settings · v164
+# Adobe sheet settings · v165
 
 22 December 2026. Implements the five concrete differences recorded in the [second video review](adobe-video-rereview-2026-12-16.md). The original videos demonstrate the presence and options of the cancelled dialogs; their unseen Apply branches remain outside strict source certification.
 
@@ -34,7 +34,7 @@ The shared calculation path uses an effective input copy, never overwriting the 
 
 ## Reset whole sheet
 
-Reset has its own tab and does not change Delete page's content-retention behavior. Type `RESET`, review the second confirmation, then reset the **unsaved draft**. It clears sheet fields, names, levels, abilities, spells, narrative notes, private definitions, counters, pictures, layout and equipped/attuned choices. The character's edition, campaign identity/ownership, sharing/access and DM notes are preserved. Campaign inventory records/content are not deleted; retained items remain campaign-owned and can be selected again. The source filters are retained unless their reset checkbox is selected.
+Reset has its own tab and does not change Delete page's content-retention behavior. Type `RESET`, review the second confirmation, then reset the **unsaved draft**. It clears sheet fields, names, levels, abilities, spells, narrative notes, private definitions, counters, pictures, layout and equipped/attuned choices. The character's edition, campaign identity/ownership, sharing/access, DM notes and protected DM advancement allowances/spending are preserved. Those protected counters can be adjusted by the DM separately. Campaign inventory records/content are not deleted; retained items remain campaign-owned and can be selected again. The source filters are retained unless their reset checkbox is selected.
 
 Save sheet persists the reset. Cancel before the second confirmation leaves the current draft unchanged. Existing export remains available for a backup. This is a scoped web operation; it does not claim to erase unrelated campaign records or reset imported Acrobat scripts.
 
@@ -43,6 +43,7 @@ Save sheet persists the reset. Cancel before the second confirmation leaves the 
 - `character-sheet-settings.cjs`: bounded/malformed preferences, independent source/category filters and campaign limits, both editions, reversible manual sources, retained uses, actual revised ASI/Tough removal, manual field intents and reset isolation.
 - `adobe-presentation-settings-browser.cjs`: class aliases with retained mechanics, draft Cancel, free organization/faction suggestions, private Save/reopen and an actual PDF.
 - `adobe-sheet-settings-browser.cjs`: visible settings entry, all eleven populated categories, source Cancel/Apply and saved-spell retention, additional-spell filtering, manual attacks/class/feat preview/edit/Save/reopen/restore, mobile/axe and confirmed reset with DM-note/campaign isolation.
+- `character-sheet-rules-current.cjs` also proves that a player can save a reset with nonzero protected DM grants/ASI spending and a DM note under the actual Firestore rules.
 - The new browser flows are registered in the shared Adobe suite manifest. Existing core/DOM, class/gear/spell/companion/page/print regressions and GitHub checks remain required.
 
 The function audit remains partial. Unseen original menu branches, global distance/height conversion, further Spell Sheet Options/glossary and other previously open parity work are not completed by these settings.

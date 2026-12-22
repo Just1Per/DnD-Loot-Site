@@ -34,7 +34,7 @@ var CharacterSheetSettings=(()=>{
  function featureRows(raw){return Array.from({length:16},(_,i)=>({name:text(raw?.[i]?.name),max:raw?.[i]?.unlimited?'∞':text(String(raw?.[i]?.max??''),200),used:Math.max(0,Math.min(1000000,Math.trunc(Number(raw?.[i]?.used)||0))),recovery:text(raw?.[i]?.recovery)}));}
  function reset(data,identity,{normalize:normalizer,resetSources=false,ownedIds=[]}={}){
   if(typeof normalizer!=='function')throw Error('Sheet normalizer is required.');
-  const previous=settings(data),ids=[...new Set([...(data.equipmentState?.loadout||[]).map(row=>row.id),...ownedIds].filter(id=>typeof id==='string'&&id.length<=200))].slice(0,200),next=normalizer({equipmentState:{loadout:ids.map(id=>({id,equipped:false,attuned:false}))},build:{edition:data.build.edition},dmNotes:data.dmNotes,adobe:{settings:resetSources?{}:{excludedBooks:previous.excludedBooks,excludedEntries:previous.excludedEntries}}});
+  const previous=settings(data),ids=[...new Set([...(data.equipmentState?.loadout||[]).map(row=>row.id),...ownedIds].filter(id=>typeof id==='string'&&id.length<=200))].slice(0,200),next=normalizer({rulesChoices:{grants:{__dm:data.rulesChoices?.grants?.__dm||{}}},advancement:{asiSpent:data.advancement?.asiSpent||0},equipmentState:{loadout:ids.map(id=>({id,equipped:false,attuned:false}))},build:{edition:data.build.edition},dmNotes:data.dmNotes,adobe:{settings:resetSources?{}:{excludedBooks:previous.excludedBooks,excludedEntries:previous.excludedEntries}}});
   return{data:next,identity:{...identity,name:'Unnamed adventurer',class:'',level:1}};
  }
  return{categories,areas,normalize,settings,manual,source,key,selectable,effective,training,attackRows,attackOperation,featRows,featureRows,reset};
