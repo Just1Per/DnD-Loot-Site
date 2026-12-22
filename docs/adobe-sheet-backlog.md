@@ -2,10 +2,10 @@
 
 The [16 December functional analysis](adobe-character-sheet-2024-analysis.md) checks both PDF versions against v158, separates 2024 rule changes from missing features, and records the remaining acceptance gates. The audit retains 21 partial families and two needing review; none is certified complete.
 
-Second video review (16 December, v162): [580 five-second samples across all five visible sections, plus one-second inspection of the opening menus](adobe-video-rereview-2026-12-16.md), identify five concrete open differences. These are analysis findings, not delivered changes. Several refine the existing global-settings/display-text backlog:
+Second video review (16 December, v162): [580 five-second samples across all five visible sections, plus one-second inspection of the opening menus](adobe-video-rereview-2026-12-16.md), identify five concrete open differences. Class display aliases and organization suggestions are implemented in v163 with private save/reopen, resource isolation and actual PDF regression; the remaining three findings are open. Several refine the existing global-settings/display-text backlog:
 
-- [ ] Separate class display aliases/composed display text from mechanical class IDs and levels (part 1, 0:24–0:26).
-- [ ] Offer faction suggestions alongside free organization text; preserve the existing separate private symbol selection (part 3, 23:50–24:10, plus PDF choice metadata).
+- [x] Separate class display aliases/composed display text from mechanical class IDs and levels (part 1, 0:24–0:26).
+- [x] Offer faction suggestions alongside free organization text; preserve the existing separate private symbol selection (part 3, 23:50–24:10, plus PDF choice metadata).
 - [ ] Character-level sourcebook/category filters within campaign permissions (part 1, 0:16–0:18); edition filtering and Artificer version selection alone do not cover this.
 - [ ] Per-area Auto/Manual controls for attacks, background, class, feat and race, with defined retained values and safe return to automatic calculation (part 1, 0:27–0:30).
 - [ ] A separate, explicitly scoped whole-sheet reset; page deletion must continue to retain contents (part 1, 0:09–0:11).

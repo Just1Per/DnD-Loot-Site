@@ -100,7 +100,7 @@ var CharacterSheetPrint=(()=>{
    const render=renderers[key];if(!render)continue;
    const page=document.createElement('section');page.className='sheet-paper-page';page.dataset.paperSection=key;
    const label=sheetPrintPageOptions().find(p=>p.key===key)?.label||key;
-   page.innerHTML='<header class="sheet-paper-header"><div><small>CHARACTER SHEET · '+esc(s.data.build.edition)+'</small><h2>'+esc(s.identity.name||'Unnamed adventurer')+'</h2><p>'+esc(s.identity.class||'Adventurer')+' · Level '+s.identity.level+'</p></div><h2>'+esc(label)+'</h2></header>'+render(s.data,d);
+   page.innerHTML='<header class="sheet-paper-header"><div><small>CHARACTER SHEET · '+esc(s.data.build.edition)+'</small><h2>'+esc(s.identity.name||'Unnamed adventurer')+'</h2><p>'+esc(CharacterAdobeEngine.classDisplay(s.data,d.progression.classLevels)||s.identity.class||'Adventurer')+' · Level '+s.identity.level+'</p></div><h2>'+esc(label)+'</h2></header>'+render(s.data,d);
    if(!seenSelected)page.classList.add('sheet-paper-first');seenSelected=true;panel.classList.add('sheet-has-paper-view');panel.after(page);
   }
  }
