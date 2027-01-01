@@ -8,6 +8,7 @@ const classes={artificer:'Artificer',barbarian:'Barbarian',bard:'Bard',cleric:'C
 if(!fs.existsSync(cache))throw Error('5etools source cache is missing. Run build-5etools-metadata.py first.');
 const files=fs.readdirSync(cache).filter(file=>file.endsWith('.json')&&file!=='index.json').map(file=>JSON.parse(fs.readFileSync(path.join(cache,file),'utf8'))),subclasses=files.flatMap(data=>data.subclass||[]),features=files.flatMap(data=>data.subclassFeature||[]),records={};
 for(const row of Object.values(S.all)){
+ if(row.featureReference){records[row.id]={source:row.source,features:row.featureReference.map(([name,level])=>({name,level}))};continue;}
  const expected=nameAliases[row.id]||row.name,possible=subclasses.filter(candidate=>candidate.className===classes[row.classId]&&norm(candidate.name)===norm(expected)),subclass=possible.find(candidate=>candidate.source===(sourceAliases[row.source]||row.source))||possible[0];
  if(!subclass)throw Error('Pinned source has no matching subclass: '+row.id);
  const seen=new Set(),list=features.filter(feature=>feature.className===subclass.className&&feature.subclassShortName===subclass.shortName&&feature.subclassSource===subclass.source).map(feature=>({name:String(feature.name||''),level:Number(feature.level)})).filter(feature=>feature.name&&Number.isInteger(feature.level)&&feature.level>=1&&feature.level<=20).filter(feature=>!seen.has(feature.level+'|'+feature.name)&&seen.add(feature.level+'|'+feature.name)).sort((a,b)=>a.level-b.level||a.name.localeCompare(b.name));

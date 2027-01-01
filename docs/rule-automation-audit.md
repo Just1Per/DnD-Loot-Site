@@ -9,7 +9,7 @@ Source revision: `b9061583536101068b3a59d27e886d1fa664e366`. This inventory dist
 | Reviewed non-spell species counters | 34 |
 | Explicit temporary species effect adapters | 8 |
 | Explicit species healing activation adapters | 2 |
-| Subclass adapters | 186 |
+| Subclass adapters | 187 |
 | Missing subclass adapters | 0 |
 | Selectable feats | 302 |
 | Feats with additional exported mechanics | 119 |
@@ -44,7 +44,7 @@ Source revision: `b9061583536101068b3a59d27e886d1fa664e366`. This inventory dist
 
 ## Subclass status
 
-All 186 subclasses have an adapter. `partial-mechanics` still denotes table-resolved targets, timing, recipients and duration controls; it does not mean 186 missing implementations. The subclass audit retains this compatibility status and now separately records implementation and its reason.
+All 187 subclasses have an adapter. `partial-mechanics` still denotes table-resolved targets, timing, recipients and duration controls; it does not mean 187 missing implementations. The subclass audit retains this compatibility status and now separately records implementation and its reason.
 
 ## Remaining review
 

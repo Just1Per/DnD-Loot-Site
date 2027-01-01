@@ -7,12 +7,12 @@
     "policy": "Compared against local pinned cache; no source prose is emitted."
   },
   "summary": {
-    "selectableSubclasses": 186,
+    "selectableSubclasses": 187,
     "sourceVerified": 162,
     "alternateSource": 24,
-    "notInPinnedSource": 0,
-    "runtimeFeatureLists": 186,
-    "partialMechanics": 186,
+    "notInPinnedSource": 1,
+    "runtimeFeatureLists": 187,
+    "partialMechanics": 187,
     "referenceOnly": 0,
     "notInRuntime": 0
   },
@@ -151,12 +151,12 @@
     },
     {
       "classId": "wizard",
-      "total": 18,
+      "total": 19,
       "sourceVerified": 16,
       "alternateSource": 2,
-      "notInPinnedSource": 0,
-      "runtimeFeatureLists": 18,
-      "partial-mechanics": 18,
+      "notInPinnedSource": 1,
+      "runtimeFeatureLists": 19,
+      "partial-mechanics": 19,
       "reference-only": 0,
       "not-in-runtime": 0
     }
@@ -3381,6 +3381,23 @@
       "minimumLevel": 3,
       "sourceStatus": "verified",
       "matchedSource": "XPHB",
+      "runtimeFeatureRecords": 6,
+      "runtimeFeatureLevels": [
+        3,
+        6,
+        10,
+        14
+      ],
+      "coverage": "partial-mechanics"
+    },
+    {
+      "id": "necromancer-au",
+      "name": "Necromancer",
+      "classId": "wizard",
+      "edition": "2024",
+      "source": "AU",
+      "minimumLevel": 3,
+      "sourceStatus": "not-in-pinned-source",
       "runtimeFeatureRecords": 6,
       "runtimeFeatureLevels": [
         3,

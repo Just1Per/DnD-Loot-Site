@@ -3,8 +3,8 @@
   "generatedAt": "2026-11-23T11:59:59.109Z",
   "statusPolicy": "partial-mechanics includes implemented adapters requiring table decisions; it is not an unimplemented-feature count.",
   "summary": {
-    "total": 186,
-    "partialMechanics": 186,
+    "total": 187,
+    "partialMechanics": 187,
     "referenceOnly": 0,
     "byClass": {
       "artificer": {
@@ -56,11 +56,11 @@
         "partialMechanics": 14
       },
       "wizard": {
-        "total": 18,
-        "partialMechanics": 18
+        "total": 19,
+        "partialMechanics": 19
       }
     },
-    "implementedAdapters": 186,
+    "implementedAdapters": 187,
     "missingAdapters": 0
   },
   "subclasses": [
@@ -6278,6 +6278,41 @@
       "limitations": [
         "Target state, timing, positioning, ally effects and duration boundaries require the concise feature instructions.",
         "Explicit activation/end controls apply self effects; no encounter clock is inferred."
+      ],
+      "implementation": "adapter",
+      "tableResolutionRequired": true,
+      "statusReason": "Implemented adapter; targeting, timing, recipients and explicit durations require table resolution.",
+      "status": "partial-mechanics"
+    },
+    {
+      "id": "necromancer-au",
+      "classId": "wizard",
+      "name": "Necromancer",
+      "edition": "2024",
+      "source": "AU",
+      "minimumLevel": 3,
+      "featureLevels": [
+        3,
+        6,
+        10,
+        14
+      ],
+      "mechanics": {
+        "resources": true,
+        "defense": true,
+        "spellcasting": true,
+        "combat": true,
+        "builderChoices": true,
+        "manualGuidance": true
+      },
+      "sourceReview": {
+        "revision": "Arcana Unleashed (2026)",
+        "path": "https://www.dndbeyond.com/sources/dnd/au",
+        "levels": "3–20"
+      },
+      "limitations": [
+        "Confirm spell eligibility, holding the book, familiar form, position, reactions and external recipients. No encounter clock is inferred.",
+        "Local Undead companion HP and resources can be updated explicitly; external targets, damage saves and placement remain table decisions."
       ],
       "implementation": "adapter",
       "tableResolutionRequired": true,

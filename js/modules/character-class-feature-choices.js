@@ -723,7 +723,9 @@ var CharacterClassFeatureChoices=(()=>{
     for(const row of selected){if(row.created)next.classFeatureChoices[row.key]=['ready'];else if(row.id==='pact')next.pactSlotsUsed=row.used-row.count;else{const index=Number(row.id)-1;slots[index]={...slots[index],max:row.max,used:row.used-row.count};}}
     const Traditions=globalThis.CharacterWizardSubclasses||(typeof require==='function'?require('./character-wizard-subclasses'):null),tradition=Traditions.derive(data,context),song=tradition.resources.find(p=>p.id==='wizard-song');if(tradition.id==='bladesinger-frhof'&&song?.used)next.classFeatureChoices[song.key]=[String(Math.max(0,Math.min(song.used,song.max)-1))];
     if(Object.keys(next.classFeatureChoices).length>100)return false;
-    data.slots=slots;data.adobe=next;return true;
+    data.slots=slots;data.adobe=next;
+    if(tradition.id==='necromancer-au'&&tradition.level>=6&&tradition.necromancerBookHeld){const conditions=String(data.conditions||'');data.conditions=conditions.replace(/(?:^|,\s*)Exhaustion\s*\((\d+)\)/i,(match,count)=>Number(count)>1?match.replace(/\d+/,String(Number(count)-1)):'').replace(/^,\s*/,'').trim();}
+    return true;
   }
   function resetArcaneDay(data,context={}){
     if(data.build?.edition==='2024'||!wizardLevels(data,context.level||1))return false;const stored=data.adobe||data.rulesChoices?.grants?.__adobe?.data||{},choices=normalize(stored.classFeatureChoices),key=groupKey('2014','wizard','arcane-recovery-used');if(!/^\d{1,3}$/.test(choices[key]?.[0]||'')||!Number(choices[key][0]))return false;data.adobe={...stored,classFeatureChoices:{...choices,[key]:['0']}};return true;
