@@ -46,3 +46,5 @@ test('Arcane Recovery reduces one Exhaustion only for a level-6+ revised Necroma
  const d=make('necromancer-au','2024',6),opts={level:6,mods:{int:4},slotMax:[4,3,3]};d.conditions='Poisoned, Exhaustion (2)';d.slots[0]={max:4,used:2};F.use(d,'necromancer-book',opts);
  assert.equal(C.restoreArcaneSlots(d,{'1':1},opts),true);assert.equal(d.conditions,'Poisoned, Exhaustion (1)');assert.equal(C.restoreArcaneSlots(d,{'1':1},opts),false);
 });
+
+test('Necromancer revised familiar records use 2024 stat blocks, not legacy stats',()=>{const D=require('../js/modules/character-creature-data');const skeleton=D.find('skeleton-2024'),zombie=D.find('zombie-2024');assert.equal(skeleton.edition,'2024');assert.equal(skeleton.ac,14);assert.equal(skeleton.scores[1],16);assert.equal(zombie.hp,15);assert.deepEqual(zombie.attacks[0].d,[1,8,'bludgeoning']);});
