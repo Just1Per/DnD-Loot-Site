@@ -8,6 +8,7 @@
   const all=S.all;
   const sourceNames={
     PHB:'Player’s Handbook (2014)',PHB24:'Player’s Handbook (2024)',
+    AU:'Arcana Unleashed (2026)',
     SCAG:'Sword Coast Adventurer’s Guide',XGE:'Xanathar’s Guide to Everything',
     TCE:'Tasha’s Cauldron of Everything',DMG:'Dungeon Master’s Guide',ERLW:'Eberron: Rising from the Last War',
     GGR:'Guildmasters’ Guide to Ravnica',EGW:'Explorer’s Guide to Wildemount',
@@ -147,6 +148,10 @@
   add('reanimator-rthw','artificer','Reanimator',3,'2024','RTHW',{current:true,classPending:true});
   for(const row of [['alchemist-efota','Alchemist'],['armorer-efota','Armorer'],['artillerist-efota','Artillerist'],['battle-smith-efota','Battle Smith'],['cartographer-efota','Cartographer']])
     add(row[0],'artificer',row[1],3,'2024','EFOTA',{current:true,classPending:true});
+
+  // Arcana Unleashed (September 2026) officially updates the Necromancer for the 2024 Wizard.
+  // Selection and feature titles only: the sourcebook's protected rules are not reproduced here.
+  add('necromancer-au','wizard','Necromancer',3,'2024','AU',{current:true});
 
   // Older subclasses remain selectable as explicitly labelled legacy options on a 2024 class.
   // The 2024 class chassis standardizes subclass selection at class level 3.
