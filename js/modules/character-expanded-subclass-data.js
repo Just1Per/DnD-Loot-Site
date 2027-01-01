@@ -14,7 +14,7 @@
     MOT:'Mythic Odysseys of Theros',FTD:'Fizban’s Treasury of Dragons',
     DSOTDQ:'Dragonlance: Shadow of the Dragon Queen',BGG:'Bigby Presents: Glory of the Giants',
     VRGR:'Van Richten’s Guide to Ravenloft',FRHOF:'Forgotten Realms: Heroes of Faerûn',
-    RTHW:'Ravenloft: The Horrors Within',EFOTA:'Eberron: Forge of the Artificer'
+    AU:'Arcana Unleashed',RTHW:'Ravenloft: The Horrors Within',EFOTA:'Eberron: Forge of the Artificer'
   };
   const add=(id,classId,name,minimumLevel,edition,source,extra={})=>{
     if(all[id])return;
@@ -136,6 +136,9 @@
     ['spellfire-sorcery-frhof','sorcerer','Spellfire Sorcery'],
     ['bladesinger-frhof','wizard','Bladesinger']
   ]) add(row[0],row[1],row[2],3,'2024','FRHOF',{current:true});
+
+  // 2026 Arcana Unleashed: revised 2024-rules subclasses.
+  add('necromancer-au','wizard','Necromancer',3,'2024','AU',{current:true,featureReference:[['Necromancy Savant',3],['Necromancy Spellbook',3],['Grave Power',6],['Undead Thralls',6],['Harvest Undead',10],["Death's Master",14]]});
 
   // 2026 Ravenloft: The Horrors Within.
   for(const row of [

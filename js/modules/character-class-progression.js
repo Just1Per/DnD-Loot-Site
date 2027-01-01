@@ -225,6 +225,7 @@ var CharacterClassProgression=(()=>{
   }
   function subclassFeatures(classId,subclassId,edition='2014',classSource='tce'){
     if(classId==='artificer'){const row=globalThis.CharacterSubclassData?.find?.(subclassId),owner=row?.edition==='2024'||/-efota$|-rthw$/.test(subclassId)?'efa':'tce';if(owner!==classSource||classSource==='efa'&&editionOf(edition)!=='2024')return[];}
+    if(subclassId==='necromancer-au')return classId==='wizard'&&editionOf(edition)==='2024'?[['Necromancy Savant',3,'Choose free Necromancy spellbook spells as new Wizard spell levels unlock.'],['Necromancy Spellbook',3,'Necrotic resistance, Undead familiar and healing after qualifying casts.'],['Grave Power',6,'Holding the spellbook enables Exhaustion relief and bypassing Necrotic resistance.'],['Undead Thralls',6,'Always-prepared Animate Dead, free casting, optional increased effective level and Undead benefits.'],['Harvest Undead',10,'Sacrifice an eligible controlled Undead to regain Wizard-level HP when Bloodied by damage.'],["Death's Master",14,'Bolster your Undead and resolve an explosion when an eligible Undead falls.']].map(([name,level,summary])=>feature(name,level,summary,{source:'AU'})):[];
     const detailed=detailedSubclasses[subclassId];
     if(detailed&&detailed.classId===classId&&(!detailed.edition||detailed.edition===editionOf(edition)))return detailed.features;
     const srd=srdSubclassFeatures(subclassId,edition);

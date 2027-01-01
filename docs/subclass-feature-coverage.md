@@ -12,7 +12,7 @@ A source match does **not** mean that feature rules are present in the applicati
 
 | Selectable subclasses | Exact source match | Alternate source | Missing from pinned source | Runtime feature lists | Partial mechanics | Reference only | Not in runtime |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 186 | 162 | 24 | 0 | 186 | 186 | 0 | 0 |
+| 187 | 162 | 24 | 1 | 187 | 187 | 0 | 0 |
 
 ## By class
 
@@ -30,7 +30,7 @@ A source match does **not** mean that feature rules are present in the applicati
 | Rogue | 15 | 11 | 4 | 0 | 15 | 15 | 0 | 0 |
 | Sorcerer | 14 | 10 | 4 | 0 | 14 | 14 | 0 | 0 |
 | Warlock | 14 | 13 | 1 | 0 | 14 | 14 | 0 | 0 |
-| Wizard | 18 | 16 | 2 | 0 | 18 | 18 | 0 | 0 |
+| Wizard | 19 | 16 | 2 | 1 | 19 | 19 | 0 | 0 |
 
 ## Every selectable subclass
 
@@ -212,6 +212,7 @@ A source match does **not** mean that feature rules are present in the applicati
 | Wizard | Evoker | 2024 | PHB24 | verified | 3, 6, 10, 14 | partial mechanics |
 | Wizard | Graviturgy Magic | 2014 | EGW | verified | 2, 3, 6, 10, 14 | partial mechanics |
 | Wizard | Illusionist | 2024 | PHB24 | verified | 3, 6, 10, 14 | partial mechanics |
+| Wizard | Necromancer | 2024 | AU | not-in-pinned-source | 3, 6, 10, 14 | partial mechanics |
 | Wizard | Order of Scribes | 2014 | TCE | verified | 2, 3, 6, 10, 14 | partial mechanics |
 | Wizard | School of Abjuration | 2014 | PHB | verified | 2, 3, 6, 10, 14 | partial mechanics |
 | Wizard | School of Conjuration | 2014 | PHB | verified | 2, 3, 6, 10, 14 | partial mechanics |

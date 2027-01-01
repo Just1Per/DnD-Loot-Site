@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const S = require('../js/modules/character-subclass-data');
 
-assert.equal(Object.keys(S.all).length, 186, 'The complete selectable catalogue loads in standalone rule modules');
+assert.equal(Object.keys(S.all).length, 187, 'The complete selectable catalogue loads in standalone rule modules');
 assert.equal(S.forClass('fighter')[0].name, 'Champion');
 assert.equal(S.forClass('sorcerer')[0].minimumLevel, 1);
 assert.equal(S.forClass('wizard')[0].minimumLevel, 2);
