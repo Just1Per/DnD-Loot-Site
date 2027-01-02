@@ -127,7 +127,7 @@ test('paper descriptions and manual limited-feature rows allow typing while real
  const save=A.planEdit(key,'My reminder',c);assert.equal(save.paperTextEdit,key);assert.match(save.paperTextAutomatic,/Poisoned/);
  c.data.adobe.paperCombat=CharacterPaperCombat.editText(undefined,key,save.value,save.paperTextAutomatic);assert.match(A.describe(key,c).value,/Poisoned[\s\S]*My reminder/);
  for(const field of ['Vision','Class Features','MoreProficiencies','Proficiency Weapon Other Description','AC Magic Description'])assert.equal(A.planEdit(field,'My text',c).paperTextEdit,field);
- assert.equal(A.describe('Limited Feature 1',c).resourceMenuIndex,0);assert.equal(A.describe('Limited Feature Used 1',c).resourceUse,'class:one');
+ assert.equal(A.describe('Limited Feature 1',c).command,'resources');assert.equal(A.describe('Limited Feature Used 1',c).resourceUse,'class:one');
  assert.deepEqual(A.planEdit('Limited Feature 2','Manual name',c).resourceManual,{index:1,key:'name'});
  assert.deepEqual(A.planEdit('Limited Feature Used 3','one of three',c).resourceManual,{index:2,key:'used'});
  assert.throws(()=>A.planEdit('AC','99',c));assert.throws(()=>A.planEdit('Str ST Mod','99',c));assert.throws(()=>A.planEdit('Limited Feature 1','replace',c));
