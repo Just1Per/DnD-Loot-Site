@@ -6,7 +6,7 @@ function characterPaperAttackRows(data,derived){return CharacterPaperAttacks.row
 function characterNamedEquipmentChoices(kind,derived){
  const base=kind==='weapon'?Object.values(CharacterEquipment.weapons).filter(row=>CampaignRules.selectableGear(row)).map(row=>row.name):kind==='shield'?['Shield']:Object.values(CharacterEquipment.armor).filter(row=>CampaignRules.selectableGear(row)).map(row=>row.name);
  const names=derived.gear.entries.filter(row=>row.mechanics.kind===kind).map(row=>row.item.name);
- return [...new Set([...(kind==='armor'?['Unarmored']:kind==='shield'?['No shield']:[]),...names,...(kind==='weapon'?derived.actions.map(row=>row.name):[]),...base.flatMap(name=>[name,name+' +1',name+' +2',name+' +3'])])];
+ return [...new Set([...(kind==='armor'?['Unarmored','Mage Armor']:kind==='shield'?['No shield']:[]),...names,...(kind==='weapon'?derived.actions.map(row=>row.name):[]),...base.flatMap(name=>[name,name+' +1',name+' +2',name+' +3'])])];
 }
 function characterNamedPersonalGear(name,kind,mechanics,session,location){
  const templates=sheetBaseGear().filter(row=>{const m=CharacterEquipment.infer(row);return m.kind===kind&&m.base===mechanics.base}),template=templates.find(row=>row.edition===session.data.build.edition)||templates[0];
@@ -33,6 +33,7 @@ function setCharacterEquipmentByName(kind,value,slot=null){
  const session=sheetSession;if(!characterPaperCombatCurrent(session))throw Error('The character session changed. Reopen the sheet.');
  const name=String(value||'').trim();if(!['armor','shield','weapon'].includes(kind)||name.length>200||kind==='weapon'&&(!Number.isInteger(slot)||slot<0||slot>4))throw Error('Choose an available equipment field.');
  readSheetForm();let derived=CharacterSheetModel.derive(session.data,session.identity.level,sheetEquipmentLoot());
+ if(kind==='armor'&&/^mage armor$/i.test(name)){selectInventoryDefense(kind,'__mage-armor');return;}
  if(!name||kind==='armor'&&/^(?:unarmored|unarmoured|none)$/i.test(name)||kind==='shield'&&/^(?:no shield|none)$/i.test(name)){
   if(kind==='weapon'){ensureCharacterAttackIds(session.data);derived=CharacterSheetModel.derive(session.data,session.identity.level,sheetEquipmentLoot());const row=characterPaperAttackRows(session.data,derived)[slot];session.data.adobe.paperCombat.attackSlots=CharacterPaperAttacks.select(session.data.adobe.paperCombat.attackSlots,slot,row?.key||'',row?.name||'',true);session.dirty=true;refreshCharacterSheetInventory();sheetStatus('Paper attack row cleared. Equipment and other attacks are kept. Save sheet to keep changes.');return;}
   selectInventoryDefense(kind,'');return;

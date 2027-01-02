@@ -831,6 +831,7 @@ var CharacterClassFeatureChoices=(()=>{
   }
   function resetClassResources(data,event,context={}){
     if(!['short','long','initiative','turn'].includes(event))return;
+    if(event==='long'&&data.equipmentState)delete data.equipmentState.mageArmorActive;
     const stored=data.adobe||data.rulesChoices?.grants?.__adobe?.data||{},choices=normalize(stored.classFeatureChoices),edition=data.build?.edition==='2024'?'2024':'2014',entries=stored.classLevels||[],total=Number(context.level)||(entries.length?Math.min(20,entries.reduce((sum,entry)=>sum+Math.max(0,Number(entry.level)||0),0)):1),rest=event==='short'||event==='long',updates={};
     for(const row of (typeof CharacterOriginMechanics!=='undefined'?CharacterOriginMechanics:require('./character-origin-mechanics')).resources(data,total))if(row.resets.includes(event)&&choices[row.key])updates[row.key]=['0'];
     for(const row of classResources(data,{...context,level:total}))if((row.id.startsWith('invocation-')||row.id.startsWith('feat-spell-'))&&row.resets.includes(event)&&choices[row.key])updates[row.key]=['0'];

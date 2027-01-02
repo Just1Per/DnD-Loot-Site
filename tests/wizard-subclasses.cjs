@@ -48,3 +48,18 @@ test('Arcane Recovery reduces one Exhaustion only for a level-6+ revised Necroma
 });
 
 test('Necromancer revised familiar records use 2024 stat blocks, not legacy stats',()=>{const D=require('../js/modules/character-creature-data');const skeleton=D.find('skeleton-2024'),zombie=D.find('zombie-2024');assert.equal(skeleton.edition,'2024');assert.equal(skeleton.ac,14);assert.equal(skeleton.scores[1],16);assert.equal(zombie.hp,15);assert.deepEqual(zombie.attacks[0].d,[1,8,'bludgeoning']);});
+
+test('explicit Necromancer spawn applies the correct bonus once, retains it across normalization, and excludes ordinary familiars',()=>{
+ const D=require('../js/modules/character-creature-data'),H=require('../js/modules/character-companion-hit-points'),A=require('../js/modules/character-adobe-engine'),R=require('../js/modules/character-companion-rules');
+ const skeleton=D.find('skeleton-2024'),zombie=D.find('zombie-2024');
+ const d=make('necromancer-au','2024',6),opts={level:6,mods:{int:4},confirmed:true};
+ const base={type:'companion',creature:skeleton.name,creatureType:'Undead',hpMode:'average',hpAdjustment:0,hpMax:13,hpCurrent:13,abilities:{con:15,dex:16},profBonus:2};
+ assert.equal(F.applySpawn(d,base,skeleton,opts),null);F.use(d,'necromancer-book',opts);assert.equal(F.applySpawn(d,base,skeleton,{...opts,confirmed:false}),null);assert.equal(F.applySpawn(d,{...base,type:'familiar'},skeleton,opts),null);
+ const spawn=F.applySpawn(d,base,skeleton,opts);assert.equal(spawn.hpMax,20);assert.equal(spawn.hpCurrent,20);assert.equal(spawn.hpAdjustment,7);assert.equal(spawn.necromancerSpawnEdition,'2024');assert.equal(F.applySpawn(d,spawn,skeleton,opts),null);
+ assert.equal(H.normalize(spawn,skeleton).hpMax,20);assert.equal(A.normalize({companions:[spawn]}).companions[0].necromancerSpawnEdition,'2024');
+ assert.equal(F.applySpawn(d,{...base,creature:zombie.name,hpMode:'manual',hpMax:15,hpCurrent:15},zombie,opts).hpMax,22);
+ const old=make('necromancy','2014',8),oldSkeleton={...skeleton,id:'skeleton',edition:'2014',name:'Skeleton'},legacy=F.applySpawn(old,{...base,hpMode:'manual'},oldSkeleton,{...opts,level:8});assert.equal(legacy.hpMax,21);
+ assert.equal(R.attacks(legacy,{mods:{dex:3},necromancerWeaponDamage:3},oldSkeleton)[0].damage,'1d6 + 6');
+ assert.equal(F.applySpawn(make('evoker-2024','2024',6),base,skeleton,opts),null);
+ assert.equal(F.applySpawn(make('necromancy','2014',5),base,oldSkeleton,{...opts,level:5}),null);
+});

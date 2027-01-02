@@ -99,3 +99,17 @@ test('one armor formula exposes exact additive components for paper readouts, in
 test('typed equipment enhancement names use one common parser and apply the bonus exactly once',()=>{for(const name of ['Longsword +1','Longsword+1','Longsword, +1','Longsword (+1)','+1 Longsword']){const m=E.infer({name});assert.equal(m.kind,'weapon',name);assert.equal(m.base,'longsword');assert.equal(m.attackBonus,1);assert.equal(m.damageBonus,1);assert.equal(m.acBonus,0);}for(const name of ['Plate +1','Plate armor +1','Plate armour (+1)','+1 Plate']){const m=E.infer({name});assert.equal(m.kind,'armor',name);assert.equal(m.base,'plate');assert.equal(m.acBonus,1);}assert.equal(E.infer({name:'Shield +2'}).acBonus,2);for(const name of ['Longsword +4','Longsword (+1','Longsword +1)','Longsword +1 +2','+1 Longsword +2','Longsword + (1+2)','Unrecognised blade +1'])assert.equal(E.infer({name}).kind,'none',name);assert.equal(E.infer({name:'Longsword +1',mechanics:{kind:'weapon',base:'longsword',attackBonus:2,damageBonus:3}}).damageBonus,3);});
 
 test('separate paper damage retains shared Dueling and two-weapon style bonuses',()=>{const l=[loot('w','Longsword +1')],data=make(l,{abilities:{str:16}}),stats=M.derive(data,5,l),prior=global.CharacterClassFeatureChoices;try{global.CharacterClassFeatureChoices={styles:()=>[{name:'Dueling'}]};let row=E.derive(data,stats,l,5).attacks[0];assert.equal(row.damage,'1d8 + 6 slashing');assert.equal(row.damageDice,'1d8 + 6');const dagger=[loot('d','Dagger +1')],off=make(dagger,{abilities:{dex:16}});off.equipmentState.loadout[0].mode='offhand';global.CharacterClassFeatureChoices={styles:()=>[{name:'Two-Weapon Fighting'}]};row=E.derive(off,stats,dagger,5).attacks[0];assert.equal(row.damageDice,row.damage.replace(' piercing',''));assert.match(row.damageDice,/\+ 4/);}finally{if(prior===undefined)delete global.CharacterClassFeatureChoices;else global.CharacterClassFeatureChoices=prior;}});
+
+test('Mage Armor is an active non-item formula, works in both editions, and does not stack with alternate base AC or worn armor',()=>{
+ const C=require('../js/modules/character-class-feature-choices');
+ for(const edition of ['2014','2024']){
+  const shield=loot('shield','Shield'),armor=loot('armor','Plate'),d=make([shield],{build:{edition,classId:'fighter'},abilities:{dex:14,str:16},equipmentState:{mageArmorActive:true}});
+  let r=M.derive(d,5,[shield]);assert.equal(r.gear.base,15);assert.equal(r.ac,17);assert.equal(r.gear.mageArmorActive,true);assert.equal(r.gear.baseParts.armor,13);assert.equal(M.normalize(d).equipmentState.mageArmorActive,true);
+  d.equipmentState.loadout.push({id:'armor',equipped:true});r=M.derive(d,5,[armor,shield]);assert.equal(r.ac,20);assert.equal(r.gear.mageArmorActive,false);
+  C.resetClassResources(d,'short',{level:5});assert.equal(d.equipmentState.mageArmorActive,true);C.resetClassResources(d,'long',{level:5});assert.equal(d.equipmentState.mageArmorActive,undefined);
+  d.equipmentState.loadout=[];assert.equal(M.derive(d,5,[]).ac,12);
+ }
+ const stats={mods:{str:0,dex:2,con:3,int:0,wis:5,cha:0},scores:{str:10,dex:14,con:16,int:10,wis:20,cha:10},effects:{proficiencies:[]},feats:{acBonus:0,reports:[],rangedBonus:0},pb:3};
+ const data={build:{edition:'2024',classId:'monk'},equipmentState:{mageArmorActive:true,loadout:[]},adobe:{classLevels:[{classId:'monk',level:5}]}};
+ assert.equal(E.derive(data,stats,[],5).ac,17);assert.equal(E.derive(data,stats,[],5).mageArmorActive,true);
+});
