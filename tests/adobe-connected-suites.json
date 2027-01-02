@@ -53,6 +53,7 @@
     "adobe-equipment-layout-browser.cjs",
     "adobe-magic-footer-browser.cjs",
     "adobe-companions-browser.cjs",
+    "wizard-subclasses-browser.cjs",
     "adobe-wild-shape-browser.cjs",
     "adobe-xp-browser.cjs",
     "adobe-companion-images-browser.cjs",
