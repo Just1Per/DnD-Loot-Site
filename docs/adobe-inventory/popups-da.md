@@ -14,7 +14,7 @@ Der er 49 registrerede popup-familier og 30 editor-routes.
 | adobeAttackChoiceMenu | adobe-menu | Attack name-felt | Kan åbne spellvalg og attack row-menu. | [character-adobe-attack-menu.js:19](../../js/modules/character-adobe-attack-menu.js#L19) |
 | adobeBackgroundChoiceDialog | adobe-menu | Baggrundens traits/ideals/bonds/flaws og Background Menu | Forslag og egne tekster; ingen flytning af Standard-panel. | [character-adobe-background-choice-ui.js:16](../../js/modules/character-adobe-background-choice-ui.js#L16) |
 | adobeBackgroundFeatureDialog | adobe-dialog | Background feature → Custom | Eget navn/tekst; bevarer øvrige baggrundsvalg. | [character-adobe-background-feature-ui.js:5](../../js/modules/character-adobe-background-feature-ui.js#L5) |
-| adobeChoiceDialog | adobe-dialog | Søgbare race/background/class/weapon/andre valglister | Generisk feltpicker; actual field descriptor afgør effekten. | [character-adobe-choice-ui.js:24](../../js/modules/character-adobe-choice-ui.js#L24) |
+| adobeChoiceDialog | adobe-dialog | Søgbare race/background/class/weapon/andre valglister | Generisk feltpicker; actual field descriptor afgør effekten. | [character-adobe-choice-ui.js:25](../../js/modules/character-adobe-choice-ui.js#L25) |
 | adobeClassDialog | adobe-dialog | Level/Class, Class Features Menu, Special features | Class, edition, subclass, metamagic/styles, training og HP-draft. | [character-adobe-class-ui.js:11](../../js/modules/character-adobe-class-ui.js#L11) |
 | adobeDruidFormsDialog | moves-component | Class features → Druid forms | Flytter #sheetDruidWildShape med placeholder; native skal må ikke forveksles med uafhængigt indhold. | [character-adobe-druid-forms-ui.js:10](../../js/modules/character-adobe-druid-forms-ui.js#L10) |
 | adobeEquipmentDialog | adobe-dialog | Equipment.menu eller Special features → Equipment | Native add/preview/confirm; bruger fælles inventory/state. | [character-adobe-equipment-ui.js:8](../../js/modules/character-adobe-equipment-ui.js#L8) |
@@ -41,7 +41,7 @@ Der er 49 registrerede popup-familier og 30 editor-routes.
 | sheetItemResourceRecovery | shared-dialog | Dawn/item resource recovery | Åbnes fra resource-bridge; modulet renderer #sheetItemResources. | [character-item-resource-ui.js:53](../../js/modules/character-item-resource-ui.js#L53) |
 | sheetModifierDialog | shared-dialog | Bonusfelter, Ctrl/Meta/Shift-click, Modifiers | Egen form; afhænger af shared modifier-render/update hooks. | [character-modifier-ui.js:26](../../js/modules/character-modifier-ui.js#L26) |
 | sheetSkillOptions | shared-dialog | SkillsClick | Egen popup til rækkefølge/training; åbner native skills-editor. | [character-modifier-ui.js:47](../../js/modules/character-modifier-ui.js#L47) |
-| sheetPaperAttackMenu | shared-dialog | Attack arrows eller attack picker → row options | Rækkefølge/clear/insert; kan åbne Combat-bridge. | [character-named-equipment-ui.js:76](../../js/modules/character-named-equipment-ui.js#L76) |
+| sheetPaperAttackMenu | shared-dialog | Attack arrows eller attack picker → row options | Rækkefølge/clear/insert; kan åbne Combat-bridge. | [character-named-equipment-ui.js:77](../../js/modules/character-named-equipment-ui.js#L77) |
 | sheetSpellInformation | shared-dialog | Spell information fra native spellvalg og ark | Selvstændig læsedialog; må ikke slettes sammen med Overview-modulet. | [character-overview-ui.js:143](../../js/modules/character-overview-ui.js#L143) |
 | sheetHitDiceRecovery | shared-dialog | Hit Dice-controls fra Actions/ammunition | Preview og forbrug af Hit Dice; fælles form/session. | [character-paper-combat-ui.js:38](../../js/modules/character-paper-combat-ui.js#L38) |
 | sheetPaperActionMenu | shared-dialog | Action/Bonus Action/Reaction-arrows | Egen row-menu; edit kan åbne paperCombat-bridge. | [character-paper-combat-ui.js:48](../../js/modules/character-paper-combat-ui.js#L48) |
@@ -134,7 +134,7 @@ sharedCommand klikker stadig på kontroller i #characterSheetForm (bl.a. spell p
 | key | [character-adobe-view.js:470](../../js/modules/character-adobe-view.js#L470) |
 | notes | [character-adventure-log-ui.js:6](../../js/modules/character-adventure-log-ui.js#L6) |
 | itemResources | [character-item-resource-ui.js:49](../../js/modules/character-item-resource-ui.js#L49) |
-| attacks | [character-named-equipment-ui.js:83](../../js/modules/character-named-equipment-ui.js#L83) |
+| attacks | [character-named-equipment-ui.js:84](../../js/modules/character-named-equipment-ui.js#L84) |
 | equipment | [character-paper-gear-ui.js:62](../../js/modules/character-paper-gear-ui.js#L62) |
 | story | [character-paper-icons-ui.js:23](../../js/modules/character-paper-icons-ui.js#L23) |
 | paperInventory | [character-paper-inventory-ui.js:49](../../js/modules/character-paper-inventory-ui.js#L49) |
