@@ -86,7 +86,7 @@ var CharacterEquipment = (() => {
   }
   function choices(raw={}) {
     const seen=new Set();
-    return {acMode:'equipment',acAdjustment:0,loadout:(Array.isArray(raw?.loadout)?raw.loadout:[]).filter(v=>v&&typeof v.id==='string'&&v.id.length<=200&&!seen.has(v.id)&&seen.add(v.id)).slice(0,200).map(v=>({id:v.id,...(ItemChoices.valid(v.magicVariant)?{magicVariant:v.magicVariant}:{}),equipped:v.equipped===true,attuned:v.attuned===true,ability:['str','dex','con','int','wis','cha'].includes(v.ability)?v.ability:'auto',proficiency:['yes','no'].includes(v.proficiency)?v.proficiency:'auto',mode:['twoHanded','thrown','offhand','mounted'].includes(v.mode)?v.mode:'normal'}))};
+    return {acMode:'equipment',acAdjustment:0,...(raw?.mageArmorActive===true?{mageArmorActive:true}:{}),loadout:(Array.isArray(raw?.loadout)?raw.loadout:[]).filter(v=>v&&typeof v.id==='string'&&v.id.length<=200&&!seen.has(v.id)&&seen.add(v.id)).slice(0,200).map(v=>({id:v.id,...(ItemChoices.valid(v.magicVariant)?{magicVariant:v.magicVariant}:{}),equipped:v.equipped===true,attuned:v.attuned===true,ability:['str','dex','con','int','wis','cha'].includes(v.ability)?v.ability:'auto',proficiency:['yes','no'].includes(v.proficiency)?v.proficiency:'auto',mode:['twoHanded','thrown','offhand','mounted'].includes(v.mode)?v.mode:'normal'}))};
   }
   function armorTrained(group,profs=[]) {
     return ['light','medium','heavy'].includes(group)&&profs.some(p=>['all armor',group+' armor'].includes(String(p).toLowerCase()));
@@ -181,6 +181,7 @@ var CharacterEquipment = (() => {
       const subclass=(id,sub,min=1)=>classLevels.some(entry=>entry.classId===id&&entry.subclassId===sub&&Number(entry.level||0)>=min);
       const formula=(armor,dex,other,label,shield=true,otherLabel='')=>({value:armor+dex+other,armor,dex,other,otherLabel,label,shield});
       const alternatives=[formula(10,stats.mods.dex,0,'Unarmored: 10 + DEX')];
+      if(c.mageArmorActive)alternatives.push(formula(13,stats.mods.dex,0,'Mage Armor: 13 + DEX'));
       const race=stats.effects?.race||(typeof CharacterRules!=='undefined'?CharacterRules.races?.[data.build?.race]:null);
       if(race?.naturalArmor){
         const ability=race.naturalArmor.ability,mod=ability?Number(stats.mods?.[ability]||0):0;
@@ -267,7 +268,7 @@ var CharacterEquipment = (() => {
     for(const attack of attacks){attack.damageDice=attack.damageType?attack.damage.replace(' '+attack.damageType,''):attack.damage;if(attack.thrownDamage){attack.damageDice=attack.damageDice.replace(' '+attack.thrownDamage.type,'');attack.damageType=[...new Set([attack.damageType,attack.thrownDamage.type])].join(' / ');}}
     // Defense follows the owned armor actually worn, independent of the manual feat reminder.
     const defense=armorEntry&&(stats.feats.reports.some(r=>r.def.name==='Defense'&&r.automated?.length)||styles.some(s=>s.name==='Defense'))?1:0;
-    return {entries,attacks,martialArts,unarmoredDefenseNote,warnings,attuned,attunementLimit:attunement.limit,base,baseParts,baseLabel,shield,bonus,defense,adjustment:0,sources,ac:base+shield+bonus+defense};
+    return {entries,attacks,martialArts,unarmoredDefenseNote,mageArmorActive:c.mageArmorActive===true&&!armorEntry,warnings,attuned,attunementLimit:attunement.limit,base,baseParts,baseLabel,shield,bonus,defense,adjustment:0,sources,ac:base+shield+bonus+defense};
   }
   return {attunementContext,attunementLimit,attunementState,weapons,armor,normalize,infer,parseName,profile,choices,trained,armorTrained,derive};
 })();

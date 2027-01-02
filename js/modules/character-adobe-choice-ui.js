@@ -15,6 +15,7 @@ var CharacterAdobeChoiceUI=(()=>{
   const equipmentKind=descriptor?.namedEquipment?.kind||(input.id==='sheetArmorSelect'?'armor':input.id==='sheetShieldSelect'?'shield':'');
   const equipmentChoice=choice=>{
    if(!['armor','shield'].includes(equipmentKind))return choice;
+   if(equipmentKind==='armor'&&(choice.value==='__mage-armor'||choice.value==='Mage Armor'))return {...choice,detail:'13 + DEX · 8 hours · requires no worn armor',badge:'Spell',armorKind:'spell'};
    const owned=root.state.derived?.gear?.entries?.find(entry=>entry.mechanics.kind===equipmentKind&&(isSelect?entry.entry.id===choice.value:entry.item.name===choice.value)),mechanics=owned?.mechanics||CharacterEquipment.infer({name:choice.label}),profile=CharacterEquipment.profile(mechanics,root.session.data.build.edition);
    const kind=equipmentKind==='shield'?(mechanics.kind==='shield'?'shield':'none'):profile?.group||(!choice.value||/^unarmou?red$/i.test(choice.label)?'unarmored':'custom'),badge={light:'Light',medium:'Medium',heavy:'Heavy',shield:'Shield',none:'None',unarmored:'Unarmored',custom:'Custom'}[kind];
    return{...choice,badge,armorKind:kind,detail:profile?'Base AC '+profile.baseAC+(mechanics.acBonus?' · Magic '+CharacterSheetModel.signed(mechanics.acBonus):''):choice.detail||''};
