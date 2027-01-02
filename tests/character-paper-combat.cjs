@@ -55,3 +55,16 @@ test('automatic Healer reminders preserve manual rows, hide/restore, continuatio
  assert.deepEqual(P.normalize({hiddenFeatActions:['feat:x','feat:x','constructor','feat:bad/route']}).hiddenFeatActions,['feat:x']);assert.throws(()=>P.hideFeatAction(data.adobe.paperCombat,'constructor'));
  assert.equal(P.featActions({feats:{reports:[{eligible:false,def:{name:'Healer',source:'XPHB'}}]}}).length,0);assert.equal(P.featActions({feats:{reports:[{eligible:true,warnings:['blocked'],def:{name:'Healer',source:'XPHB'}}]}}).length,0);
 });
+
+test('manual paper wording stays separate, saving throw reminders retain automatic text, and clearing restores defaults',()=>{
+ const key='Saving Throw advantages / disadvantages',raw=P.normalize({actions:{action:['Keep action']},hitDiceUsed:{6:1}}),before=JSON.stringify(raw);
+ let next=P.editText(raw,key,'Poisoned\nAdvantage against giants','Poisoned');
+ assert.equal(P.textValue(next,key,'Poisoned'),'Poisoned\nAdvantage against giants');
+ assert.equal(P.textValue(next,key,'Exhaustion'),'Exhaustion\nAdvantage against giants');
+ next=P.editText(next,'Vision','See in magical darkness','Darkvision 60 ft');
+ assert.equal(P.textValue(P.normalize(JSON.parse(JSON.stringify(next))),'Vision','Darkvision 120 ft'),'See in magical darkness');
+ next=P.editText(next,'Vision','','Darkvision 120 ft');assert.equal(P.textValue(next,'Vision','Darkvision 120 ft'),'Darkvision 120 ft');
+ next=P.editText(next,key,'Exhaustion','Exhaustion');assert.equal(next.textOverrides,undefined);assert.equal(JSON.stringify(next),before);assert.equal(JSON.stringify(raw),before);
+ assert.throws(()=>P.editText(raw,'AC','99','10'));assert.throws(()=>P.editText(raw,'Vision','x'.repeat(4001),''));
+ assert.deepEqual(P.normalize({textOverrides:{constructor:'bad',Vision:5,AC:'99'}}),P.normalize());
+});
