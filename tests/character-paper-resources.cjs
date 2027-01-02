@@ -11,3 +11,18 @@ test('paper clear/delete keep real grants hidden from automatic rows while new f
 test('full feature insertion rejects atomically and row deletion preserves the first-page boundary when it was empty',()=>{const data=make(),derived={classResources:Array.from({length:16},(_,i)=>({id:'f'+i,name:'Feature '+i,max:1,used:0})),feats:{reports:[]}},before=JSON.stringify(data);assert.throws(()=>P.operation(data,derived,5,0,'insert'),/No empty row/);assert.throws(()=>P.operation(data,derived,5,0,'up'));assert.throws(()=>P.operation(data,derived,5,15,'down'));assert.equal(JSON.stringify(data),before);data.adobe.paperCombat={resourceSlots:P.normalizeSlots().map((row,i)=>i===7?{key:'class:f7',name:'Feature 7',empty:true}:row),hiddenResources:['class:f7']};const result=P.operation(data,derived,5,0,'delete');data.adobe.paperCombat={resourceSlots:result.slots,hiddenResources:result.hidden};assert.equal(P.displayRows(data,derived,5)[8].name,'Feature 8');assert.equal(P.normalizeSlots([{key:'invalid:ref'}])[0].key,'');});
 
 test('counters beyond the sixteen source rows remain complete in read-only print notes, excluding explicitly hidden rows',()=>{const data=make(),derived={classResources:Array.from({length:20},(_,i)=>({id:'extra-'+i,name:'Extra '+i,max:3,used:0,recovery:'Long Rest'})),feats:{reports:[]}};data.adobe.paperCombat={hiddenResources:['class:extra-0','class:extra-19']};const before=JSON.stringify(data),extra=P.overflowRows(data,derived,5);assert.deepEqual(extra.map(row=>row.name),['Extra 17','Extra 18']);assert.match(P.describeRows(extra),/Used: 0/);assert.equal(JSON.stringify(data),before);});
+
+test('manual limited-feature cells are persisted, moved and restored separately from live resource counters',()=>{
+ const data=make(),derived={classResources:[{id:'one',name:'One',max:2,used:1,recovery:'Long Rest'},{id:'two',name:'Two',max:3,used:2}],feats:{reports:[]}},before=JSON.stringify(derived);
+ assert.throws(()=>P.editManual(data,derived,5,0,'name','Custom'));
+ const result=P.operation(data,derived,5,0,'manual');data.adobe.paperCombat={resourceSlots:result.slots,hiddenResources:result.hidden};assert.deepEqual(result.hidden,[]);
+ assert.equal(P.displayRows(data,derived,5)[0],null);assert.equal(P.overflowRows(data,derived,5)[0].resourceId,'one');
+ for(const [field,value] of Object.entries({name:'Custom pool',max:'PB',used:'1/3',recovery:'Dawn'}))data.adobe.paperCombat.resourceSlots=P.editManual(data,derived,5,0,field,value);
+ let row=P.displayRows(data,derived,5)[0];assert.equal(row.manual,true);assert.equal(row.max,'PB');assert.equal(row.used,'1/3');assert.equal(row.recovery,'Dawn');assert.equal(row.editableUsed,false);
+ assert.equal(JSON.stringify(derived),before);assert.equal(P.rows(data,derived,5)[0].used,1);
+ let moved=P.operation(data,derived,5,0,'down');data.adobe.paperCombat.resourceSlots=moved.slots;assert.equal(P.displayRows(data,derived,5)[1].name,'Custom pool');
+ data.adobe.paperCombat.resourceSlots=P.restoreSlots(moved.slots);assert.equal(P.displayRows(data,derived,5)[0].name,'One');assert.equal(P.displayRows(data,derived,5)[1].name,'Custom pool');assert.equal(P.displayRows(data,derived,5)[2].name,'Two');
+ assert.throws(()=>P.editManual(data,derived,5,1,'used','x'.repeat(201)));assert.throws(()=>P.editManual(data,derived,5,1,'invented','x'));
+ const cleared=P.operation(data,derived,5,1,'clear');data.adobe.paperCombat.resourceSlots=cleared.slots;assert.equal(P.displayRows(data,derived,5)[1],null);
+ data.adobe.paperCombat.resourceSlots=P.editManual(data,derived,5,10,'name','Another feature');assert.equal(P.displayRows(data,derived,5)[10].name,'Another feature');
+});

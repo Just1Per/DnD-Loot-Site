@@ -121,3 +121,14 @@ test('metric paper weights convert at edit boundaries, including companions, and
 test('body height and weight permit bounded unit-bearing text while age and derived carrying totals remain numeric',()=>{
  const c=context();for(const [field,path,value]of [['Height','profile.height','1.75 m'],['Weight','profile.weight','60kg']]){assert.equal(A.describe(field,c).kind,'text');assert.equal(A.planEdit(field,value,c).path,path);assert.equal(A.planEdit(field,value,c).value,value);assert.equal(A.planEdit(field,'',c).value,'');assert.throws(()=>A.planEdit(field,'x'.repeat(121),c));}assert.equal(A.describe('Age',c).kind,'number');assert.throws(()=>A.planEdit('Weight Carried','60kg',c));
 });
+
+test('paper descriptions and manual limited-feature rows allow typing while real rule totals stay computed',()=>{
+ const c=context(),key='Saving Throw advantages / disadvantages';c.data.conditions='Poisoned';c.resources=[{name:'Live pool',max:3,used:1,editableUsed:true,resourceKey:'class:one'},null,{name:'Custom pool',max:'PB',used:'one',recovery:'Dawn',manual:true}];
+ const save=A.planEdit(key,'My reminder',c);assert.equal(save.paperTextEdit,key);assert.match(save.paperTextAutomatic,/Poisoned/);
+ c.data.adobe.paperCombat=CharacterPaperCombat.editText(undefined,key,save.value,save.paperTextAutomatic);assert.match(A.describe(key,c).value,/Poisoned[\s\S]*My reminder/);
+ for(const field of ['Vision','Class Features','MoreProficiencies','Proficiency Weapon Other Description','AC Magic Description'])assert.equal(A.planEdit(field,'My text',c).paperTextEdit,field);
+ assert.equal(A.describe('Limited Feature 1',c).resourceMenuIndex,0);assert.equal(A.describe('Limited Feature Used 1',c).resourceUse,'class:one');
+ assert.deepEqual(A.planEdit('Limited Feature 2','Manual name',c).resourceManual,{index:1,key:'name'});
+ assert.deepEqual(A.planEdit('Limited Feature Used 3','one of three',c).resourceManual,{index:2,key:'used'});
+ assert.throws(()=>A.planEdit('AC','99',c));assert.throws(()=>A.planEdit('Str ST Mod','99',c));assert.throws(()=>A.planEdit('Limited Feature 1','replace',c));
+});
